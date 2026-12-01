@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person",
  "name":"郭晨志","alternateName":"KUO CHEN CHIH",
- "url":"https://b29374665-design.github.io/isep/","image":"https://b29374665-design.github.io/og.png","email":"mailto:b29374665@gmail.com",
+ "url":"https://b29374665-design.github.io/isep/","image":"https://b29374665-design.github.io/isep/og.png","email":"mailto:b29374665@gmail.com",
  "address":{"@type":"PostalAddress","addressLocality":"新莊區","addressRegion":"新北市","addressCountry":"TW"},
  "affiliation":{"@type":"CollegeOrUniversity","name":"國立臺灣科技大學","alternateName":"National Taiwan University of Science and Technology"},
  "alumniOf":{"@type":"CollegeOrUniversity","name":"東海大學","alternateName":"Tunghai University"},
@@ -924,7 +924,6 @@ main.wrap{display:flex;flex-direction:column}
 <style>
 /* ===== 2026-12 ISEP slim-down ===== */
 /* certificate no.: full on the site, short in the PDF */
-.cno-s{display:none}
 /* dark cards: deeper cocoa so apricot headings reach WCAG AA in dark mode */
 .ip-card.dk,.ip-co.dk{background:var(--dk-card,var(--cocoa))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dk-card:#4a2e24}}
@@ -965,7 +964,7 @@ main.wrap{display:flex;flex-direction:column}
   .quick,.progress,.theme-btn{display:none!important}
   #cv .print-sheet .cno{display:none}#cv .print-sheet .cno-short{display:inline}
   .print-head h1{white-space:nowrap}
-  #cv[data-lang="en"] .print-sheet .ps-en-hide,#cv[data-lang="en"] .print-sheet .soft{display:none}
+  
   #cv[data-lang="en"] .print-sheet .ps-sync{display:none!important}#cv[data-lang="en"] .print-sheet .ps-inst li.sync-pill{display:block!important}
   .ph-qrbox{display:flex;flex-direction:column;align-items:center;gap:.4mm;align-self:flex-end;flex-shrink:0;color:var(--ink);font:500 6pt/1 var(--sans);letter-spacing:.06em}
   .ph-qrbox .en{font-family:var(--latin)}
@@ -1122,17 +1121,17 @@ main.wrap{display:flex;flex-direction:column}
       <ol class="track">
         <li class="done">
           <span class="dot"><svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4.2 3.7 6.8 9 1.2" fill="none" stroke="var(--paper)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="cert-name"><span class="zh">乙級廢（污）水處理專責人員</span><span class="en">Dedicated Wastewater and Sewage Treatment Specialist (Class B)</span><span class="law ehs-only"><span class="zh">依《水污染防治法》，事業應設置之專責人員</span><span class="en">Required under the Water Pollution Control Act</span></span><span class="cno"><span class="zh">證號<span class="cno-l">：(115)環部研證字第</span><span class="cno-s"> </span>GB040231<span class="cno-l">號</span></span><span class="en">Certificate No. GB040231 (MOENV)</span></span></span>
+          <span class="cert-name"><span class="zh">乙級廢（污）水處理專責人員</span><span class="en">Dedicated Wastewater and Sewage Treatment Specialist (Class B)</span><span class="law ehs-only"><span class="zh">依《水污染防治法》，事業應設置之專責人員</span><span class="en">Required under the Water Pollution Control Act</span></span><span class="cno"><span class="zh">證號：(115)環部研證字第GB040231號</span><span class="en">Certificate No. GB040231 (MOENV)</span></span></span>
           <span class="status"><span class="zh">2026/06 取得<span class="cno-short">・證號 GB040231</span></span><span class="en">Jun 2026 · certified<span class="cno-short"> · No. GB040231</span></span></span>
         </li>
         <li class="done">
           <span class="dot"><svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4.2 3.7 6.8 9 1.2" fill="none" stroke="var(--paper)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="cert-name"><span class="zh">室內空氣品質維護管理專責人員</span><span class="en">Indoor Air Quality Maintenance Management Specialist</span><span class="law ehs-only"><span class="zh">依《室內空氣品質管理法》，公告場所應設置之專責人員</span><span class="en">Required under the Indoor Air Quality Act</span></span><span class="cno"><span class="zh">證號<span class="cno-l">：(115)環部研證字第</span><span class="cno-s"> </span>IA020236<span class="cno-l">號</span></span><span class="en">Certificate No. IA020236 (MOENV)</span></span></span>
+          <span class="cert-name"><span class="zh">室內空氣品質維護管理專責人員</span><span class="en">Indoor Air Quality Maintenance Management Specialist</span><span class="law ehs-only"><span class="zh">依《室內空氣品質管理法》，公告場所應設置之專責人員</span><span class="en">Required under the Indoor Air Quality Act</span></span><span class="cno"><span class="zh">證號：(115)環部研證字第IA020236號</span><span class="en">Certificate No. IA020236 (MOENV)</span></span></span>
           <span class="status"><span class="zh">2026/08 取得<span class="cno-short">・證號 IA020236</span></span><span class="en">Aug 2026 · certified<span class="cno-short"> · No. IA020236</span></span></span>
         </li>
         <li class="done">
           <span class="dot"><svg width="10" height="8" viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4.2 3.7 6.8 9 1.2" fill="none" stroke="var(--paper)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="cert-name"><span class="zh">甲級廢棄物處理專責人員</span><span class="en">Waste Disposal Technician (Class A)</span><span class="law ehs-only"><span class="zh">依《廢棄物清理法》，事業應設置之專責人員</span><span class="en">Required under the Waste Disposal Act</span></span><span class="cno"><span class="zh">證號<span class="cno-l">：(115)環部研證字第</span><span class="cno-s"> </span>HA160629<span class="cno-l">號</span></span><span class="en">Certificate No. HA160629 (MOENV)</span></span></span>
+          <span class="cert-name"><span class="zh">甲級廢棄物處理專責人員</span><span class="en">Waste Disposal Technician (Class A)</span><span class="law ehs-only"><span class="zh">依《廢棄物清理法》，事業應設置之專責人員</span><span class="en">Required under the Waste Disposal Act</span></span><span class="cno"><span class="zh">證號：(115)環部研證字第HA160629號</span><span class="en">Certificate No. HA160629 (MOENV)</span></span></span>
           <span class="status"><span class="zh">2026/10 取得<span class="cno-short">・證號 HA160629</span></span><span class="en">Oct 2026 · certified<span class="cno-short"> · No. HA160629</span></span></span>
         </li>
         <li>
@@ -1190,7 +1189,7 @@ main.wrap{display:flex;flex-direction:column}
           <h3><span class="zh">東海大學學生宿舍／全民英檢（GEPT）</span><span class="en">Tunghai University Student Housing / GEPT</span></h3>
           <p class="role"><span class="zh">宿舍管理員（2 年）／考場作業人員（兼職）</span><span class="en">Resident Assistant (2 yrs) / Exam Staff (part-time)</span></p>
           <ul class="pts">
-            <li class="ps-en-hide"><span class="zh">負責百人宿舍公共安全與住民糾紛協調；考場兼職試卷點收零失誤。</span><span class="en">Safety and dispute mediation in a 100-resident dorm; exam-paper check-in with zero errors.</span></li>
+            <li><span class="zh">負責百人宿舍公共安全與住民糾紛協調；考場兼職試卷點收零失誤。</span><span class="en">Safety and dispute mediation in a 100-resident dorm; exam-paper check-in with zero errors.</span></li>
           </ul>
         </div>
       </li>
