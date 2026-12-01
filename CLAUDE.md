@@ -46,8 +46,8 @@
 
 ## 內容注意
 - 求職方向：EHS 版投環安衛工程師；研發版投電池／材料研發工程師。
-- 期刊投稿：Advanced Science（2026/12 起；之前投 Advanced Science、Nature Communications），不公開稿件編號，顯示「審稿中」。
-- 英文的下載按鈕與分頁標題用「Download CV (PDF)」「CV」，不要用帶重音的「Résumé」（使用者覺得像怪字）。
+- 期刊投稿：Advanced Science（2026/12 起；之前投 Advanced Energy Materials、Nature Communications），不公開稿件編號，顯示「審稿中」。
+- 英文的下載按鈕與分頁標題用「Download CV (PDF)」「CV」，底部列按鈕用「Download CV」，不要用帶重音的「Résumé」（使用者覺得像怪字）。
 - 儀器原廠名稱：中文寫「TA Waters」（台灣的稱呼），英文寫「TA Instruments」。
 - 代理商：中文「勝綻科技」，英文「Sunbloom Technology」（公司全名 Sunbloom Technology Inc.）。
 - 化學品安全：使用者只懂基礎（標示法規、爆炸上下限、容許濃度、通風換氣），不要寫成「化學品安全」專長；標題類文字用「實驗室安全」。實際操作經驗（手套箱鋰金屬、有機溶劑電解液等）可以照實寫。
