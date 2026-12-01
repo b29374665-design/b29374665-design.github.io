@@ -49,6 +49,13 @@ for (const lang of ['zh', 'en']) {
   await page.evaluate(() => document.fonts.ready);
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(async () => { await document.fonts.load('400 12px "Print TC"', '郭'); await document.fonts.load('700 12px "Print TC"', '郭'); await document.fonts.ready; });
+  // room left on the page, per column (A4 minus 7 mm margins = 283 mm tall, 190 mm wide)
+  await page.setViewportSize({ width: 718, height: 1070 });
+  console.log(`isep-${lang} room left (mm):`, JSON.stringify(await page.evaluate(() => {
+    const mm = 96 / 25.4, top = document.querySelector('.print-head').getBoundingClientRect().top;
+    const bottom = sel => Math.max(...[...document.querySelectorAll(sel + ' > *')].map(e => e.getBoundingClientRect().bottom));
+    return { main: +(283 - (bottom('.print-sheet .ps-main') - top) / mm).toFixed(1), side: +(283 - (bottom('.print-sheet .ps-side') - top) / mm).toFixed(1) };
+  })));
   const file = `resume-isep-${lang}.pdf`;
   const pdf = await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
