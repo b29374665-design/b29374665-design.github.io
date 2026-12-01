@@ -2,6 +2,10 @@
 // Fails (and so leaves the old PDFs alone) if either sheet no longer fits on one A4 page.
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const url = pathToFileURL('index.html').href;
 const browser = await chromium.launch();
@@ -20,14 +24,38 @@ for (const [role, lang] of [['ehs', 'zh'], ['ehs', 'en'], ['rd', 'zh'], ['rd', '
   if (pages !== 1) throw new Error(`${file} has ${pages} pages; shorten the content or the print styles`);
   await page.close();
 }
-// ISEP page (isep/index.html) has its own one-page print résumé
+// ISEP page (isep/index.html) has its own one-page print résumé.
+// Chromium embeds the web font (variable) and the system Noto CJK (CFF) as Type 3 fonts, which made the
+// Chinese PDF ~2.4 MB; print-fonts.py builds small static TrueType subsets of exactly the characters on the
+// two print sheets, injected for the PDF only (the live site is unchanged).
 const isepUrl = pathToFileURL('isep/index.html').href;
+const fontDir = mkdtempSync(join(tmpdir(), 'isep-fonts-'));
+let chars = '';
+for (const lang of ['zh', 'en']) {
+  const page = await browser.newPage();
+  await page.goto(isepUrl + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'load' });
+  await page.emulateMedia({ media: 'print' });
+  chars += await page.evaluate(() => document.querySelector('.print-head').innerText + document.querySelector('.print-sheet').innerText);
+  await page.close();
+}
+writeFileSync(join(fontDir, 'chars.txt'), chars);
+console.log(execFileSync('python3', ['.github/scripts/print-fonts.py', join(fontDir, 'chars.txt'), fontDir]).toString().trim());
+const printFontCss = [400, 700].map(w => `@font-face{font-family:"Print TC";font-weight:${w};src:url(data:font/ttf;base64,${readFileSync(join(fontDir, `print-tc-${w}.ttf`)).toString('base64')}) format("truetype")}`).join('')
+  + '@media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--sans:"Print TC","Noto Sans TC",sans-serif}}';
 for (const lang of ['zh', 'en']) {
   const page = await browser.newPage();
   await page.goto(isepUrl + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'networkidle' });
+  await page.addStyleTag({ content: printFontCss });
   await page.evaluate(() => document.fonts.ready);
   await page.emulateMedia({ media: 'print' });
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => { await document.fonts.load('400 12px "Print TC"', '郭'); await document.fonts.load('700 12px "Print TC"', '郭'); await document.fonts.ready; });
+  // room left on the page, per column (A4 minus 7 mm margins = 283 mm tall, 190 mm wide)
+  await page.setViewportSize({ width: 718, height: 1070 });
+  console.log(`isep-${lang} room left (mm):`, JSON.stringify(await page.evaluate(() => {
+    const mm = 96 / 25.4, top = document.querySelector('.print-head').getBoundingClientRect().top;
+    const bottom = sel => Math.max(...[...document.querySelectorAll(sel + ' > *')].map(e => e.getBoundingClientRect().bottom));
+    return { main: +(283 - (bottom('.print-sheet .ps-main') - top) / mm).toFixed(1), side: +(283 - (bottom('.print-sheet .ps-side') - top) / mm).toFixed(1) };
+  })));
   const file = `resume-isep-${lang}.pdf`;
   const pdf = await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;

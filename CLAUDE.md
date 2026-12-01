@@ -27,8 +27,15 @@
 - 同步輻射（TLS 20A1／TPS 27A2／TPS 45A2）：網站在專長區與儀器設備（最後一格）都有。PDF：EHS 中文在右下角「同步輻射光束線實驗」小卡；EHS 英文右欄已滿，放在儀器設備「Operation」組；研發版在「材料分析儀器」組（EHS PDF 隱藏該組）。網站卡片與 PDF 小卡的圖示用國家同步輻射研究中心（NSRRC）標誌，樣式比照學校校徽（描成單色、用文字顏色）。
 - 右欄右緣會被頁面邊界裁掉約 1px：靠右緣的框線或圖要內縮（校徽 1.5mm、同步輻射小卡 0.8mm）。
 - 儀器名稱「Anton Paar DMA 5002/Lovis 2001」較長：PDF 儀器設備「操作」組把它排第一，讓 ARES-G3 和手套箱共用一行；研發版英文 PDF 專長區只寫「Viscometer (DMA 5002/Lovis 2001)」（網站是「Viscometer & densimeter」），否則會變兩頁。
-- EHS 版 PDF 不顯示 Advanced Energy Materials 下方的說明段落（和「共同作者：負責 TGA 熱重分析量測」重複），網站與研發版照常顯示。
+- EHS 版 PDF 不顯示 Advanced Science 下方的說明段落（和「共同作者：負責 TGA 熱重分析量測」重複），網站與研發版照常顯示。
 - 改內容後在本機先確認兩種語言都是一頁（英文版較長，列印時縮到 91%；版面已很滿，加內容前先量剩餘空間）。
+
+## ISEP 版（`isep/index.html`，獨立檔案，不影響根目錄）
+- 列印履歷另產生 `resume-isep-zh.pdf`／`resume-isep-en.pdf`，同樣必須 A4 一頁。中英列印都不縮放（zoom 1），正文 8.8–9.2pt；加字前先量剩餘空間（英文較緊）。
+- PDF 用 `.github/scripts/print-fonts.py` 在 CI 產生思源黑體 TrueType 子集，只注入 PDF（網站不變），中文 PDF 約 0.2 MB。
+- 網頁中文字型分 3 段向 Google Fonts 要子集（每段網址 < 4,000 字元），加了 unicode-range；失敗就載完整字型。
+- 三張線稿插圖是外部 SVG（`isep/illu-*.svg`），用 CSS mask 上色，深色模式自動跟著變。
+- 底部列有深淺色切換（存 `cv-theme`），GoatCounter 事件：pdf-zh、pdf-en、methods-open、lang-en、copy-email。
 
 ## 設計偏好
 - 配色：暖米色底、橘（#c9603a）、杏色、可可棕；支援深色模式，顏色用 CSS 變數，不要寫死。
@@ -39,7 +46,7 @@
 
 ## 內容注意
 - 求職方向：EHS 版投環安衛工程師；研發版投電池／材料研發工程師。
-- 期刊投稿：Advanced Energy Materials（2026/11 起；原投 Nature Communications），不公開稿件編號，顯示「審稿中」。
+- 期刊投稿：Advanced Science（2026/12 起；之前投 Advanced Science、Nature Communications），不公開稿件編號，顯示「審稿中」。
 - 英文的下載按鈕與分頁標題用「Download CV (PDF)」「CV」，不要用帶重音的「Résumé」（使用者覺得像怪字）。
 - 儀器原廠名稱：中文寫「TA Waters」（台灣的稱呼），英文寫「TA Instruments」。
 - 代理商：中文「勝綻科技」，英文「Sunbloom Technology」（公司全名 Sunbloom Technology Inc.）。
@@ -50,5 +57,5 @@
 - SEED 經歷標題：EHS 版寫「永續電化學能源發展中心（SEED）・教育部特色領域研究中心」；研發版維持「SEED 大型研究中心（臺科大）」。
 - 環保專責證照取得時間：乙級廢水 2026/06、室內空品 2026/08、甲級廢棄物 2026/10。
   - 正式名稱與證號：乙級廢（污）水處理專責人員 (115)環部研證字第GB040231號；室內空氣品質維護管理專責人員 (115)環部研證字第IA020236號；甲級廢棄物處理專責人員 (115)環部研證字第HA160629號。
-  - 中文網站與中文 PDF 顯示完整證號；英文網站寫「Certificate No. …」，英文 PDF 版面已滿，只在日期後面加「No. …」。
+  - 中文網站顯示完整證號、英文網站寫「Certificate No. …」；PDF（中英、ISEP 版）只在日期後面加短證號（「證號 GB040231」／「No. …」）。
 - 有日期的資訊要記得更新：職安證照考試（乙級、甲級都是 2027/03）、研討會（2026 化工年會 12/5–6 逢甲大學發表後，可改成「已發表」）。
