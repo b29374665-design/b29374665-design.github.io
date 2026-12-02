@@ -965,12 +965,6 @@ main.wrap{display:flex;flex-direction:column}
   #cv .print-sheet .cno{display:none}#cv .print-sheet .cno-short{display:inline}
   .print-head h1{white-space:nowrap}
   
-  /* English sheet: software as one compact text line */
-  #cv[data-lang="en"] .print-sheet .apps{display:block;margin-top:.6mm;font-size:7.2pt;line-height:1.45}
-  #cv[data-lang="en"] .print-sheet .app{display:inline;padding:0;box-shadow:none}
-  #cv[data-lang="en"] .print-sheet .app svg{display:none}
-  #cv[data-lang="en"] .print-sheet .app div,#cv[data-lang="en"] .print-sheet .app b{display:inline}
-  #cv[data-lang="en"] .print-sheet .app:not(:last-child)::after{content:" · ";color:var(--muted)}
   /* English sheet is tighter: keep the three main procurement items */
   #cv[data-lang="en"] .print-sheet .ps-inst ul.pills:last-of-type li:nth-child(n+4){display:none}
   #cv[data-lang="en"] .print-sheet .ps-sync{display:none!important}#cv[data-lang="en"] .print-sheet .ps-inst li.sync-pill{display:block!important}
