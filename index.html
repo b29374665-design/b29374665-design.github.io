@@ -975,6 +975,25 @@ main.wrap{display:flex;flex-direction:column}
   .ph-qr{width:14mm;height:14mm;display:block}
   #cv[data-lang="en"] .ph-qr.zh,#cv:not([data-lang="en"]) .ph-qr.en{display:none}
 }
+/* ===== Motion layer (2026/12): hero airflow + evolved-gas canvas, onset ping, hero text rise, section reveal.
+   Screen only. Content is visible without JS; print and prefers-reduced-motion get none of it. ===== */
+.ip-air{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+.ip-air.flow{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.16) 12%,rgba(0,0,0,.5) 40%,#000 66%);mask-image:linear-gradient(100deg,rgba(0,0,0,.16) 12%,rgba(0,0,0,.5) 40%,#000 66%)}
+@media (max-width:980px){.ip-air.flow{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.35) 45%,#000 82%);mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.35) 45%,#000 82%)}}
+.ip-ping{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:1.5px solid var(--burnt);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .ip-ping.on{animation:ip-ping 3.8s cubic-bezier(.2,.6,.3,1) infinite}
+  .ip-hero-in>*{animation:ip-rise 1s cubic-bezier(.2,.7,.2,1) backwards}
+  .ip-hero-in>:nth-child(2){animation-delay:.07s}.ip-hero-in>:nth-child(3){animation-delay:.14s}
+  .ip-hero-in>:nth-child(4){animation-delay:.21s}.ip-hero-in>:nth-child(5){animation-delay:.28s}
+  .ip-hero-in>.ip-fig{animation:ip-fade 1.6s .2s ease-out backwards}
+  #cv.rv-on .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--rv-d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--rv-d,0s)}
+  #cv.rv-on .rv.rv-in{opacity:1;transform:none}
+}
+@keyframes ip-ping{0%{transform:scale(.4);opacity:0}10%{opacity:.7}100%{transform:scale(3.4);opacity:0}}
+@keyframes ip-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes ip-fade{from{opacity:0}}
+@media print{.ip-air,.ip-ping{display:none!important}#cv .rv{opacity:1!important;transform:none!important}}
 </style>
 
 </head>
@@ -2261,6 +2280,169 @@ main.wrap{display:flex;flex-direction:column}
   [].forEach.call(document.querySelectorAll('a[href="#methods"]'),function(a){a.addEventListener('click',function(){gc('methods-open')})});
   var le=document.getElementById('lang-en');if(le)le.addEventListener('click',function(){gc('lang-en')});
   [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){gc('copy-email')})});
+})();
+</script>
+<script>
+/* Hero motion layer: slow "airflow" streamlines that bend over the step of the TGA curve, and small "evolved gas" motes
+   rising from the mass-loss step once the curve has been drawn past it, plus a soft ping on the onset point.
+   Two canvases, no libraries. Off for prefers-reduced-motion and Save-Data; fewer particles and 30 fps on small screens;
+   paused while the hero is off screen or the tab is hidden. The hero is never printed, so the PDFs are unaffected. */
+(function(){
+  var hero=document.querySelector('.ip-hero'),line=document.querySelector('.ip-line'),tip=document.querySelector('.ip-tip'),
+      tipbox=document.querySelector('.ip-tipbox');
+  if(!hero||!line||!tipbox||!window.requestAnimationFrame||!line.getPointAtLength||!window.getComputedStyle)return;
+  var mqR=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  if((mqR&&mqR.matches)||(navigator.connection&&navigator.connection.saveData))return;
+  var svg=line.ownerSVGElement,flow=document.createElement('canvas'),gas=document.createElement('canvas'),fx,gx;
+  try{fx=flow.getContext('2d');gx=gas.getContext('2d')}catch(e){}
+  if(!fx||!gx||!svg)return;
+  flow.className='ip-air flow';gas.className='ip-air gas';
+  flow.setAttribute('aria-hidden','true');gas.setAttribute('aria-hidden','true');
+  hero.insertBefore(gas,hero.firstChild);hero.insertBefore(flow,hero.firstChild);
+  var ping=document.createElement('i');ping.className='ip-ping';tipbox.appendChild(ping);
+
+  /* the curve in viewBox units (1440 x 330, stretched to the curve box) */
+  var VB=[],L=line.getTotalLength(),i,N=160,onsetK=0,dropA=0,dropB=0;
+  for(i=0;i<=N;i++){var q=line.getPointAtLength(L*i/N);VB.push([q.x,q.y])}
+  while(onsetK<N&&VB[onsetK][0]<700)onsetK++;
+  dropA=onsetK;dropB=onsetK;while(dropB<N&&VB[dropB][0]<1060)dropB++;
+  ping.style.left=(VB[onsetK][0]/14.4).toFixed(3)+'%';ping.style.top=(VB[onsetK][1]/3.3).toFixed(3)+'%';
+
+  var W=0,H=0,bx=0,by=0,bw=1,bh=1,dpr=1,small=false,curveY=[],slope=[],P=[],G=[],nFlow=0,gasRate=1,col,gcol,dark=false;
+  function rgb(h){h=(h||'').trim();if(h[0]!=='#')return'201,96,58';if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];
+    return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)].join(',')}
+  function colours(){var cs=getComputedStyle(hero),p=rgb(cs.getPropertyValue('--paper')).split(',');
+    dark=(+p[0]+ +p[1]+ +p[2])<300;
+    col=rgb(cs.getPropertyValue(dark?'--apricot':'--burnt'));gcol=rgb(cs.getPropertyValue(dark?'--apricot':'--burnt'))}
+  function geometry(){
+    var r=hero.getBoundingClientRect(),c=svg.getBoundingClientRect();
+    W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));
+    bx=c.left-r.left;by=c.top-r.top;bw=Math.max(1,c.width);bh=Math.max(1,c.height);
+    small=W<640;dpr=Math.min(window.devicePixelRatio||1,small?1.5:2);
+    [flow,gas].forEach(function(cv){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)});
+    fx.setTransform(dpr,0,0,dpr,0,0);gx.setTransform(dpr,0,0,dpr,0,0);
+    /* curve height and slope for every pixel column */
+    curveY=new Float32Array(W+2);slope=new Float32Array(W+2);var j=0;
+    for(var x=0;x<=W+1;x++){var v=(x-bx)/bw*1440;
+      if(v<=VB[0][0]){curveY[x]=by+VB[0][1]/330*bh;continue}
+      if(v>=VB[N][0]){curveY[x]=by+VB[N][1]/330*bh;continue}
+      while(j<N-1&&VB[j+1][0]<v)j++;
+      var a=VB[j],b=VB[j+1],t=(v-a[0])/Math.max(1e-6,b[0]-a[0]);curveY[x]=by+(a[1]+(b[1]-a[1])*t)/330*bh}
+    for(x=0;x<=W;x++)slope[x]=curveY[Math.min(W+1,x+1)]-curveY[Math.max(0,x-1)];
+    for(x=0;x<=W;x++)slope[x]/=2;
+    nFlow=Math.max(16,Math.min(small?26:64,Math.round(W*H/15000)));gasRate=small?.7:1.5;
+    while(P.length<nFlow)P.push(spawn({},true));if(P.length>nFlow)P.length=nFlow;
+  }
+  function spawn(p,first){
+    p.x=first?Math.random()*W:-10-Math.random()*60;p.y=Math.random()*H*1.05;
+    p.s=16+Math.random()*20;p.a=.45+Math.random()*.55;p.age=0;p.life=8+Math.random()*10;
+    p.born=first?Math.random()*2.6:0;p.h=[];p.ht=0;p.w=Math.random()<.18?1.4:1;return p}
+  function field(x,y,t){return Math.sin(x*.0023+t*.11)*.5+Math.sin(y*.0051-t*.07+x*.0011)*.5}
+
+  var tipX=-1,tipRead=0,start=0,pinged=false,noAnim=!tip||!tip.animate;
+  function readTip(now){
+    if(noAnim||now-start>7600){tipX=1e9;return}
+    if(now-tipRead<90)return;tipRead=now;
+    var l=parseFloat(getComputedStyle(tip).left);if(!isNaN(l))tipX=bx+l;
+  }
+  function addGas(){
+    var k=dropA+Math.floor(Math.random()*Math.max(1,dropB-dropA)),x=bx+VB[k][0]/1440*bw+(Math.random()-.5)*8;
+    if(x>tipX-6||G.length>(small?18:40))return;
+    var ring=Math.random()<.28;
+    G.push({x:x,y:by+VB[k][1]/330*bh-2,vx:3+Math.random()*6,vy:-(9+Math.random()*13),r:ring?2.4+Math.random()*1.8:1+Math.random()*1.6,
+      ring:ring,age:0,life:5.5+Math.random()*4,ph:Math.random()*6.3,m:.55+Math.random()*.45});
+  }
+
+  var raf=0,last=0,acc=0,seen=true,running=false;
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(!start)start=now;
+    var dt=last?(now-last)/1000:0;
+    if(small&&dt<1/31&&last)return;
+    last=now;dt=Math.min(dt,.05);
+    var t=(now-start)/1000;readTip(now);
+    if(!pinged&&tipX>=bx+VB[onsetK][0]/1440*bw){pinged=true;ping.classList.add('on')}
+    /* airflow */
+    fx.clearRect(0,0,W,H);fx.lineCap='round';fx.lineJoin='round';
+    var B=[[],[],[],[],[]],p,k,n,amax=dark?.26:.2;
+    for(k=0;k<P.length;k++){p=P[k];
+      if(p.born>0){p.born-=dt;continue}
+      p.age+=dt;
+      var xi=Math.max(0,Math.min(W,p.x|0)),d=curveY[xi]-p.y,wgt=Math.exp(-Math.abs(d)/70),ang=field(p.x,p.y,t)*.42,
+          vx=p.s*Math.cos(ang),vy=p.s*Math.sin(ang)*.7;
+      vy=vy*(1-wgt)+slope[xi]*vx*wgt;
+      p.x+=vx*dt;p.y+=vy*dt;p.ht+=dt;
+      if(p.ht>.085){p.ht=0;p.h.push(p.x,p.y);if(p.h.length>48)p.h.splice(0,2)}
+      if(p.x>W+40||p.y<-40||p.y>H+40||p.age>p.life){spawn(p,false);continue}
+      var life=Math.min(1,p.age/1.4,(p.life-p.age)/1.6),m=p.h.length/2;
+      if(m<2||life<=0)continue;
+      for(n=0;n<m-1;n++){var bkt=Math.min(4,Math.floor(n/(m-1)*5));B[bkt].push(p.h[2*n],p.h[2*n+1],p.h[2*n+2],p.h[2*n+3],life*p.a,p.w)}
+      B[4].push(p.h[2*m-2],p.h[2*m-1],p.x,p.y,life*p.a,p.w);
+    }
+    for(k=0;k<5;k++){var S=B[k];if(!S.length)continue;
+      /* split each alpha band by line weight and a coarse per-line alpha so a band is two or three strokes */
+      for(var wi=0;wi<2;wi++){var wv=wi?1.4:1;for(var lv=0;lv<3;lv++){
+        fx.beginPath();var any=false;
+        for(n=0;n<S.length;n+=6){if((S[n+5]>1)!==(wv>1))continue;var lb=Math.min(2,Math.floor(S[n+4]*3));if(lb!==lv)continue;
+          fx.moveTo(S[n],S[n+1]);fx.lineTo(S[n+2],S[n+3]);any=true}
+        if(!any)continue;
+        fx.lineWidth=wv;fx.strokeStyle='rgba('+col+','+(amax*(k+1)/5*(lv+1)/3).toFixed(3)+')';fx.stroke()}}
+    }
+    /* evolved gas */
+    gx.clearRect(0,0,W,H);
+    if(tipX>bx+VB[dropA][0]/1440*bw){acc+=dt*gasRate;while(acc>=1){acc-=1;addGas()}}
+    for(k=G.length-1;k>=0;k--){var g=G[k];g.age+=dt;
+      if(g.age>g.life){G.splice(k,1);continue}
+      var f=field(g.x,g.y,t);g.x+=(g.vx+f*4)*dt;g.y+=g.vy*dt;g.vy*=1-.05*dt;
+      var gx0=g.x+Math.sin(g.age*.9+g.ph)*5,al=Math.min(1,g.age/.9,(g.life-g.age)/(g.life*.45))*g.m*(dark?.5:.42);
+      if(al<=0)continue;
+      gx.beginPath();gx.arc(gx0,g.y,g.r*(1+g.age/g.life*.6),0,6.2832);
+      if(g.ring){gx.lineWidth=1;gx.strokeStyle='rgba('+gcol+','+al.toFixed(3)+')';gx.stroke()}
+      else{gx.fillStyle='rgba('+gcol+','+al.toFixed(3)+')';gx.fill()}
+    }
+  }
+  function run(){var go=seen&&!document.hidden;if(go&&!running){running=true;last=0;raf=requestAnimationFrame(frame)}
+    else if(!go&&running){running=false;cancelAnimationFrame(raf)}}
+  function stop(){running=false;cancelAnimationFrame(raf);flow.remove();gas.remove();ping.remove()}
+
+  colours();geometry();
+  var rt=0;function resized(){clearTimeout(rt);rt=setTimeout(geometry,120)}
+  if(window.ResizeObserver)new ResizeObserver(resized).observe(hero);else addEventListener('resize',resized);
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;run()}).observe(hero);
+  document.addEventListener('visibilitychange',run);
+  if(window.MutationObserver)new MutationObserver(colours).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  var mqD=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function on(mq,fn){if(!mq)return;if(mq.addEventListener)mq.addEventListener('change',fn);else if(mq.addListener)mq.addListener(fn)}
+  on(mqD,function(){setTimeout(colours,0)});on(mqR,function(e){if(e.matches)stop()});
+  run();
+})();
+</script>
+<script>
+/* Sections rise in as they scroll into view. Only items that start below the first screen are hidden, and only once the
+   observer exists (rv-on); each item is revealed for good on first sight and then loses the helper classes.
+   Nothing applies to print (main.wrap is not printed) or to prefers-reduced-motion. */
+(function(){
+  var cv=document.getElementById('cv'),secs=document.querySelectorAll('main.wrap > .sec');
+  if(!cv||!secs.length||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var items=[],vh=window.innerHeight||800;
+  [].forEach.call(secs,function(s){
+    [].forEach.call(s.children,function(c){
+      if(c.classList.contains('sec-head')){items.push(c);return}
+      [].forEach.call(c.children,function(g){if(g.classList.contains('ip-grid'))[].push.apply(items,g.children);else items.push(g)});
+    });
+  });
+  items=items.filter(function(e){return e.getBoundingClientRect().top>vh*.92});
+  if(!items.length)return;
+  function done(e){e.classList.remove('rv','rv-in');e.style.removeProperty('--rv-d')}
+  var io=new IntersectionObserver(function(entries){
+    var b=0;
+    entries.forEach(function(en){if(!en.isIntersecting)return;var e=en.target,d=Math.min(b++,5)*.08;
+      io.unobserve(e);e.style.setProperty('--rv-d',d+'s');e.classList.add('rv-in');setTimeout(function(){done(e)},1100+d*1000)});
+  },{rootMargin:'0px 0px -8% 0px',threshold:0});
+  items.forEach(function(e){e.classList.add('rv');io.observe(e)});
+  cv.classList.add('rv-on');
+  addEventListener('beforeprint',function(){items.forEach(done);cv.classList.remove('rv-on')});
 })();
 </script>
 <script data-goatcounter="https://kuochenchih.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
