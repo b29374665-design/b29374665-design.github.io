@@ -34,7 +34,9 @@ jobs:
             echo "$f pages main=$(pdfinfo out/pdf-main/$f.pdf | awk '/^Pages/{print $2}') branch=$(pdfinfo $f.pdf | awk '/^Pages/{print $2}') diffpx=$(compare -metric AE out/pdf-cmp/$f-main-1.png out/pdf-cmp/$f-branch-1.png out/pdf-cmp/$f-diff.png 2>&1 || true)" | tee -a out/pdf-compare.txt
           done
       - name: Screenshots and GIF
-        run: node .github/preview/shots.mjs
+        run: |
+          (python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          node .github/preview/shots.mjs
       - name: GIF
         run: |
           for v in out/video/*.webm; do

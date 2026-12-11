@@ -3,13 +3,13 @@ import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
 import { mkdirSync, writeFileSync, readdirSync, renameSync } from 'node:fs';
 mkdirSync('out/shots', { recursive: true }); mkdirSync('out/video', { recursive: true });
-const url = pathToFileURL('index.html').href;
+const url = 'http://127.0.0.1:8080/index.html';
 const browser = await chromium.launch();
 const log = [];
 async function open(name, opts, q = '') {
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
-  page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') log.push(`[${name}] ${m.type()}: ${m.text()}`) });
+  page.on('console', m => { if ((m.type() === 'error' || m.type() === 'warning') && !/goatcounter|gc\.zgo|ERR_FAILED|ERR_NAME|fonts\.g/.test(m.text() + (m.location().url || ''))) log.push(`[${name}] ${m.type()}: ${m.text()}`) });
   page.on('pageerror', e => log.push(`[${name}] pageerror: ${e.message}`));
   await page.goto(url + q, { waitUntil: 'load' });
   return { ctx, page };
