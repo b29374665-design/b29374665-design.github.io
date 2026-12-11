@@ -1,0 +1,75 @@
+# TEMPORARY (isep-motion only): screenshots, a GIF and a PDF comparison for review. Removed before merging.
+name: Preview shots
+on:
+  push:
+    branches: [isep-motion]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk poppler-utils imagemagick ffmpeg
+          pip3 install --break-system-packages fonttools
+      - name: Keep the committed PDFs for comparison
+        run: mkdir -p out/pdf-main && cp resume-zh.pdf resume-en.pdf resume-rd-zh.pdf resume-rd-en.pdf out/pdf-main/
+      - name: Build PDFs from this branch
+        run: node .github/scripts/make-pdf.mjs | tee out/make-pdf.log
+      - name: Compare PDFs (rendered pixels)
+        run: |
+          mkdir -p out/pdf-cmp
+          for f in resume-zh resume-en resume-rd-zh resume-rd-en; do
+            cp $f.pdf out/pdf-cmp/$f-branch.pdf
+            pdftoppm -r 110 -png out/pdf-main/$f.pdf out/pdf-cmp/$f-main
+            pdftoppm -r 110 -png $f.pdf out/pdf-cmp/$f-branch
+            echo "$f pages main=$(pdfinfo out/pdf-main/$f.pdf | awk '/^Pages/{print $2}') branch=$(pdfinfo $f.pdf | awk '/^Pages/{print $2}') diffpx=$(compare -metric AE out/pdf-cmp/$f-main-1.png out/pdf-cmp/$f-branch-1.png out/pdf-cmp/$f-diff.png 2>&1 || true)" | tee -a out/pdf-compare.txt
+          done
+      - name: Screenshots and GIF
+        run: |
+          (python3 -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &) ; sleep 2
+          node .github/preview/shots.mjs
+      - name: GIF
+        run: |
+          for v in out/video/*.webm; do [ -e "$v" ] || continue
+            b=$(basename $v .webm)
+            ffmpeg -y -loglevel error -i $v -vf "fps=14,scale=720:-1:flags=lanczos,palettegen=max_colors=96" out/$b-pal.png
+            ffmpeg -y -loglevel error -i $v -i out/$b-pal.png -lavfi "fps=14,scale=720:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4" out/$b.gif
+            rm out/$b-pal.png
+          done
+          ls -la out out/shots
+      - name: Report as annotations
+        if: always()
+        run: |
+          while IFS= read -r l; do echo "::notice title=pdf::$l"; done < out/pdf-compare.txt
+          grep -E "room left|page\(s\)" out/make-pdf.log | while IFS= read -r l; do echo "::notice title=make-pdf::$l"; done
+      - name: Page log (1)
+        if: always()
+        run: head -n 9 out/log.txt | while IFS= read -r l; do echo "::notice title=page::$l"; done
+      - name: Page log (2)
+        if: always()
+        run: tail -n +10 out/log.txt | head -n 9 | while IFS= read -r l; do echo "::notice title=page2::$l"; done
+      - name: Page log (3)
+        if: always()
+        run: tail -n +19 out/log.txt | head -n 9 | while IFS= read -r l; do echo "::notice title=page3::$l"; done
+      - name: Publish screenshots to a temporary branch (tmp/preview-shots, deleted before merging)
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cd out/shots && for f in *.png; do convert "$f" -resize '1440x>' -quality 82 "/tmp/pub/${f%.png}.jpg"; done
+          cp ../log.txt ../pdf-compare.txt /tmp/pub/ 2>/dev/null || true
+          cd /tmp/pub && git init -q -b tmp/preview-shots && git add -A
+          git -c user.name=preview -c user.email=preview@users.noreply.github.com commit -qm "preview ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tmp/preview-shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: out
+          retention-days: 7
