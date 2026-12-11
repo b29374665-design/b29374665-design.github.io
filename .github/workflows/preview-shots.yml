@@ -4,7 +4,7 @@ on:
   push:
     branches: [feat/hero-motion]
 permissions:
-  contents: read
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-24.04
@@ -60,6 +60,14 @@ jobs:
       - name: Page log (3)
         if: always()
         run: tail -n +19 out/log.txt | head -n 9 | while IFS= read -r l; do echo "::notice title=page3::$l"; done
+      - name: Publish screenshots to a temporary branch (tmp/preview-shots, deleted before merging)
+        if: always()
+        run: |
+          mkdir -p /tmp/pub && cd out/shots && for f in *.png; do convert "$f" -resize '1440x>' -quality 82 "/tmp/pub/${f%.png}.jpg"; done
+          cp ../log.txt ../pdf-compare.txt /tmp/pub/ 2>/dev/null || true
+          cd /tmp/pub && git init -q -b tmp/preview-shots && git add -A
+          git -c user.name=preview -c user.email=preview@users.noreply.github.com commit -qm "preview ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tmp/preview-shots
       - uses: actions/upload-artifact@v4
         with:
           name: preview

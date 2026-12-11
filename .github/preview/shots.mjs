@@ -18,7 +18,7 @@ const shot = (page, f, o = {}) => page.screenshot({ path: `out/shots/${f}.png`, 
 // desktop light, timeline of the hero
 {
   const { ctx, page } = await open('desktop', { viewport: { width: 1440, height: 900 } });
-  for (const t of [600, 2500, 4500, 9000]) { await page.waitForTimeout(t === 600 ? 600 : t - (t === 2500 ? 600 : t === 4500 ? 2500 : 4500)); await shot(page, `desktop-${t}ms`); }
+  { let prev = 0; for (const t of [1500, 3500, 5500, 7000, 9500]) { await page.waitForTimeout(t - prev); prev = t; await shot(page, `desktop-${t}ms`); } }
   // frame timing over 3 s
   const ft = await page.evaluate(() => new Promise(r => { const a = []; let l = 0; function f(n) { if (l) a.push(n - l); l = n; if (a.length < 180) requestAnimationFrame(f); else { a.sort((x, y) => x - y); r({ median: a[90].toFixed(1), p95: a[171].toFixed(1), max: a[179].toFixed(1) }) } } requestAnimationFrame(f) }));
   log.push(`[desktop] frame ms ${JSON.stringify(ft)}`);
@@ -30,6 +30,24 @@ const shot = (page, f, o = {}) => page.screenshot({ path: `out/shots/${f}.png`, 
   await page.waitForTimeout(1600); await shot(page, 'desktop-reveal-done');
   log.push(`[desktop] still hidden after reveal: ${await page.evaluate(() => [...document.querySelectorAll('#why-ehs .rv:not(.rv-in)')].length)}`);
   await page.evaluate(() => document.getElementById('licenses').scrollIntoView()); await page.waitForTimeout(1600); await shot(page, 'desktop-licenses');
+  await ctx.close();
+}
+
+// new parts: live illustrations, methods toggle, footer
+for (const [nm, vp, scheme, q] of [['d', { width: 1440, height: 900 }, 'light', ''], ['dk', { width: 1440, height: 900 }, 'dark', ''], ['en', { width: 1440, height: 900 }, 'light', '?lang=en'], ['m', { width: 390, height: 800, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 'light', '']]) {
+  const { ctx, page } = await open('parts-' + nm, { viewport: vp, colorScheme: scheme }, q);
+  await page.waitForTimeout(1200);
+  log.push(`[parts-${nm}] live illustrations ${await page.evaluate(() => document.querySelectorAll('.illu-live').length)}`);
+  const go = async (sel, block = 'center') => page.evaluate(([s, b]) => document.querySelector(s).scrollIntoView({ block: b }), [sel, block]);
+  await go('#research .paper');
+  if (nm === 'd') { await page.waitForTimeout(900); await shot(page, `${nm}-paper-drawing`); await page.waitForTimeout(3000); } else await page.waitForTimeout(3900);
+  await shot(page, `${nm}-paper`);
+  if (nm === 'd') { await page.waitForTimeout(3000); await shot(page, `${nm}-paper-idle`); await page.locator('#research .paper .illu-live').screenshot({ path: `out/shots/${nm}-laptop-zoom.png` }); }
+  await go('#methods .intro-row'); await page.waitForTimeout(4200); await shot(page, `${nm}-methods`);
+  if (nm === 'd') { await page.waitForTimeout(2500); await page.locator('#methods .illu-live').screenshot({ path: `out/shots/${nm}-hotplate-zoom.png` }); await page.hover('.methods-toggle'); await page.waitForTimeout(500); await page.locator('.methods-toggle').screenshot({ path: `out/shots/${nm}-toggle-hover.png` }); }
+  log.push(`[parts-${nm}] drawn ${await page.evaluate(() => [...document.querySelectorAll('.illu-live')].map(s => s.className.baseVal).join(' | '))}`);
+  await go('#contact', 'end'); await page.waitForTimeout(1800); await shot(page, `${nm}-footer`);
+  if (nm === 'd') { await page.click('#contact .mc-btn.copy').catch(() => {}); await page.waitForTimeout(300); await page.locator('#contact .mail-card').screenshot({ path: `out/shots/${nm}-card-copied.png` }); }
   await ctx.close();
 }
 // English desktop
