@@ -1028,7 +1028,7 @@ main.wrap{display:flex;flex-direction:column}
 .methods-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
 .mt-icons{display:flex;gap:8px}
 .mt-ic{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:46px;padding:8px 6px 6px;border-radius:14px;background:rgba(255,247,241,.1);background:color-mix(in srgb,var(--on-block) 10%,transparent);transition:transform .35s cubic-bezier(.2,.7,.2,1) calc(var(--i)*40ms),background .25s}
-.mt-ic svg{display:block;width:30px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mt-ic svg{display:block;width:32px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .mt-ic i{font:600 9.5px/1 var(--latin);font-style:normal;letter-spacing:.12em;opacity:.85}
 .methods-toggle:hover .mt-ic{transform:translateY(-3px);background:color-mix(in srgb,var(--on-block) 16%,transparent)}
 @media (prefers-reduced-motion:no-preference){
@@ -1042,8 +1042,8 @@ main.wrap{display:flex;flex-direction:column}
 }
 
 /* Contact: a large email card, place and availability as small tags, the battery-and-drop pattern drifting slowly */
-.foot-inner{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px 56px;align-items:center}
-.foot-tags{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.foot-inner{grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:40px 48px;align-items:center}
+.foot-tags{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .foot-tags li{display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 11px;border-radius:999px;font-size:13px;letter-spacing:.08em;line-height:1.3;background:rgba(255,247,241,.08);background:color-mix(in srgb,var(--on-block) 8%,transparent);border:1px solid rgba(255,247,241,.16);border-color:color-mix(in srgb,var(--on-block) 16%,transparent)}
 .foot-tags li .en{letter-spacing:.03em}
 .foot-tags svg{width:15px;height:15px;flex-shrink:0;fill:none;stroke:var(--apricot);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -1055,7 +1055,7 @@ main.wrap{display:flex;flex-direction:column}
 .mc-addr{display:inline-block;margin-top:16px;color:inherit}
 .mc-addr b{font:500 clamp(22px,2.9vw,32px)/1.25 var(--latin);letter-spacing:.005em;user-select:all;word-break:break-all}
 .mail-card .mail{margin-top:22px;gap:10px}
-.mc-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.mc-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;font:600 12.5px/1 var(--sans);letter-spacing:.07em;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
 .mc-btn .en{letter-spacing:.02em}
 .mc-btn svg{width:15px;height:15px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mc-send{background:var(--apricot);color:var(--cocoa)}
@@ -2541,7 +2541,7 @@ main.wrap{display:flex;flex-direction:column}
    slow movements: the researcher's head tilts, a curve is plotted on the laptop screen, the flask bubbles, the coffee steams.
    The plain mask illustration stays in place unless every step works; nothing runs for prefers-reduced-motion or in print. */
 (function(){
-  var els=document.querySelectorAll('.illu-card .illu-m,.illu-side .illu-m');
+  var els=[].filter.call(document.querySelectorAll('.illu-card .illu-m,.illu-side .illu-m'),function(e){return !e.closest('.print-sheet')});
   if(!els.length||!window.fetch||!window.DOMParser||!('IntersectionObserver' in window)||!window.requestAnimationFrame)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var NS='http://www.w3.org/2000/svg',
