@@ -39,7 +39,7 @@ jobs:
           node .github/preview/shots.mjs
       - name: GIF
         run: |
-          for v in out/video/*.webm; do
+          for v in out/video/*.webm; do [ -e "$v" ] || continue
             b=$(basename $v .webm)
             ffmpeg -y -loglevel error -i $v -vf "fps=14,scale=720:-1:flags=lanczos,palettegen=max_colors=96" out/$b-pal.png
             ffmpeg -y -loglevel error -i $v -i out/$b-pal.png -lavfi "fps=14,scale=720:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4" out/$b.gif

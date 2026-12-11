@@ -43,6 +43,12 @@ for (const [nm, vp, scheme, q] of [['d', { width: 1440, height: 900 }, 'light', 
   if (nm === 'd') { await page.waitForTimeout(900); await shot(page, `${nm}-paper-drawing`); await page.waitForTimeout(3000); } else await page.waitForTimeout(3900);
   await shot(page, `${nm}-paper`);
   if (nm === 'd') { await page.waitForTimeout(3000); await shot(page, `${nm}-paper-idle`); await page.locator('#research .paper .illu-live').screenshot({ path: `out/shots/${nm}-laptop-zoom.png` }); }
+  if (nm === 'd' || nm === 'dk') log.push(`[parts-${nm}] paper text/illu width ${await page.evaluate(() => { const p = document.querySelector('#research .paper'); return [p.querySelector('.paper-text').offsetWidth, p.querySelector('.illu-card').offsetWidth] })}`);
+  if (nm === 'dk') await page.locator('#research .paper').screenshot({ path: `out/shots/dk-paper-card.png` });
+  await go('#work .illu-band');
+  if (nm === 'd') { await page.waitForTimeout(1300); await shot(page, `${nm}-sofa-drawing`); await page.waitForTimeout(3400); } else await page.waitForTimeout(4700);
+  await page.locator('#work .illu-band').screenshot({ path: `out/shots/${nm}-sofa.png` });
+  if (nm === 'd') { await page.waitForTimeout(2600); await page.locator('#work .illu-band').screenshot({ path: `out/shots/${nm}-sofa-idle.png` }); }
   await go('#methods .intro-row'); await page.waitForTimeout(4200); await shot(page, `${nm}-methods`);
   if (nm === 'd') { await page.waitForTimeout(2500); await page.locator('#methods .illu-live').screenshot({ path: `out/shots/${nm}-hotplate-zoom.png` }); await page.hover('.methods-toggle'); await page.waitForTimeout(500); await page.locator('.methods-toggle').screenshot({ path: `out/shots/${nm}-toggle-hover.png` }); }
   log.push(`[parts-${nm}] drawn ${await page.evaluate(() => [...document.querySelectorAll('.illu-live')].map(s => s.className.baseVal).join(' | '))}`);
@@ -50,6 +56,19 @@ for (const [nm, vp, scheme, q] of [['d', { width: 1440, height: 900 }, 'light', 
   if (nm === 'd') { await page.click('#contact .mc-btn.copy').catch(() => {}); await page.waitForTimeout(300); await page.locator('#contact .mail-card').screenshot({ path: `out/shots/${nm}-card-copied.png` }); }
   await ctx.close();
 }
+// copy with the Clipboard API refused
+{ const { ctx, page } = await open('copy', { viewport: { width: 390, height: 800, deviceScaleFactor: 2, isMobile: true, hasTouch: true } });
+  await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('blocked')) } }) });
+  await page.evaluate(() => document.querySelector('#contact').scrollIntoView({ block: 'end' })); await page.waitForTimeout(800);
+  await page.click('#contact .mc-btn.copy'); await page.waitForTimeout(250);
+  log.push(`[copy] blocked API -> class "${await page.evaluate(() => document.querySelector('#contact .mc-btn.copy').className)}"`);
+  await page.locator('#contact .mail-card').screenshot({ path: 'out/shots/m-card-copied.png' }); await ctx.close(); }
+// first screen on phones
+for (const [w, h] of [[390, 844], [390, 664], [320, 568], [360, 740]]) {
+  const { ctx, page } = await open(`fs${w}x${h}`, { viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await page.waitForTimeout(7000); await shot(page, `first-${w}x${h}`);
+  log.push(`[fs${w}x${h}] ${await page.evaluate(() => { const c = document.querySelector('.ip-curve').getBoundingClientRect(), hr = document.querySelector('.ip-hero').getBoundingClientRect(), b = document.querySelector('.bar').getBoundingClientRect(), n = document.querySelector('.ip-note').getBoundingClientRect(); return `hero ${Math.round(hr.height)} curve ${Math.round(c.top)}-${Math.round(c.bottom)} note bottom ${Math.round(n.bottom)} bar top ${Math.round(b.top)}` })}`);
+  await ctx.close(); }
 // English desktop
 { const { ctx, page } = await open('desktop-en', { viewport: { width: 1440, height: 900 } }, '?lang=en'); await page.waitForTimeout(8000); await shot(page, 'desktop-en'); await ctx.close(); }
 // dark
@@ -67,12 +86,6 @@ for (const w of [390, 320]) {
   log.push(`[reduced] canvases ${await page.evaluate(() => document.querySelectorAll('.ip-air').length)}, rv-on ${await page.evaluate(() => document.getElementById('cv').classList.contains('rv-on'))}`); await ctx.close(); }
 // JS off: content visible
 { const { ctx, page } = await open('nojs', { viewport: { width: 1440, height: 900 }, javaScriptEnabled: false }); await page.waitForTimeout(800); await shot(page, 'no-js-full', { fullPage: true }); await ctx.close(); }
-// hero video (for the GIF)
-for (const [n, w, h, scheme] of [['hero-desktop', 1280, 720, 'light'], ['hero-dark', 1280, 720, 'dark'], ['hero-mobile', 390, 760, 'light']]) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme, recordVideo: { dir: 'out/video', size: { width: w, height: h } } });
-  const page = await ctx.newPage(); await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(11000);
-  const v = page.video(); await ctx.close(); renameSync(await v.path(), `out/video/${n}.webm`);
-}
 writeFileSync('out/log.txt', log.join('\n') + '\n');
 console.log(log.join('\n'));
 await browser.close();
