@@ -2364,7 +2364,7 @@ main.wrap{display:flex;flex-direction:column}
     if(!pinged&&tipX>=bx+VB[onsetK][0]/1440*bw){pinged=true;ping.classList.add('on')}
     /* airflow */
     fx.clearRect(0,0,W,H);fx.lineCap='round';fx.lineJoin='round';
-    var B=[[],[],[],[],[]],p,k,n,amax=dark?.26:.2;
+    var B=[[],[],[],[],[]],p,k,n,amax=dark?.3:.26;
     for(k=0;k<P.length;k++){p=P[k];
       if(p.born>0){p.born-=dt;continue}
       p.age+=dt;
