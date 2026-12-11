@@ -44,6 +44,12 @@ jobs:
             rm out/$b-pal.png
           done
           ls -la out out/shots
+      - name: Report as annotations
+        if: always()
+        run: |
+          while IFS= read -r l; do echo "::notice title=pdf::$l"; done < out/pdf-compare.txt
+          grep -E "room left|page\(s\)" out/make-pdf.log | while IFS= read -r l; do echo "::notice title=make-pdf::$l"; done
+          while IFS= read -r l; do echo "::notice title=page::$l"; done < out/log.txt
       - uses: actions/upload-artifact@v4
         with:
           name: preview

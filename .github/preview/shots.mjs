@@ -22,6 +22,7 @@ const shot = (page, f, o = {}) => page.screenshot({ path: `out/shots/${f}.png`, 
   // frame timing over 3 s
   const ft = await page.evaluate(() => new Promise(r => { const a = []; let l = 0; function f(n) { if (l) a.push(n - l); l = n; if (a.length < 180) requestAnimationFrame(f); else { a.sort((x, y) => x - y); r({ median: a[90].toFixed(1), p95: a[171].toFixed(1), max: a[179].toFixed(1) }) } } requestAnimationFrame(f) }));
   log.push(`[desktop] frame ms ${JSON.stringify(ft)}`);
+  log.push(`[desktop] painted px ${JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.ip-air')].map(c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0, mx = 0; for (let i = 3; i < d.length; i += 4) { if (d[i]) n++; if (d[i] > mx) mx = d[i] } return { cls: c.className, w: c.width, h: c.height, painted: n, maxAlpha: mx } })))}`);
   log.push(`[desktop] canvases ${await page.evaluate(() => document.querySelectorAll('.ip-air').length)}, ping on ${await page.evaluate(() => !!document.querySelector('.ip-ping.on'))}`);
   // scroll reveal: jump to Why EHS, catch mid-transition and after
   await page.evaluate(() => document.getElementById('why-ehs').scrollIntoView());
