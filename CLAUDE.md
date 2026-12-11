@@ -15,6 +15,7 @@
 
 ## 網站結構
 - **兩個版本、兩個檔案（2026/12 改版）：** 根目錄 `index.html` 是通用環安衛（EHS）版（由舊 ISEP 版改成，已移除所有台積電／ISEP 內容）；`rd/index.html` 是電池／材料研發版（舊根目錄檔案，`data-role` 固定為 `rd`）。舊連結 `/?role=rd` 會自動轉到 `/rd/`。**不要**再放任何特定公司的客製內容到公開網站。
+- **例外：`isep/`（台積電 ISEP 面試版）**：2026/12/11 應使用者要求從歷史還原，原樣保留、加 `noindex`，首頁與研發版都**不**連到它；`resume-isep-*.pdf` 是靜態檔，CI 不會重新產生。要改 ISEP 頁內容時再另外處理 PDF。
 - 單一檔案 `index.html`（CSS、JS、SVG 插圖都寫在裡面），中英雙語用 `.zh` / `.en` 切換；`?lang=en` 直接開英文版。
 - **不要**依瀏覽器語言自動切成英文（會影響 Google 中文搜尋）。
 - 流量統計：GoatCounter，帳號代碼 `kuochenchih`（https://kuochenchih.goatcounter.com）。
