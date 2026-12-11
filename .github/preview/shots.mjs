@@ -15,7 +15,7 @@ async function open(name, opts, path) {
   return { ctx, page };
 }
 const shot = (page, f, o = {}) => page.screenshot({ path: `out/shots/${f}.png`, ...o });
-const el = (page, sel, f) => page.locator(sel).first().screenshot({ path: `out/shots/${f}.png` });
+const el = async (page, sel, f) => { try { await page.locator(sel).first().screenshot({ path: `out/shots/${f}.png`, timeout: 8000 }) } catch (e) { log.push(`[shot ${f}] failed: ${e.message.split('\n')[0]}`) } };
 const go = (page, sel, block = 'center') => page.evaluate(([s, b]) => document.querySelector(s).scrollIntoView({ block: b }), [sel, block]);
 // ISEP desktop hero timeline
 {

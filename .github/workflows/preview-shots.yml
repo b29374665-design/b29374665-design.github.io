@@ -65,6 +65,8 @@ jobs:
         run: |
           mkdir -p /tmp/pub && cd out/shots && for f in *.png; do convert "$f" -resize '1440x>' -quality 82 "/tmp/pub/${f%.png}.jpg"; done
           cp ../log.txt ../pdf-compare.txt /tmp/pub/ 2>/dev/null || true
+          for f in ../pdf-cmp/*-diff.png; do [ -e "$f" ] && convert "$f" -quality 85 /tmp/pub/$(basename ${f%.png}).jpg; done
+          for f in ../pdf-cmp/resume-rd-en-main-1.png ../pdf-cmp/resume-rd-en-branch-1.png; do [ -e "$f" ] && cp "$f" /tmp/pub/; done
           cd /tmp/pub && git init -q -b tmp/preview-shots && git add -A
           git -c user.name=preview -c user.email=preview@users.noreply.github.com commit -qm "preview ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" tmp/preview-shots
