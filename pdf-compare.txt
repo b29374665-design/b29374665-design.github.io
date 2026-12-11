@@ -1,0 +1,4 @@
+resume-zh pages main=1 branch=1 diffpx=0
+resume-en pages main=1 branch=1 diffpx=0
+resume-rd-zh pages main=1 branch=1 diffpx=0
+resume-rd-en pages main=1 branch=1 diffpx=0

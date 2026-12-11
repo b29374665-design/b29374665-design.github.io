@@ -1,0 +1,9 @@
+[rd-d] canvases 2, ping 1
+[rd-d] live illu-live il-on il-done | illu-live il-on il-done | illu-live il-feather il-on il-done; leftover rv 0
+[rd-dk] live illu-live il-on il-done | illu-live il-on il-done | illu-live il-feather il-on il-done; leftover rv 0
+[rd-m] live illu-live il-on il-done | illu-live il-on il-done | illu-live il-feather il-on il-done; leftover rv 0
+[rd-en] live illu-live il-on il-done | illu-live il-on il-done | illu-live il-feather il-on il-done; leftover rv 0
+[rd-fs390x844] curve 524-634 bar top 756 scrollW 390
+[rd-fs320x640] curve 518-628 bar top 552 scrollW 320
+[rd-reduced] canvases 0, live 0, rv 0
+[rd-print] visible hero 3
