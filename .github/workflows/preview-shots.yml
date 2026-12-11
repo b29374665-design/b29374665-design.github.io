@@ -1,0 +1,51 @@
+# TEMPORARY (feat/hero-motion only): screenshots, a GIF and a PDF comparison for review. Removed before merging.
+name: Preview shots
+on:
+  push:
+    branches: [feat/hero-motion]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: |
+          npm install --no-save playwright@1.56
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk poppler-utils imagemagick ffmpeg
+          pip3 install --break-system-packages fonttools
+      - name: Keep the committed PDFs for comparison
+        run: mkdir -p out/pdf-main && cp resume-zh.pdf resume-en.pdf resume-rd-zh.pdf resume-rd-en.pdf out/pdf-main/
+      - name: Build PDFs from this branch
+        run: node .github/scripts/make-pdf.mjs | tee out/make-pdf.log
+      - name: Compare PDFs (rendered pixels)
+        run: |
+          mkdir -p out/pdf-cmp
+          for f in resume-zh resume-en resume-rd-zh resume-rd-en; do
+            cp $f.pdf out/pdf-cmp/$f-branch.pdf
+            pdftoppm -r 110 -png out/pdf-main/$f.pdf out/pdf-cmp/$f-main
+            pdftoppm -r 110 -png $f.pdf out/pdf-cmp/$f-branch
+            echo "$f pages main=$(pdfinfo out/pdf-main/$f.pdf | awk '/^Pages/{print $2}') branch=$(pdfinfo $f.pdf | awk '/^Pages/{print $2}') diffpx=$(compare -metric AE out/pdf-cmp/$f-main-1.png out/pdf-cmp/$f-branch-1.png out/pdf-cmp/$f-diff.png 2>&1 || true)" | tee -a out/pdf-compare.txt
+          done
+      - name: Screenshots and GIF
+        run: node .github/preview/shots.mjs
+      - name: GIF
+        run: |
+          for v in out/video/*.webm; do
+            b=$(basename $v .webm)
+            ffmpeg -y -loglevel error -i $v -vf "fps=14,scale=720:-1:flags=lanczos,palettegen=max_colors=96" out/$b-pal.png
+            ffmpeg -y -loglevel error -i $v -i out/$b-pal.png -lavfi "fps=14,scale=720:-1:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=4" out/$b.gif
+            rm out/$b-pal.png
+          done
+          ls -la out out/shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: out
+          retention-days: 7
