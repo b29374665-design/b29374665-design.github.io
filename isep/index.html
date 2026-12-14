@@ -862,7 +862,7 @@ main.wrap{display:flex;flex-direction:column}
   #cv:not([data-role="rd"]) .print-sheet .pts{gap:.25mm}
   #cv:not([data-role="rd"]) .print-sheet .train li{padding:.1mm 0}
 
-  /* sidebar: licences */
+  /* sidebar: licenses */
   .print-sheet .track{margin:0;max-width:none}
   .print-sheet .track li{grid-template-columns:3.4mm minmax(0,1fr);gap:0 2mm;padding-block:.55mm;align-items:start;break-inside:avoid}
   .print-sheet .track li+li{border-top:.5pt solid var(--line)}
@@ -975,7 +975,18 @@ main.wrap{display:flex;flex-direction:column}
 .train li>div{min-width:0}.train .role.date{white-space:normal}.train .ptitle i{overflow-wrap:anywhere}
 /* PDF header QR */
 .ph-qrbox{display:none}
+/* web review fixes: heading phrase breaks, menu row alignment, short-window hero, legend, equation box */
+.sec-head h2 .nw{display:inline-block}
+.menu-list li{display:flex}.menu-list a{flex:1;align-content:flex-end}.menu-list .small{flex-basis:100%}
+@media (min-width:761px) and (max-height:760px){.menu{padding-top:36px}.menu-list{margin-top:14px}.menu-list a{padding:8px 0}.menu-list .big{font-size:26px}}
+@media (min-width:981px) and (max-height:760px){.ip-fig{width:min(42%,500px)}}
+.ip-cmp .cap .lg{white-space:nowrap}
+.eq.eq-sm{font-size:13px!important;padding-inline:12px}
+.pdf-only{display:none}
 @media print{
+  /* 975-case study line, PDF only */
+  #cv .print-sheet .ps-case{display:block!important;margin-top:1.6mm;font-size:8.4pt;line-height:1.45;color:var(--ink)}
+  #cv[data-lang="en"] .print-sheet .ps-case .en{line-height:1.38}
   .quick,.progress,.theme-btn{display:none!important}
   #cv .print-sheet .cno{display:none}#cv .print-sheet .cno-short{display:inline}
   .print-head h1{white-space:nowrap}
@@ -1168,7 +1179,7 @@ main.wrap{display:flex;flex-direction:column}
     <p class="ip-sub"><span class="zh">化工碩士生<span class="ip-sep">，</span><span class="ip-l2">環保專責人員（廢水、廢棄物、室內空品）</span></span><span class="en">M.S. in Chemical Engineering<span class="ip-sep">, </span><span class="ip-l2">licensed environmental specialist (wastewater, waste, indoor air)</span></span></p>
     <a class="hero-dl" data-pdf href="../resume-isep-zh.pdf" download hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zh">下載履歷 PDF</span><span class="en">Download CV (PDF)</span><small>A4・1 page</small></a>
     <figure class="ip-fig">
-    <div class="ip-illu" role="img" aria-label="畢業生坐在山丘上，望向城市、家與未來的線條插畫"></div>
+    <div class="ip-illu" role="img" aria-label="畢業生坐在山丘上，望向城市、家與未來的線條插畫 / Line art of a graduate on a hill looking toward a city, a home and the future"></div>
     <p class="ip-note"><span class="zh">背景是熱重分析（TGA）的失重曲線，虛線是分解起始溫度。<b>在危害發生前找出那一點</b>，就是我想在 ISEP 做的事。</span><span class="en">The curve behind this page is a TGA mass-loss curve; the dashed line marks the decomposition onset. <b>Finding that point before a hazard happens</b> is what I want to do at ISEP.</span></p>
     </figure>
   </div>
@@ -1177,7 +1188,7 @@ main.wrap{display:flex;flex-direction:column}
 <nav class="quick" aria-label="30 秒速覽 / Quick links">
   <p class="quick-k"><span class="zh">30 秒速覽</span><span class="en">30-second tour</span></p>
   <ul>
-    <li><a href="#licenses"><span class="zh">環保三證</span><span class="en">3 environmental licences</span></a></li>
+    <li><a href="#licenses"><span class="zh">環保三證</span><span class="en">3 environmental licenses</span></a></li>
     <li><a href="#cases"><span class="zh">975 件職災分析</span><span class="en">975-case incident study</span></a></li>
     <li><a href="#controls"><span class="zh">控制層級實作</span><span class="en">Hazard controls</span></a></li>
     <li><a href="#tsmc"><span class="zh">台積電永續對照</span><span class="en">TSMC EHS targets</span></a></li>
@@ -1188,12 +1199,12 @@ main.wrap{display:flex;flex-direction:column}
 <header class="print-head">
   <div>
     <h1><span class="zh">郭晨志</span><span class="en">KUO, CHEN CHIH</span><small><span class="zh">KUO, CHEN CHIH</span><span class="en">郭晨志</span></small></h1>
-    <p class="ph-role"><span class="ehs-only"><span class="zh">化工碩士生 ／ 環保專責人員（廢水・廢棄物・室內空品）</span><span class="en">M.S. in Chemical Engineering · Licensed environmental specialist</span></span></p>
+    <p class="ph-role"><span class="ehs-only"><span class="zh">化工碩士生 ／ <span style="white-space:nowrap">環保專責人員（廢水・廢棄物・室內空品）</span></span><span class="en">M.S. in Chemical Engineering · Licensed environmental specialist</span></span></p>
     <p class="ph-seek"><b><span class="zh">求職方向</span><span class="en">Seeking</span></b><span class="ehs-only"><span class="zh">ISEP 環安衛工程師</span><span class="en">ISEP EHS Engineer</span></span></p>
   </div>
-  <div class="ph-contact"><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="m2 4.5 6 4.5 6-4.5"/></svg><span class="ph-l"><span class="zh">信箱</span><span class="en">Email</span></span><a href="mailto:b29374665@gmail.com">b29374665@gmail.com</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 1.8 6.6 4.9 5 6.2c.8 1.9 2.4 3.5 4.3 4.3l1.3-1.6 3.1 1.4-.5 2.7c-.1.5-.5.8-1 .8C6.5 13.6 2.4 9.5 2.2 3.8c0-.5.3-.9.8-1z"/></svg><span class="ph-l"><span class="zh">電話</span><span class="en">Phone</span></span><a class="zh" href="tel:+886966521882">0966-521-882</a><a class="en" href="tel:+886966521882">+886 966 521 882</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="ph-l"><span class="zh">個人網站</span><span class="en">Website</span></span><a class="zh" href="https://b29374665-design.github.io/isep/">b29374665-design.github.io/isep</a><a class="en" href="https://b29374665-design.github.io/isep/?lang=en">b29374665-design.github.io/isep</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.8-4.4 4.8-8a4.8 4.8 0 0 0-9.6 0c0 3.6 4.8 8 4.8 8z"/><circle cx="8" cy="6.5" r="1.7"/></svg><span class="zh">新北市新莊區・可出差／外派／輪班</span><span class="en">Xinzhuang, New Taipei · Open to travel / relocation / shifts</span></div><div><span class="ph-l"><span class="zh">其他</span><span class="en">Other</span></span><span class="zh">免役・汽車駕照・預聘，預計 2027/10 到職</span><span class="en">Exempt · Car licence · Pre-hire, from Oct 2027</span></div></div>
-  <div class="ph-qrbox"><svg class="ph-qr zh" viewBox="-1 -1 27 27" role="img" aria-label="QR code"><path fill="currentColor" d="M0 0h3v1h-3zM4 0h1v1h-1zM10 0h1v1h-1zM12 0h2v1h-2zM20 0h1v1h-1zM22 0h3v1h-3zM0 1h3v1h-3zM4 1h1v1h-1zM6 1h3v1h-3zM10 1h3v1h-3zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h3v1h-3zM0 2h3v1h-3zM4 2h1v1h-1zM7 2h1v1h-1zM14 2h5v1h-5zM20 2h1v1h-1zM22 2h3v1h-3zM4 3h1v1h-1zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h4v1h-4zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h5v1h-5zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h5v1h-5zM7 5h3v1h-3zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h2v1h-2zM0 6h3v1h-3zM4 6h4v1h-4zM9 6h4v1h-4zM15 6h2v1h-2zM18 6h2v1h-2zM21 6h1v1h-1zM23 6h1v1h-1zM0 7h4v1h-4zM5 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h4v1h-4zM20 7h1v1h-1zM22 7h1v1h-1zM0 8h7v1h-7zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h3v1h-3zM18 8h1v1h-1zM21 8h1v1h-1zM0 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h2v1h-2zM4 10h1v1h-1zM7 10h2v1h-2zM10 10h2v1h-2zM15 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM23 10h2v1h-2zM0 11h4v1h-4zM5 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM16 11h3v1h-3zM20 11h1v1h-1zM22 11h1v1h-1zM2 12h1v1h-1zM4 12h2v1h-2zM7 12h2v1h-2zM10 12h6v1h-6zM21 12h4v1h-4zM0 13h2v1h-2zM5 13h1v1h-1zM7 13h2v1h-2zM12 13h2v1h-2zM18 13h2v1h-2zM0 14h1v1h-1zM3 14h6v1h-6zM10 14h2v1h-2zM15 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h5v1h-5zM20 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM1 16h1v1h-1zM3 16h2v1h-2zM7 16h1v1h-1zM10 16h4v1h-4zM16 16h1v1h-1zM18 16h1v1h-1zM24 16h1v1h-1zM0 17h1v1h-1zM2 17h2v1h-2zM5 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM18 17h3v1h-3zM22 17h1v1h-1zM1 18h5v1h-5zM7 18h1v1h-1zM11 18h2v1h-2zM15 18h1v1h-1zM17 18h6v1h-6zM24 18h1v1h-1zM6 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM18 19h1v1h-1zM22 19h3v1h-3zM0 20h5v1h-5zM6 20h2v1h-2zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2zM20 20h1v1h-1zM22 20h3v1h-3zM4 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM0 22h3v1h-3zM4 22h1v1h-1zM6 22h4v1h-4zM11 22h3v1h-3zM15 22h1v1h-1zM18 22h5v1h-5zM24 22h1v1h-1zM0 23h3v1h-3zM4 23h1v1h-1zM6 23h1v1h-1zM8 23h3v1h-3zM12 23h1v1h-1zM14 23h4v1h-4zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h2v1h-2zM0 24h3v1h-3zM4 24h1v1h-1zM6 24h2v1h-2zM11 24h1v1h-1zM13 24h2v1h-2zM16 24h2v1h-2zM20 24h1v1h-1zM22 24h3v1h-3z"/></svg><svg class="ph-qr en" viewBox="-1 -1 31 31" role="img" aria-label="QR code"><path fill="currentColor" d="M0 0h3v1h-3zM4 0h1v1h-1zM7 0h3v1h-3zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM24 0h1v1h-1zM26 0h3v1h-3zM0 1h3v1h-3zM4 1h1v1h-1zM6 1h2v1h-2zM9 1h1v1h-1zM14 1h2v1h-2zM20 1h3v1h-3zM24 1h1v1h-1zM26 1h3v1h-3zM0 2h3v1h-3zM4 2h1v1h-1zM8 2h1v1h-1zM10 2h4v1h-4zM16 2h3v1h-3zM21 2h1v1h-1zM24 2h1v1h-1zM26 2h3v1h-3zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h5v1h-5zM19 3h1v1h-1zM24 3h1v1h-1zM0 4h5v1h-5zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h5v1h-5zM10 5h2v1h-2zM13 5h1v1h-1zM18 5h2v1h-2zM21 5h1v1h-1zM0 6h3v1h-3zM4 6h5v1h-5zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h3v1h-3zM20 6h1v1h-1zM22 6h2v1h-2zM25 6h1v1h-1zM27 6h1v1h-1zM0 7h4v1h-4zM5 7h1v1h-1zM7 7h1v1h-1zM13 7h3v1h-3zM17 7h5v1h-5zM23 7h3v1h-3zM28 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM9 8h2v1h-2zM18 8h3v1h-3zM22 8h2v1h-2zM25 8h3v1h-3zM1 9h2v1h-2zM5 9h1v1h-1zM7 9h3v1h-3zM12 9h1v1h-1zM14 9h1v1h-1zM17 9h5v1h-5zM24 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM3 10h2v1h-2zM6 10h2v1h-2zM9 10h1v1h-1zM15 10h1v1h-1zM17 10h2v1h-2zM20 10h3v1h-3zM26 10h2v1h-2zM0 11h1v1h-1zM2 11h1v1h-1zM7 11h2v1h-2zM10 11h4v1h-4zM16 11h2v1h-2zM19 11h1v1h-1zM21 11h5v1h-5zM1 12h2v1h-2zM4 12h2v1h-2zM7 12h1v1h-1zM11 12h3v1h-3zM18 12h1v1h-1zM22 12h2v1h-2zM25 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h2v1h-2zM14 13h1v1h-1zM17 13h3v1h-3zM21 13h1v1h-1zM23 13h1v1h-1zM28 13h1v1h-1zM0 14h3v1h-3zM4 14h5v1h-5zM10 14h1v1h-1zM12 14h2v1h-2zM15 14h1v1h-1zM17 14h1v1h-1zM21 14h2v1h-2zM26 14h1v1h-1zM0 15h3v1h-3zM5 15h1v1h-1zM7 15h2v1h-2zM14 15h4v1h-4zM21 15h1v1h-1zM24 15h2v1h-2zM27 15h1v1h-1zM4 16h7v1h-7zM13 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM23 16h2v1h-2zM26 16h2v1h-2zM1 17h1v1h-1zM5 17h2v1h-2zM8 17h2v1h-2zM12 17h3v1h-3zM16 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM28 17h1v1h-1zM1 18h1v1h-1zM4 18h6v1h-6zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h2v1h-2zM26 18h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM10 19h3v1h-3zM14 19h1v1h-1zM16 19h3v1h-3zM21 19h1v1h-1zM24 19h2v1h-2zM27 19h1v1h-1zM0 20h8v1h-8zM11 20h3v1h-3zM15 20h1v1h-1zM18 20h2v1h-2zM23 20h1v1h-1zM26 20h2v1h-2zM2 21h1v1h-1zM6 21h3v1h-3zM10 21h2v1h-2zM13 21h1v1h-1zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM25 21h1v1h-1zM27 21h2v1h-2zM1 22h4v1h-4zM6 22h3v1h-3zM10 22h1v1h-1zM12 22h4v1h-4zM20 22h7v1h-7zM6 23h3v1h-3zM14 23h1v1h-1zM17 23h2v1h-2zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM0 24h5v1h-5zM6 24h1v1h-1zM8 24h3v1h-3zM13 24h4v1h-4zM18 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h1v1h-1zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h3v1h-3zM17 25h1v1h-1zM19 25h4v1h-4zM26 25h1v1h-1zM28 25h1v1h-1zM0 26h3v1h-3zM4 26h1v1h-1zM6 26h2v1h-2zM9 26h1v1h-1zM14 26h2v1h-2zM18 26h1v1h-1zM22 26h6v1h-6zM0 27h3v1h-3zM4 27h1v1h-1zM6 27h3v1h-3zM10 27h3v1h-3zM17 27h2v1h-2zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM0 28h3v1h-3zM4 28h1v1h-1zM6 28h3v1h-3zM11 28h6v1h-6zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h2v1h-2z"/></svg><span><span class="zh">網站版</span><span class="en">Web</span></span></div>
-  <img class="ph-photo" src="photo.jpg" alt="郭晨志 照片" width="360" height="487">
+  <div class="ph-contact"><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="m2 4.5 6 4.5 6-4.5"/></svg><span class="ph-l"><span class="zh">信箱</span><span class="en">Email</span></span><a href="mailto:b29374665@gmail.com">b29374665@gmail.com</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 1.8 6.6 4.9 5 6.2c.8 1.9 2.4 3.5 4.3 4.3l1.3-1.6 3.1 1.4-.5 2.7c-.1.5-.5.8-1 .8C6.5 13.6 2.4 9.5 2.2 3.8c0-.5.3-.9.8-1z"/></svg><span class="ph-l"><span class="zh">電話</span><span class="en">Phone</span></span><a class="zh" href="tel:+886966521882">0966-521-882</a><a class="en" href="tel:+886966521882">+886 966 521 882</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="ph-l"><span class="zh">個人網站</span><span class="en">Website</span></span><a class="zh" href="https://b29374665-design.github.io/isep/">b29374665-design.github.io/isep</a><a class="en" href="https://b29374665-design.github.io/isep/?lang=en">b29374665-design.github.io/isep</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.8-4.4 4.8-8a4.8 4.8 0 0 0-9.6 0c0 3.6 4.8 8 4.8 8z"/><circle cx="8" cy="6.5" r="1.7"/></svg><span class="zh">新北市新莊區・可出差／外派／輪班</span><span class="en">Xinzhuang, New Taipei · Open to travel / relocation / shifts</span></div><div><span class="ph-l"><span class="zh">其他</span><span class="en">Other</span></span><span class="zh">免役・汽車駕照・預聘，預計 2027/10 到職</span><span class="en">Pre-hire, from Oct 2027</span></div></div>
+  <div class="ph-qrbox"><svg class="ph-qr zh" viewBox="-1 -1 27 27" role="img" aria-label="QR code"><path fill="currentColor" d="M0 0h3v1h-3zM4 0h1v1h-1zM10 0h1v1h-1zM12 0h2v1h-2zM20 0h1v1h-1zM22 0h3v1h-3zM0 1h3v1h-3zM4 1h1v1h-1zM6 1h3v1h-3zM10 1h3v1h-3zM15 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h3v1h-3zM0 2h3v1h-3zM4 2h1v1h-1zM7 2h1v1h-1zM14 2h5v1h-5zM20 2h1v1h-1zM22 2h3v1h-3zM4 3h1v1h-1zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h4v1h-4zM18 3h1v1h-1zM20 3h1v1h-1zM0 4h5v1h-5zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h5v1h-5zM7 5h3v1h-3zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h2v1h-2zM0 6h3v1h-3zM4 6h4v1h-4zM9 6h4v1h-4zM15 6h2v1h-2zM18 6h2v1h-2zM21 6h1v1h-1zM23 6h1v1h-1zM0 7h4v1h-4zM5 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h4v1h-4zM20 7h1v1h-1zM22 7h1v1h-1zM0 8h7v1h-7zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h3v1h-3zM18 8h1v1h-1zM21 8h1v1h-1zM0 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h2v1h-2zM4 10h1v1h-1zM7 10h2v1h-2zM10 10h2v1h-2zM15 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM23 10h2v1h-2zM0 11h4v1h-4zM5 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM16 11h3v1h-3zM20 11h1v1h-1zM22 11h1v1h-1zM2 12h1v1h-1zM4 12h2v1h-2zM7 12h2v1h-2zM10 12h6v1h-6zM21 12h4v1h-4zM0 13h2v1h-2zM5 13h1v1h-1zM7 13h2v1h-2zM12 13h2v1h-2zM18 13h2v1h-2zM0 14h1v1h-1zM3 14h6v1h-6zM10 14h2v1h-2zM15 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM23 14h2v1h-2zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h5v1h-5zM20 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM1 16h1v1h-1zM3 16h2v1h-2zM7 16h1v1h-1zM10 16h4v1h-4zM16 16h1v1h-1zM18 16h1v1h-1zM24 16h1v1h-1zM0 17h1v1h-1zM2 17h2v1h-2zM5 17h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM18 17h3v1h-3zM22 17h1v1h-1zM1 18h5v1h-5zM7 18h1v1h-1zM11 18h2v1h-2zM15 18h1v1h-1zM17 18h6v1h-6zM24 18h1v1h-1zM6 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM18 19h1v1h-1zM22 19h3v1h-3zM0 20h5v1h-5zM6 20h2v1h-2zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2zM20 20h1v1h-1zM22 20h3v1h-3zM4 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM0 22h3v1h-3zM4 22h1v1h-1zM6 22h4v1h-4zM11 22h3v1h-3zM15 22h1v1h-1zM18 22h5v1h-5zM24 22h1v1h-1zM0 23h3v1h-3zM4 23h1v1h-1zM6 23h1v1h-1zM8 23h3v1h-3zM12 23h1v1h-1zM14 23h4v1h-4zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h2v1h-2zM0 24h3v1h-3zM4 24h1v1h-1zM6 24h2v1h-2zM11 24h1v1h-1zM13 24h2v1h-2zM16 24h2v1h-2zM20 24h1v1h-1zM22 24h3v1h-3z"/></svg><svg class="ph-qr en" viewBox="-1 -1 31 31" role="img" aria-label="QR code"><path fill="currentColor" d="M0 0h3v1h-3zM4 0h1v1h-1zM7 0h3v1h-3zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM24 0h1v1h-1zM26 0h3v1h-3zM0 1h3v1h-3zM4 1h1v1h-1zM6 1h2v1h-2zM9 1h1v1h-1zM14 1h2v1h-2zM20 1h3v1h-3zM24 1h1v1h-1zM26 1h3v1h-3zM0 2h3v1h-3zM4 2h1v1h-1zM8 2h1v1h-1zM10 2h4v1h-4zM16 2h3v1h-3zM21 2h1v1h-1zM24 2h1v1h-1zM26 2h3v1h-3zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h5v1h-5zM19 3h1v1h-1zM24 3h1v1h-1zM0 4h5v1h-5zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h5v1h-5zM10 5h2v1h-2zM13 5h1v1h-1zM18 5h2v1h-2zM21 5h1v1h-1zM0 6h3v1h-3zM4 6h5v1h-5zM10 6h1v1h-1zM12 6h2v1h-2zM15 6h3v1h-3zM20 6h1v1h-1zM22 6h2v1h-2zM25 6h1v1h-1zM27 6h1v1h-1zM0 7h4v1h-4zM5 7h1v1h-1zM7 7h1v1h-1zM13 7h3v1h-3zM17 7h5v1h-5zM23 7h3v1h-3zM28 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM9 8h2v1h-2zM18 8h3v1h-3zM22 8h2v1h-2zM25 8h3v1h-3zM1 9h2v1h-2zM5 9h1v1h-1zM7 9h3v1h-3zM12 9h1v1h-1zM14 9h1v1h-1zM17 9h5v1h-5zM24 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM3 10h2v1h-2zM6 10h2v1h-2zM9 10h1v1h-1zM15 10h1v1h-1zM17 10h2v1h-2zM20 10h3v1h-3zM26 10h2v1h-2zM0 11h1v1h-1zM2 11h1v1h-1zM7 11h2v1h-2zM10 11h4v1h-4zM16 11h2v1h-2zM19 11h1v1h-1zM21 11h5v1h-5zM1 12h2v1h-2zM4 12h2v1h-2zM7 12h1v1h-1zM11 12h3v1h-3zM18 12h1v1h-1zM22 12h2v1h-2zM25 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h2v1h-2zM14 13h1v1h-1zM17 13h3v1h-3zM21 13h1v1h-1zM23 13h1v1h-1zM28 13h1v1h-1zM0 14h3v1h-3zM4 14h5v1h-5zM10 14h1v1h-1zM12 14h2v1h-2zM15 14h1v1h-1zM17 14h1v1h-1zM21 14h2v1h-2zM26 14h1v1h-1zM0 15h3v1h-3zM5 15h1v1h-1zM7 15h2v1h-2zM14 15h4v1h-4zM21 15h1v1h-1zM24 15h2v1h-2zM27 15h1v1h-1zM4 16h7v1h-7zM13 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM23 16h2v1h-2zM26 16h2v1h-2zM1 17h1v1h-1zM5 17h2v1h-2zM8 17h2v1h-2zM12 17h3v1h-3zM16 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM28 17h1v1h-1zM1 18h1v1h-1zM4 18h6v1h-6zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h2v1h-2zM26 18h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM10 19h3v1h-3zM14 19h1v1h-1zM16 19h3v1h-3zM21 19h1v1h-1zM24 19h2v1h-2zM27 19h1v1h-1zM0 20h8v1h-8zM11 20h3v1h-3zM15 20h1v1h-1zM18 20h2v1h-2zM23 20h1v1h-1zM26 20h2v1h-2zM2 21h1v1h-1zM6 21h3v1h-3zM10 21h2v1h-2zM13 21h1v1h-1zM16 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM25 21h1v1h-1zM27 21h2v1h-2zM1 22h4v1h-4zM6 22h3v1h-3zM10 22h1v1h-1zM12 22h4v1h-4zM20 22h7v1h-7zM6 23h3v1h-3zM14 23h1v1h-1zM17 23h2v1h-2zM22 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM0 24h5v1h-5zM6 24h1v1h-1zM8 24h3v1h-3zM13 24h4v1h-4zM18 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h1v1h-1zM4 25h1v1h-1zM8 25h2v1h-2zM12 25h3v1h-3zM17 25h1v1h-1zM19 25h4v1h-4zM26 25h1v1h-1zM28 25h1v1h-1zM0 26h3v1h-3zM4 26h1v1h-1zM6 26h2v1h-2zM9 26h1v1h-1zM14 26h2v1h-2zM18 26h1v1h-1zM22 26h6v1h-6zM0 27h3v1h-3zM4 27h1v1h-1zM6 27h3v1h-3zM10 27h3v1h-3zM17 27h2v1h-2zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM0 28h3v1h-3zM4 28h1v1h-1zM6 28h3v1h-3zM11 28h6v1h-6zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h2v1h-2z"/></svg><span><span class="zh">網站：975 件職災分析</span><span class="en">Web: 975-case study</span></span></div>
+  <img class="ph-photo" src="photo.jpg" alt="郭晨志 照片 / Photo of KUO, CHEN CHIH" width="360" height="487">
 </header>
 <main class="wrap">
 
@@ -1206,11 +1217,11 @@ main.wrap{display:flex;flex-direction:column}
     <div>
       <p class="lead ehs-only">
         <span class="zh">臺科大化工所碩士生（預計 2027/08 畢業），持有<mark>乙級廢水、甲級廢棄物、室內空品</mark>三張環保專責證照；職安考程已排定，<mark>乙級職安衛管理員</mark>（已過預審）與甲級職業安全管理師皆於 2027/03 應考。具<mark>危害性化學品</mark>操作、<mark>乾燥室</mark>作業、實驗室安全管理與 TGA／DSC <mark>熱危害</mark>評估實務，期許投入台積電 ISEP 制度化風險管理。</span>
-        <span class="en">NTUST Chemical Engineering M.S. candidate with three MOENV specialist licences (<mark>wastewater, waste, indoor air</mark>); Level B and Level A OSH exams in Mar 2027. Hands-on with <mark>hazardous chemicals</mark>, <mark>dry-room</mark> work, lab safety and <mark>TGA/DSC thermal-hazard assessment</mark>; seeking systems-based EHS work at TSMC ISEP.</span>
+        <span class="en">NTUST Chemical Engineering M.S. candidate<span class="web-only"> (graduating Aug 2027)</span> with three MOENV specialist licenses (<mark>wastewater, waste, indoor air</mark>); Level B<span class="web-only"> (pre-screen passed)</span> and Level A OSH exams in Mar 2027. Hands-on with <mark>hazardous chemicals</mark>, <mark>dry-room</mark> work, lab safety and <mark>TGA/DSC thermal-hazard assessment</mark>; seeking EHS work at TSMC ISEP.</span>
       </p>
       <p class="body-text ehs-only">
-        <span class="zh">在 SEED 研究中心管理逾 NT$200 萬設備的採購與維護，擔任約 60–70 人、9 台手套箱的第一線應變窗口，處理過化學品洩漏。下方依序整理證照、經歷、職災分析與控制層級實作，研究細節收在附錄。</span>
-        <span class="en">At the SEED Center I manage over NTD 2M of equipment procurement and upkeep, and I am the first responder for about 60–70 people and 9 gloveboxes, including chemical spills. Below: licences, experience, an incident study and hazard controls; research details are in the appendix.</span>
+        <span class="zh">在 SEED 研究中心管理逾 NT$200 萬設備的採購與維護，擔任約 60–70 人、9 台手套箱的第一線應變窗口。下方依序整理證照、經歷、職災分析與控制層級實作，研究細節收在附錄。</span>
+        <span class="en">At the SEED Center I manage over NT$2M of equipment procurement and upkeep, and I am the first responder for about 60–70 people and 9 gloveboxes. Below: licenses, experience, an incident study and hazard controls; research details are in the appendix.</span>
       </p>
 
       <div class="contact">
@@ -1228,7 +1239,7 @@ main.wrap{display:flex;flex-direction:column}
         </div>
         <div>
           <span class="k">Based in</span>
-          <span class="v"><span class="zh">新北市新莊區・可接受出差／外派／輪班・免役・汽車駕照</span><span class="en">Xinzhuang, New Taipei · Open to travel / relocation / shifts · Military-service exempt · Car licence</span></span>
+          <span class="v"><span class="zh">新北市新莊區・可接受出差／外派／輪班・免役・汽車駕照</span><span class="en">Xinzhuang, New Taipei · Open to travel / relocation / shifts</span></span>
         </div>
       </div>
 
@@ -1247,7 +1258,7 @@ main.wrap{display:flex;flex-direction:column}
         </div>
         <div class="stat">
           <div class="num">3<small style="margin:0 0 0 4px">+2</small></div>
-          <p><span class="zh">環保專責證照已取得 3 張，職安 2 張備考中</span><span class="en">3 environmental licences held, 2 OSH exams scheduled</span></p>
+          <p><span class="zh">環保專責證照已取得 3 張，職安 2 張備考中</span><span class="en">3 environmental licenses held, 2 OSH exams scheduled</span></p>
         </div>
       </div>
     </div>
@@ -1258,14 +1269,14 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="why-isep">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Why ISEP</span><span class="en cjk">為何選擇 ISEP</span></p>
-      <h2><span class="zh">選擇 ISEP</span><span class="en">Why ISEP</span></h2>
+      <h2><span class="zh"><span class="nw">選擇</span> <span class="nw">ISEP</span></span><span class="en">Why ISEP</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">從製程端理解風險，我想深耕的是風險管理</span><span class="en">I understand risk from the process side — and want to build a career in risk management</span></p>
       <div class="ip-grid c2">
-        <div class="ip-card"><p class="n">01</p><h3><span class="zh">主動補上化工的缺口</span><span class="en">Closing the gap in chemical engineering</span></h3><p><span class="zh">化工教反應與熱平衡，不教排放與危害控制——夜間與假日修習學分班，已取得 3 張環保專責證照</span><span class="en">Coursework covers reactions and heat balance, not discharges or hazard control — I took evening and weekend courses and earned 3 environmental licences</span></p></div>
-        <div class="ip-card"><p class="n">02</p><h3><span class="zh">設備可靠，靠的是制度</span><span class="en">Reliable equipment comes from systems</span></h3><p><span class="zh">同步輻射中心設備運轉逾 30 年仍精準——背後是預防保養（PM）、變更管理（MOC）、上鎖掛牌（LOTO）。反觀我的實驗室，出事時是我剛好在場才處理，所以我確信安全要靠制度，不能靠剛好有誰在</span><span class="en">Synchrotron equipment still runs precisely after 30+ years — backed by preventive maintenance, management of change and lockout/tagout. In my own lab, incidents were handled because I happened to be there — which convinced me safety must rest on systems, not on who is present</span></p></div>
-        <div class="ip-card"><p class="n">03</p><h3><span class="zh">跨單位溝通是我的強項</span><span class="en">Cross-unit communication is my strength</span></h3><p><span class="zh">市府跨機關法規查核｜百人宿舍糾紛協調｜6 個跨系所實驗室協作｜原廠多數 24 小時內到場</span><span class="en">Cross-agency regulatory audits · 100-resident dorm mediation · 6-lab collaboration · vendor engineers mostly on site within 24 h</span></p></div>
+        <div class="ip-card"><p class="n">01</p><h3><span class="zh">主動補上化工的缺口</span><span class="en">Closing the gap in chemical engineering</span></h3><p><span class="zh">化工教反應與熱平衡，不教排放與危害控制——夜間與假日修習學分班，已取得 3 張環保專責證照</span><span class="en">Coursework covers reactions and heat balance, not discharges or hazard control — I took evening and weekend courses and earned 3 environmental licenses</span></p></div>
+        <div class="ip-card"><p class="n">02</p><h3><span class="zh">設備可靠，靠的是制度</span><span class="en">Reliable equipment comes from systems</span></h3><p><span class="zh">同步輻射中心設備運轉逾 30 年仍精準——背後是預防保養（PM）、變更管理（MOC）、上鎖掛牌（LOTO）。這讓我確信安全要靠制度，不能靠剛好有人在場</span><span class="en">Synchrotron equipment still runs precisely after 30+ years — backed by preventive maintenance, management of change and lockout/tagout. That convinced me safety must rest on systems, not on who happens to be present</span></p></div>
+        <div class="ip-card"><p class="n">03</p><h3><span class="zh">跨單位溝通是我的強項</span><span class="en">Cross-unit communication is my strength</span></h3><p><span class="zh">市府跨機關法規查核｜百人宿舍糾紛協調｜6 個跨系所實驗室協作</span><span class="en">Cross-agency regulatory audits · 100-resident dorm mediation · 6-lab collaboration</span></p></div>
         <div class="ip-card"><p class="n">04</p><h3><span class="zh">專業縱深隨經驗累積</span><span class="en">Expertise that deepens with experience</span></h3><p><span class="zh">最有成就感的是把流程建立起來、長期穩定運作；危害辨識的判斷力，每次現場經驗都在累積，變更管理是我進來後最想學的</span><span class="en">What I find most rewarding is building a process that runs reliably for years; judgement in hazard identification grows with every field case, and change management is what I most want to learn</span></p></div>
       </div>
     </div>
@@ -1275,7 +1286,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="licenses">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Licenses</span><span class="en cjk">環安衛證照</span></p>
-      <h2><span class="zh">環安衛證照</span><span class="en">EHS Licenses</span></h2>
+      <h2><span class="zh"><span class="nw">環安衛</span><span class="nw">證照</span></span><span class="en">EHS Licenses</span></h2>
     </div>
     <div>
       <p class="note"><span class="zh">大學修課時發現：自己懂反應、產率與吸放熱，卻不了解物料運送、廠內廢水、廢氣、廢棄物的排放與危害應變。因此在研究所期間，利用夜間與假日上課並考取以下證照。</span><span class="en">Coursework revealed a gap: understanding reaction yield and heat balance is not enough without knowing material logistics, on-site waste discharge and emergency response. I pursued the following EHS credentials part-time — evenings and weekends — during graduate study.</span></p>
@@ -1306,8 +1317,8 @@ main.wrap{display:flex;flex-direction:column}
           <span class="status"><span class="zh">2027/03 預計應考</span><span class="en">Mar 2027 · exam scheduled</span></span>
         </li>
       </ol>
-      <p class="lic-course"><b><span class="zh">修習職業衛生技師學分班（文化大學）</span><span class="en">Industrial Hygiene Engineer credits (Chinese Culture Univ.)</span></b><span class="zh">已修工業衛生／安全；職安衛管理與風險評估修習中。</span><span class="en">Hygiene &amp; Safety done; OSH Management &amp; Risk Assessment in progress.</span></p>
-      <p class="ip-claim web-only"><span class="zh">現階段：環保三證可依法登記為廢水、廢棄物、室內空品專責人員；職安證照取得前，從化學品與承攬商管理累積現場實務。</span><span class="en">Today: my three environmental licences qualify me to be registered as the designated wastewater, waste and indoor-air specialist; until my OSH licences arrive, I can build field experience in chemical management and contractor management.</span></p>
+      <p class="lic-course"><b><span class="zh">修習職業衛生技師學分班（文化大學）</span><span class="en">Industrial Hygiene Engineer credits (Chinese Culture Univ.)</span></b><span class="zh">已修工業衛生／安全（含通風換氣、爆炸上下限、容許暴露濃度）；職安衛管理與風險評估修習中。</span><span class="en">Hygiene &amp; Safety done (ventilation, LEL/UEL, exposure limits); OSH Mgmt &amp; Risk Assessment ongoing.</span></p>
+      <p class="ip-claim web-only"><span class="zh">現階段：環保三證可依法登記為廢水、廢棄物、室內空品專責人員；以此與化學品熱危害背景切入，2027/03 補齊職安證照。</span><span class="en">Today: my three environmental licenses qualify me to be registered as the designated wastewater, waste and indoor-air specialist; I start from these and my chemical thermal-hazard background, and add the OSH licenses in Mar 2027.</span></p>
     </div>
   </section>
 
@@ -1324,13 +1335,13 @@ main.wrap{display:flex;flex-direction:column}
           <h3><span class="ehs-only"><span class="zh">永續電化學能源發展中心（SEED）<span class="h3-sub">・教育部特色領域研究中心</span></span><span class="en">Sustainable Electrochemical Energy Development (SEED) Center, NTUST<span class="h3-sub"> · MOE Featured Areas Research Center</span></span></span></h3>
           <p class="role"><span class="zh">設備與資產管理專員（兼任現場第一線應變）</span><span class="en">Equipment &amp; Asset Management Officer (also on-site first responder)</span></p>
           <ul class="pts">
-            <li class="ehs-only"><span class="zh"><b>制度建立：</b>追查 DSC 爐體污染源自密封盤受熱爆裂後，制定 TGA 防護具規範與跨系所 TGA／DSC 預約、分級收件規範（未知樣品須先測 TGA 才可做 DSC、揮發溶劑用耐壓坩堝、高風險樣品預設婉拒，確需量測須教授核准），從實驗設計源頭降低危害，實施後 <b>DSC 未再爆盤</b>。</span><span class="en"><b>Safety rules:</b> traced DSC cell contamination to burst pans, then wrote the TGA PPE rules and cross-lab TGA/DSC intake rules (TGA before DSC heating, pressure-rated pans for volatiles, PI approval for high-risk samples) — <b>no DSC pan bursts</b> since.</span></li>
-            <li><span class="zh"><b>採購與維護（逾 NT$200 萬）：</b>經手 10 份逾 NT$10 萬的報價單，完成手套箱 O₂ sensor 等安全關鍵設備、耗材與年度維保合約的詢價、驗收與建檔<span class="ps-hide">，並維護校正 TGA Q500 與 DSC 2500</span>。</span><span class="en"><b>Procurement (&gt;NTD 2M):</b> handled 10 quotes over NTD 100k each, and sourced, accepted and logged safety-critical equipment (e.g. glovebox O₂ sensors), consumables and service contracts<span class="ps-hide">; maintain and calibrate the TGA Q500 and DSC 2500</span>.</span></li>
-            <li><span class="zh"><b>安全管理與應變（約 60–70 人、兩校區 9 台手套箱）：</b>監控氧／水濃度與感測器異常；藥品瓶割傷事件中第一線處置（查 SDS、送醫、廢棄物密封），事後汰換過期濾毒罐與六氟靈，也學到事故應主動通報環安。</span><span class="en"><b>Lab safety &amp; response (≈60–70 users, 9 gloveboxes):</b> monitored O₂/H₂O sensors; gave first response to a reagent-bottle cut (SDS, hospital, sealed waste), replaced expired cartridges and Hexafluorine, and learned to report every incident to EHS.</span></li>
-            <li><span class="zh"><b>危害性化學品操作：</b>手套箱內處理鋰金屬與醚類／碳酸酯類電解液，並以 X-ray CT 非破壞檢查 Li–SOCl₂ 異常電池。</span><span class="en"><b>Hazardous materials:</b> Li metal and ether/carbonate electrolytes in gloveboxes; X-ray CT checks of faulty Li–SOCl₂ cells.</span></li>
+            <li class="ehs-only"><span class="zh"><b>制度建立：</b>制定跨系所 TGA／DSC 分級收件與防護具規範，實施後 <b>DSC 未再爆盤</b>（追查爐體污染源自密封盤受熱爆裂；未知樣品須先測 TGA，高風險樣品須教授核准）。</span><span class="en"><b>Safety rules:</b> wrote cross-lab TGA/DSC intake and PPE rules, with <b>no DSC pan bursts</b> since (traced cell contamination to burst pans; TGA first for unknowns, PI approval for high-risk samples).</span></li>
+            <li><span class="zh"><b>採購與維護（逾 NT$200 萬）：</b>經手 10 份逾 NT$10 萬的報價單，完成手套箱 O₂ sensor 等安全關鍵設備、耗材與年度維保合約的詢價、驗收與建檔<span class="ps-hide">，並維護校正 TGA Q500 與 DSC 2500</span>。</span><span class="en"><b>Procurement (&gt;NT$2M):</b> handled 10 quotes over NT$100k each, and sourced, accepted and logged safety-critical equipment (e.g. glovebox O₂ sensors), consumables and service contracts<span class="ps-hide">; maintain and calibrate the TGA Q500 and DSC 2500</span>.</span></li>
+            <li><span class="zh"><b>安全管理與應變（約 60–70 人、兩校區 9 台手套箱）：</b>監控氧／水濃度與感測器異常；藥品瓶割傷事件中第一線處置（查 SDS、送醫、廢棄物密封），事後盤點並汰換過期濾毒罐與六氟靈。</span><span class="en"><b>Lab safety &amp; response (≈60–70 users, 9 gloveboxes):</b> monitored O₂/H₂O sensors; gave first response to a reagent-bottle cut (SDS, hospital, sealed waste), then checked and replaced expired cartridges and Hexafluorine.</span></li>
+            <li><span class="zh"><b>危害性化學品操作：</b>手套箱內處理鋰金屬與醚類／碳酸酯類電解液；於乾燥室（著無塵衣、無塵鞋）執行軟包電池組裝前置步驟；並以 X-ray CT 非破壞檢查 Li–SOCl₂ 異常電池。</span><span class="en"><b>Hazardous materials:</b> Li metal and ether/carbonate electrolytes in gloveboxes; dry-room cell prep; X-ray CT of faulty Li–SOCl₂ cells.</span></li>
             <li><span class="zh"><b>跨系所 TGA 委測：</b>服務化工、機械、材料 3 系所 6 個實驗室並判讀數據，累計量測逾 600 件樣品。</span><span class="en"><b>TGA service:</b> ran and interpreted 600+ TGA measurements for 6 labs in 3 departments.</span></li>
             
-            <li class="web-only"><span class="zh">與原廠及代理商（TA Waters、勝綻科技）維修工程師保持聯繫，儀器故障時即時通報，多數能在 <b>24 小時內</b>安排工程師到場處理，縮短停機時間。</span><span class="en">Maintained close, responsive contact with vendor engineers (TA Instruments, Sunbloom Technology), frequently securing on-site repair within <b>24 hours</b> of a fault report — significantly reducing instrument downtime.</span></li>
+            <li class="web-only"><span class="zh"><b>廠商協調：</b>與原廠及代理商（TA Waters、勝綻科技）維修工程師保持聯繫，儀器故障時即時通報，多數能在 <b>24 小時內</b>安排工程師到場處理，縮短停機時間。</span><span class="en"><b>Vendor liaison:</b> Maintained close, responsive contact with vendor engineers (TA Instruments, Sunbloom Technology), frequently securing on-site repair within <b>24 hours</b> of a fault report — significantly reducing instrument downtime.</span></li>
           </ul>
         </div>
       </li>
@@ -1347,10 +1358,10 @@ main.wrap{display:flex;flex-direction:column}
       <li>
         <div class="when">2021 – 2024</div>
         <div class="tl-body">
-          <h3><span class="zh">東海大學學生宿舍／全民英檢（GEPT）</span><span class="en">Tunghai University Student Housing / GEPT</span></h3>
-          <p class="role"><span class="zh">宿舍管理員（2 年）／考場作業人員（兼職）</span><span class="en">Resident Assistant (2 yrs) / Exam Staff (part-time)</span></p>
+          <h3><span class="zh">東海大學學生宿舍</span><span class="en">Tunghai University Student Housing</span></h3>
+          <p class="role"><span class="zh">宿舍管理員（2 年）</span><span class="en">Resident Assistant (2 yrs)</span></p>
           <ul class="pts">
-            <li><span class="zh">維護百人宿舍公共安全並協調住民糾紛；考場兼職試卷點收零失誤。</span><span class="en">Kept a 100-resident dorm safe and mediated resident disputes; exam-paper check-in with zero errors.</span></li>
+            <li><span class="zh">維護百人宿舍公共安全並協調住民糾紛。</span><span class="en">Kept a 100-resident dorm safe and mediated resident disputes.</span></li>
           </ul>
         </div>
       </li>
@@ -1364,13 +1375,13 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="cases">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Incident study</span><span class="en cjk">職災案例分析</span></p>
-      <h2><span class="zh">職災案例分析</span><span class="en">Incident study</span></h2>
+      <h2><span class="zh"><span class="nw">職災案例</span><span class="nw">分析</span></span><span class="en">Incident study</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">自主分析勞動部 975 件職災案例：近半是墜落</span><span class="en">My own analysis of 975 published accident cases: nearly half are falls</span></p>
       <p class="ip-method"><b><span class="zh">方法　</span><span class="en">Method · </span></b><span class="zh">下載職安署公開職災案例共 1,005 筆，去除重複後 975 件，由我依標題的災害類型關鍵字自行歸類（這些是公開宣導案例，並非全部職災，僅用來觀察趨勢）</span><span class="en">Downloaded all 1,005 public accident cases from OSHA Taiwan, removed duplicates (975 left) and classified them myself by accident-type keywords in each title (these are published awareness cases, not all accidents, so the shares are indicative only)</span></p>
       <div class="ip-split">
-        <div class="ip-bars" role="img" aria-label="墜落滾落 457、被撞被壓 94、倒塌崩塌 92、被捲被夾 77、感電 55、物體飛落 48、其他 152">
+        <div class="ip-bars" role="img" aria-label="墜落滾落 457、被撞被壓 94、倒塌崩塌 92、被捲被夾 77、感電 55、物體飛落 48、其他 152 / Falls 457, struck or crushed 94, collapse 92, caught in or between 77, electrocution 55, falling objects 48, other 152">
           <p class="cap"><span class="zh">依災害類型（件）</span><span class="en">By accident type (cases)</span></p>
           <div class="ip-row hi"><span><span class="zh">墜落、滾落</span><span class="en">Falls</span></span><div class="t"><div class="f" style="width:100.0%"></div></div><span class="v">457</span></div>
           <div class="ip-row"><span><span class="zh">被撞、被壓</span><span class="en">Struck / crushed</span></span><div class="t"><div class="f" style="width:20.6%"></div></div><span class="v">94</span></div>
@@ -1382,7 +1393,7 @@ main.wrap{display:flex;flex-direction:column}
         </div>
         <div class="ip-callouts">
           <div class="ip-co"><h3><span class="zh">47% 是墜落、滾落</span><span class="en">47% are falls</span></h3><p><span class="zh">這是公開宣導案例，偏重重大事故，並不代表全部職災</span><span class="en">These are published awareness cases, weighted toward major accidents, so they do not represent all occupational injuries</span></p></div>
-          <div class="ip-co dk"><h3><span class="zh">26 件涉及化學品與缺氧</span><span class="en">26 cases involve chemicals or oxygen deficiency</span></h3><p><span class="zh">氫氟酸管路標示顛倒、TMAH 洩漏致死、局限空間中毒 → 管路標示、作業主管、作業許可。這 26 件最貼近廠內，是我最關注的部分</span><span class="en">Reversed HF line labels, a fatal TMAH leak, confined-space poisoning → line labelling, work supervisors, permits to work. These 26 are closest to fab work and what I follow most closely</span></p></div>
+          <div class="ip-co dk"><h3><span class="zh">26 件涉及化學品與缺氧</span><span class="en">26 cases involve chemicals or oxygen deficiency</span></h3><p><span class="zh">氫氟酸管路標示顛倒、TMAH 洩漏致死、局限空間中毒 → 管路標示、作業主管、作業許可。這 26 件最貼近廠內，是我最關注的部分</span><span class="en">Reversed HF line labels, a fatal TMAH leak, confined-space poisoning → line labeling, work supervisors, permits to work. These 26 are closest to fab work and what I follow most closely</span></p></div>
         </div>
       </div>
       <p class="ip-src"><span class="zh">資料來源：職安署「職災案例宣導」</span><span class="en">Source: OSHA Taiwan accident-case pages</span></p>
@@ -1393,13 +1404,13 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="controls">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Hazard controls</span><span class="en cjk">控制層級</span></p>
-      <h2><span class="zh">控制層級實作</span><span class="en">Hazard controls</span></h2>
+      <h2><span class="zh"><span class="nw">控制層級</span><span class="nw">實作</span></span><span class="en">Hazard controls</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">依控制層級由上而下降低風險，事後應變只是最後防線</span><span class="en">Reduce risk from the top of the hierarchy down — incident response is only the last line</span></p>
       <p class="ip-method"><b><span class="zh">辨識的危害　</span><span class="en">Hazards · </span></b><span class="zh">DEE 易燃（沸點 34.5 °C、閃點 −45 °C）、久置生成過氧化物｜鋰金屬遇水產生 H₂｜藥品瓶破裂</span><span class="en">DEE is highly flammable (b.p. 34.5 °C, flash point −45 °C) and forms peroxides · lithium releases H₂ with water · broken glassware</span></p>
       <table class="ip-tbl"><thead><tr><th style="width:20%"><span class="zh">控制層級</span><span class="en">Control</span></th><th style="width:40%"><span class="zh">已在執行</span><span class="en">Already doing</span></th><th><span class="zh">可再強化</span><span class="en">Could strengthen</span></th></tr></thead><tbody>
-      <tr><td><span class="zh">取代／減量</span><span class="en">Substitution / reduction</span></td><td data-zh="已在執行" data-en="Already doing"><span class="zh"><ul><li>以 DEE 取代部分 AE 前，先比對閃點、沸點等危害差異</li></ul></span><span class="en"><ul><li>Compared flash point, boiling point and other hazards before partly replacing AE with DEE</li></ul></span></td><td data-zh="可再強化" data-en="Could strengthen"><span class="zh"><ul><li>依實驗量最小化配製與庫存</li></ul></span><span class="en"><ul><li>Keep batch size and stock to what experiments need</li></ul></span></td></tr><tr><td><span class="zh">工程控制</span><span class="en">Engineering</span></td><td data-zh="已在執行" data-en="Already doing"><span class="zh"><ul><li>鋰金屬全程於手套箱惰性氣氛操作</li><li>DEE 於手套箱內配製，存放於手套箱內冰箱</li><li>維護手套箱 O₂ sensor</li></ul></span><span class="en"><ul><li>All lithium work under the glovebox's inert atmosphere</li><li>DEE prepared inside the glovebox and stored in its fridge</li><li>Maintain the glovebox O₂ sensor</li></ul></span></td><td data-zh="可再強化" data-en="Could strengthen"><span class="zh"><ul><li>排氣櫃經確認無法使用，正加裝強制排氣裝置，將 TGA 裂解氣體過濾後排至室外</li></ul></span><span class="en"><ul><li>A fume hood was ruled out, so a forced-exhaust unit is being installed to filter TGA pyrolysis gases and vent them outdoors</li></ul></span></td></tr><tr><td><span class="zh">行政管理</span><span class="en">Administrative</span></td><td data-zh="已在執行" data-en="Already doing"><span class="zh"><ul><li>TGA／DSC 收件規範：未知樣品先測 TGA、高風險樣品預設婉拒（須教授同意）；實施後 DSC 未再爆盤</li><li>溶劑以分子篩乾燥，Karl Fischer 測水分後使用</li></ul></span><span class="en"><ul><li>TGA / DSC intake rules: prior TGA for unknowns, high-risk samples declined unless the PI approves — no DSC pan bursts since</li><li>Solvents dried over molecular sieves and checked by Karl Fischer before use</li></ul></span></td><td data-zh="可再強化" data-en="Could strengthen"><span class="zh"><ul><li>開瓶日期標示</li><li>定期檢測過氧化物</li><li>書面應變 SOP</li></ul></span><span class="en"><ul><li>Date-on-opening labels</li><li>Routine peroxide tests</li><li>A written response SOP</li></ul></span></td></tr><tr><td><span class="zh">個人防護具（PPE）</span><span class="en">PPE</span></td><td data-zh="已在執行" data-en="Already doing"><span class="zh"><ul><li>TGA 規範明定 PPE 配戴</li><li>事件後盤點防護具，更新過期濾毒罐與六氟靈</li></ul></span><span class="en"><ul><li>PPE requirements written into the TGA rules</li><li>After the incidents, audited PPE and replaced expired respirator cartridges and Hexafluorine</li></ul></span></td><td data-zh="可再強化" data-en="Could strengthen"><span class="zh"><ul><li>配置溢漏處理包</li><li>依 SDS 選擇耐醚類穿透的手套材質</li></ul></span><span class="en"><ul><li>Stock a spill kit</li><li>Choose ether-resistant glove materials per the SDS</li></ul></span></td></tr>
+      <tr><td><span class="zh">取代／減量</span><span class="en">Substitution / reduction</span></td><td data-zh="已在執行" data-en="Already doing"><span class="zh"><ul><li>以 DEE 取代部分 AE 前，先比對閃點、沸點等危害差異</li></ul></span><span class="en"><ul><li>Compared flash point, boiling point and other hazards before partly replacing AE with DEE</li></ul></span></td><td data-zh="可再強化" data-en="Could strengthen"><span class="zh"><ul><li>依實驗量最小化配製與庫存</li></ul></span><span class="en"><ul><li>Keep batch size and stock to what experiments need</li></ul></span></td></tr><tr><td><span class="zh">工程控制</span><span class="en">Engineering</span></td><td data-zh="已在執行" data-en="Already doing"><span class="zh"><ul><li>鋰金屬全程於手套箱惰性氣氛操作</li><li>DEE 於手套箱內配製，存放於手套箱內冰箱</li><li>維護手套箱 O₂ sensor</li></ul></span><span class="en"><ul><li>All lithium work under the glovebox's inert atmosphere</li><li>DEE prepared inside the glovebox and stored in its fridge</li><li>Maintain the glovebox O₂ sensor</li></ul></span></td><td data-zh="可再強化" data-en="Could strengthen"><span class="zh"><ul><li>排氣櫃經確認無法使用，正加裝強制排氣裝置，將 TGA 裂解氣體過濾後排至室外</li></ul></span><span class="en"><ul><li>A fume hood was ruled out, so a forced-exhaust unit is being installed to filter TGA pyrolysis gases and vent them outdoors</li></ul></span></td></tr><tr><td><span class="zh">行政管理</span><span class="en">Administrative</span></td><td data-zh="已在執行" data-en="Already doing"><span class="zh"><ul><li>TGA／DSC 收件規範：未知樣品先測 TGA、高風險樣品預設婉拒（須教授同意）；實施後 DSC 未再爆盤</li><li>溶劑以分子篩乾燥，Karl Fischer 測水分後使用</li></ul></span><span class="en"><ul><li>TGA / DSC intake rules: prior TGA for unknowns, high-risk samples declined unless the PI approves — no DSC pan bursts since</li><li>Solvents dried over molecular sieves and checked by Karl Fischer before use</li></ul></span></td><td data-zh="可再強化" data-en="Could strengthen"><span class="zh">—</span><span class="en">—</span></td></tr><tr><td><span class="zh">個人防護具（PPE）</span><span class="en">PPE</span></td><td data-zh="已在執行" data-en="Already doing"><span class="zh"><ul><li>TGA 規範明定 PPE 配戴</li><li>事件後盤點防護具，更新過期濾毒罐與六氟靈</li></ul></span><span class="en"><ul><li>PPE requirements written into the TGA rules</li><li>After the incidents, audited PPE and replaced expired respirator cartridges and Hexafluorine</li></ul></span></td><td data-zh="可再強化" data-en="Could strengthen"><span class="zh">—</span><span class="en">—</span></td></tr>
       </tbody></table>
       <p class="ip-h ip-h2"><span class="zh">化學品全生命週期：我做過的對應</span><span class="en">The chemical life cycle — what I have done at each stage</span></p>
       <ol class="flow">
@@ -1407,7 +1418,7 @@ main.wrap{display:flex;flex-direction:column}
         <li><b><span class="zh">儲放相容</span><span class="en">Storage</span></b><span class="zh">DEE 閃點比對、手套箱內冰箱</span><span class="en">DEE flash-point check; glovebox fridge</span></li>
         <li><b><span class="zh">作業控制</span><span class="en">Handling</span></b><span class="zh">手套箱惰性氣氛、O₂ sensor</span><span class="en">Inert glovebox; O₂ sensor</span></li>
         <li><b><span class="zh">緊急應變</span><span class="en">Response</span></b><span class="zh">SDS、六氟靈</span><span class="en">SDS; Hexafluorine</span></li>
-        <li><b><span class="zh">廢棄物與排放</span><span class="en">Waste &amp; discharge</span></b><span class="zh">密封標示；甲級廢棄物、乙級廢水證照</span><span class="en">Sealed and labelled; waste (A) and wastewater (B) licences</span></li>
+        <li><b><span class="zh">廢棄物與排放</span><span class="en">Waste &amp; discharge</span></b><span class="zh">密封標示；甲級廢棄物、乙級廢水證照</span><span class="en">Sealed and labeled; waste (A) and wastewater (B) licenses</span></li>
       </ol>
       <p class="ip-claim"><span class="zh">親身處理藥品瓶破裂事件讓我體會到：事後應變只是最後防線，唯有上方四層控制，才能從源頭降低風險。</span><span class="en">Handling a broken-bottle incident firsthand showed me that response is only the last line of defense — real risk reduction comes from the four control layers above.</span></p>
     </div>
@@ -1416,7 +1427,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="research">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Research</span><span class="en cjk">研究與產學</span></p>
-      <h2><span class="zh">研究與產學</span><span class="en">Research &amp; Industry</span></h2>
+      <h2><span class="zh"><span class="nw">研究</span><span class="nw">與產學</span></span><span class="en">Research &amp; Industry</span></h2>
     </div>
     <div>
       <article class="project">
@@ -1452,6 +1463,7 @@ main.wrap{display:flex;flex-direction:column}
           </li>
         </ol>
       </article>
+      <p class="pdf-only ps-case"><span class="zh"><b>自主職災案例分析：</b>整理職安署公開的 975 件職災案例並依災害類型歸類（47% 為墜落、滾落），另挑出 26 件化學品與缺氧案例，對照管路標示、作業許可等管理措施。</span><span class="en"><b>Own incident study:</b> sorted 975 published OSHA Taiwan accident cases by hazard (47% falls) and mapped 26 chemical / oxygen-deficiency cases to their controls.</span></p>
       <div class="ehs-link ehs-only">
         <h4><span class="zh">這些研究經驗與環安衛的關聯</span><span class="en">How this research carries over to EHS</span></h4>
         <ul>
@@ -1500,7 +1512,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="tsmc">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">TSMC &amp; ISEP</span><span class="en cjk">台積電與 ISEP</span></p>
-      <h2><span class="zh">台積電與 ISEP</span><span class="en">TSMC &amp; ISEP</span></h2>
+      <h2><span class="zh"><span class="nw">台積電</span><span class="nw">與 ISEP</span></span><span class="en">TSMC &amp; ISEP</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">台積電把環安衛寫成可量化的長期目標</span><span class="en">TSMC turns EHS into quantified, long-term targets</span></p>
@@ -1514,8 +1526,8 @@ main.wrap{display:flex;flex-direction:column}
       <p class="ip-src"><span class="zh">資料來源：</span><span class="en">Sources: </span><a href="https://esg.tsmc.com.tw/file/public/2025-TSMC-Sustainability-Report-c.pdf" target="_blank" rel="noopener"><span class="zh">台積公司 2025（民國 114 年）永續報告書（第 115、171、175 頁）</span><span class="en">TSMC 2025 Sustainability Report (pp. 115, 171, 175)</span></a></p>
       <p class="ip-h ip-h2"><span class="zh">同一個公式，對照官方統計：失能傷害頻率（FR）</span><span class="en">Same formula, against official statistics: disabling injury frequency rate (FR)</span></p>
       <p class="ip-method"><b><span class="zh">資料　</span><span class="en">Data · </span></b><span class="zh">FR ＝ 失能傷害次數 × 1,000,000 ÷ 總經歷工時。台積公司 2025（民國 114 年）永續報告書（員工，工作相關傷害）；職安署《勞動檢查統計年報》表 8-1（各業陳報單位）；兩邊用的公式相同</span><span class="en">FR = disabling injuries × 1,000,000 ÷ total hours worked. TSMC 2025 Sustainability Report (employees, work-related injuries); OSHA Taiwan annual inspection report, Table 8-1 (reporting establishments); both use the same formula</span></p>
-      <div class="ip-cmp" role="img" aria-label="失能傷害頻率 FR，2021 至 2025 年，台積電員工、電子零組件製造業、全產業：2021 年 0.38、0.87、1.55；2022 年 0.27、0.85、1.49；2023 年 0.35、0.83、1.71；2024 年 0.26、0.86、1.67；2025 年 0.34、0.76、1.69">
-        <p class="cap"><span class="zh">每百萬工時的失能傷害次數</span><span class="en">Disabling injuries per million hours</span><i class="e"></i><span class="zh">台積電員工</span><span class="en">TSMC employees</span><i class="a"></i><span class="zh">電子零組件製造業</span><span class="en">Electronics components</span><i class="g"></i><span class="zh">全產業</span><span class="en">All industries</span></p>
+      <div class="ip-cmp" role="img" aria-label="失能傷害頻率 FR，2021 至 2025 年，台積電員工、電子零組件製造業、全產業：2021 年 0.38、0.87、1.55；2022 年 0.27、0.85、1.49；2023 年 0.35、0.83、1.71；2024 年 0.26、0.86、1.67；2025 年 0.34、0.76、1.69 / Disabling injury frequency rate (FR), 2021–2025, TSMC employees, electronic components manufacturing, all industries: 2021 0.38, 0.87, 1.55; 2022 0.27, 0.85, 1.49; 2023 0.35, 0.83, 1.71; 2024 0.26, 0.86, 1.67; 2025 0.34, 0.76, 1.69">
+        <p class="cap"><span class="zh">每百萬工時的失能傷害次數</span><span class="en">Disabling injuries per million hours</span><span class="lg"><i class="e"></i><span class="zh">台積電員工</span><span class="en">TSMC employees</span></span> <span class="lg"><i class="a"></i><span class="zh">電子零組件製造業</span><span class="en">Electronics components</span></span> <span class="lg"><i class="g"></i><span class="zh">全產業</span><span class="en">All industries</span></span></p>
           <div class="r"><span>2021</span><div class="b"><div class="l"><div class="t"><div class="f e" style="width:22.2%"></div></div><span class="v">0.38</span></div><div class="l"><div class="t"><div class="f a" style="width:50.9%"></div></div><span class="v">0.87</span></div><div class="l"><div class="t"><div class="f g" style="width:90.6%"></div></div><span class="v">1.55</span></div></div></div>
           <div class="r"><span>2022</span><div class="b"><div class="l"><div class="t"><div class="f e" style="width:15.8%"></div></div><span class="v">0.27</span></div><div class="l"><div class="t"><div class="f a" style="width:49.7%"></div></div><span class="v">0.85</span></div><div class="l"><div class="t"><div class="f g" style="width:87.1%"></div></div><span class="v">1.49</span></div></div></div>
           <div class="r"><span>2023</span><div class="b"><div class="l"><div class="t"><div class="f e" style="width:20.5%"></div></div><span class="v">0.35</span></div><div class="l"><div class="t"><div class="f a" style="width:48.5%"></div></div><span class="v">0.83</span></div><div class="l"><div class="t"><div class="f g" style="width:100.0%"></div></div><span class="v">1.71</span></div></div></div>
@@ -1527,12 +1539,12 @@ main.wrap{display:flex;flex-direction:column}
       <p class="ip-h ip-h2"><span class="zh">半導體廠環安衛的核心：分級、許可、變更管理——台積電 2025 年的規模</span><span class="en">The core of fab EHS: risk tiers, permits and change management — TSMC's scale in 2025</span></p>
       <div class="ip-grid c3">
         <div class="ip-card"><p class="n">22.8%</p><h3><span class="zh">施工件數屬高風險作業</span><span class="en">of contractor jobs are high-risk</span></h3><p><span class="zh">承攬商在廠內施工 1,216,943 件，其中 277,330 件是高風險作業（含局限空間、活電、動火、氣體／化學品管路切斷），均依高風險作業管理規定執行</span><span class="en">Contractors did 1,216,943 jobs on site; 277,330 were high-risk (including confined space, live electrical work, hot work and gas / chemical line breaking), all run under the high-risk work rules</span></p></div>
-        <div class="ip-card"><p class="n">4,900</p><h3><span class="zh">件變更管理</span><span class="en">changes managed</span></h3><p><span class="zh">設備、製程或化學品變更前先評估危害</span><span class="en">Hazards are assessed before any equipment, process or chemical change</span></p></div>
+        <div class="ip-card"><p class="n"><span class="zh">4,900 件</span><span class="en">4,900</span></p><h3><span class="zh">變更管理</span><span class="en">changes managed</span></h3><p><span class="zh">設備、製程或化學品變更前先評估危害</span><span class="en">Hazards are assessed before any equipment, process or chemical change</span></p></div>
         <div class="ip-card"><p class="n">141 / 212</p><h3><span class="zh">新化學品通過審查</span><span class="en">new chemicals approved</span></h3><p><span class="zh">所有化學品入廠前須審查：評估 212 件、通過 141 件；另評估新機台 175 件、通過 136 件</span><span class="en">Every chemical is reviewed before it enters a fab: 212 assessed, 141 approved; 175 new tools assessed, 136 approved</span></p></div>
       </div>
       <p class="ip-src"><span class="zh">資料來源：台積公司 2025（民國 114 年）永續報告書第 173 頁（全公司數字；承攬商人數對海外營建中工區僅部分涵蓋）</span><span class="en">Source: TSMC 2025 Sustainability Report, p. 173 (company-wide; contractor headcount only partly covers overseas sites under construction)</span></p>
       <table class="ip-tbl"><thead><tr><th style="width:40%"><span class="zh">管理重點</span><span class="en">Focus area</span></th><th><span class="zh">我的對應經驗</span><span class="en">My matching experience</span></th></tr></thead><tbody>
-      <tr><td><span class="zh">易燃性／禁水性物質</span><span class="en">Flammable / water-reactive materials</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">鋰金屬全程於手套箱操作</span><span class="en">Lithium handled entirely in a glovebox</span></td></tr><tr><td><span class="zh">惰性氣體窒息危害</span><span class="en">Asphyxiation by inert gas</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">手套箱 Ar 供氣與 O₂ sensor 監控、維護</span><span class="en">Glovebox argon supply and O₂ sensor monitoring</span></td></tr><tr><td><span class="zh">危險作業許可／LOTO</span><span class="en">Permit to work / LOTO</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">尚無實際執行經驗；目前以手套箱內鋰金屬操作規則與 TGA／DSC 預約規範做現場管控，入職後從許可與 LOTO 制度學起</span><span class="en">No hands-on experience yet. I control hazards through glovebox lithium rules and the TGA/DSC booking rules, and would learn the permit and LOTO system on the job</span></td></tr><tr><td><span class="zh">變更管理</span><span class="en">Management of change</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">尚無正式變更管理流程經驗；實驗中改用 DEE 前，自行先比對閃點、沸點等危害差異</span><span class="en">No formal MOC process experience yet. Before switching to DEE in my experiments, I compared flash and boiling points on my own</span></td></tr><tr><td><span class="zh">新化學品／未知樣品審查</span><span class="en">New chemical / unknown sample review</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">尚無正式審查流程經驗；自訂 DSC 規範作為簡易把關：未知樣品須先有 TGA 分解數據才可升溫</span><span class="en">No formal review process experience yet. My DSC rule is a simple gate: no heating of unknowns without prior TGA decomposition data</span></td></tr>
+      <tr><td><span class="zh">易燃性／禁水性物質</span><span class="en">Flammable / water-reactive materials</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">鋰金屬全程於手套箱操作</span><span class="en">Lithium handled entirely in a glovebox</span></td></tr><tr><td><span class="zh">惰性氣體窒息危害</span><span class="en">Asphyxiation by inert gas</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">手套箱 Ar 供氣與 O₂ sensor 監控、維護</span><span class="en">Glovebox argon supply and O₂ sensor monitoring</span></td></tr><tr><td><span class="zh">危險作業許可／LOTO</span><span class="en">Permit to work / LOTO</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">目前以手套箱內鋰金屬操作規則與 TGA／DSC 預約規範做現場管控；入職後從許可與 LOTO 制度學起</span><span class="en">I control hazards through glovebox lithium rules and the TGA/DSC booking rules; I would learn the permit and LOTO system on the job</span></td></tr><tr><td><span class="zh">變更管理</span><span class="en">Management of change</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">實驗中改用 DEE 前，自行先比對閃點、沸點等危害差異；入職後從正式變更管理流程學起</span><span class="en">Before switching to DEE in my experiments, I compared flash and boiling points on my own; I would learn the formal MOC process on the job</span></td></tr><tr><td><span class="zh">新化學品／未知樣品審查</span><span class="en">New chemical / unknown sample review</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">自訂 DSC 規範作為簡易把關：未知樣品須先有 TGA 分解數據才可升溫；入職後從正式審查流程學起</span><span class="en">My DSC rule is a simple gate: no heating of unknowns without prior TGA decomposition data; I would learn the formal review process on the job</span></td></tr>
       </tbody></table>
     </div>
   </section>
@@ -1541,16 +1553,16 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="fit">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Fit &amp; plan</span><span class="en cjk">職能對應</span></p>
-      <h2><span class="zh">職能對應與規劃</span><span class="en">Fit &amp; plan</span></h2>
+      <h2><span class="zh"><span class="nw">職能對應</span><span class="nw">與規劃</span></span><span class="en">Fit &amp; plan</span></h2>
     </div>
     <div>
-      <p class="ip-h"><span class="zh">六大工作面向，與我的經驗與證照對照</span><span class="en">Six areas of the job, matched against my experience and licences</span></p>
+      <p class="ip-h"><span class="zh">六大工作面向，與我的經驗與證照對照</span><span class="en">Six areas of the job, matched against my experience and licenses</span></p>
       <table class="ip-tbl"><thead><tr><th style="width:30%"><span class="zh">工作面向</span><span class="en">Area</span></th><th><span class="zh">我的對應經驗</span><span class="en">My matching experience</span></th></tr></thead><tbody>
-      <tr><td><span class="zh">化學品熱危害評估</span><span class="en">Chemical thermal hazards</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">TGA Q500／DSC 2500 專責維護、委測與使用規範；Advanced Science 投稿（審稿中）熱穩定性量測</span><span class="en">Maintain, run and set rules for the TGA Q500 / DSC 2500; thermal-stability data for an Advanced Science submission (under review)</span></td></tr><tr><td><span class="zh">環保法規與排放</span><span class="en">Environmental compliance</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">乙級廢水、甲級廢棄物、室內空品專責人員</span><span class="en">Licensed for wastewater (B), waste (A) and indoor air quality</span></td></tr><tr><td><span class="zh">職業安全衛生</span><span class="en">Occupational safety &amp; health</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">乙級職安衛管理員、甲級職業安全管理師 2027/03 應考；職業衛生技師學分班</span><span class="en">OSH exams (Level B and Level A) in Mar 2027; industrial-hygiene credit programme</span></td></tr><tr><td><span class="zh">職災調查與預防</span><span class="en">Incident investigation &amp; prevention</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">975 件職災案例自主分類分析</span><span class="en">Self-initiated classification of 975 accident cases</span></td></tr><tr><td><span class="zh">SOP 與教育訓練</span><span class="en">SOPs &amp; training</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">產學案 SOP 建立與廠商團隊培訓</span><span class="en">Industry-project SOP and partner training</span></td></tr><tr><td><span class="zh">設備與廠商協調</span><span class="en">Equipment &amp; vendors</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">NT$200 萬+ 採購驗收；原廠多數 24 小時內到場</span><span class="en">NT$2M+ procured and accepted; vendor usually on site within 24 h</span></td></tr>
+      <tr><td><span class="zh">化學品熱危害評估</span><span class="en">Chemical thermal hazards</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">TGA Q500／DSC 2500 專責維護、委測與使用規範；Advanced Science 投稿（審稿中）熱穩定性量測</span><span class="en">Maintain, run and set rules for the TGA Q500 / DSC 2500; thermal-stability data for an Advanced Science submission (under review)</span></td></tr><tr><td><span class="zh">環保法規與排放</span><span class="en">Environmental compliance</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">乙級廢水、甲級廢棄物、室內空品專責人員</span><span class="en">Licensed for wastewater (B), waste (A) and indoor air quality</span></td></tr><tr><td><span class="zh">職業安全衛生</span><span class="en">Occupational safety &amp; health</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">乙級職安衛管理員、甲級職業安全管理師 2027/03 應考；職業衛生技師學分班</span><span class="en">OSH exams (Level B and Level A) in Mar 2027; industrial-hygiene credit program</span></td></tr><tr><td><span class="zh">職災調查與預防</span><span class="en">Incident investigation &amp; prevention</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">975 件職災案例自主分類分析</span><span class="en">Self-initiated classification of 975 accident cases</span></td></tr><tr><td><span class="zh">SOP 與教育訓練</span><span class="en">SOPs &amp; training</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">產學案 SOP 建立與廠商團隊培訓</span><span class="en">Industry-project SOP and partner training</span></td></tr><tr><td><span class="zh">設備與廠商協調</span><span class="en">Equipment &amp; vendors</span></td><td data-zh="我的對應經驗" data-en="My experience"><span class="zh">NT$200 萬+ 採購驗收；原廠多數 24 小時內到場</span><span class="en">NT$2M+ procured and accepted; vendor usually on site within 24 h</span></td></tr>
       </tbody></table>
       <div class="ip-grid c3">
         <div class="ip-card dk"><h3><span class="zh">3–5 年證照目標</span><span class="en">3–5 year credentials</span></h3><p><span class="zh">甲級職業衛生管理師、職業衛生技師</span><span class="en">Occupational Hygiene Management Specialist (Level A), Industrial Hygiene Engineer</span></p></div>
-        <div class="ip-card dk"><h3><span class="zh">持續精進</span><span class="en">Continuous growth</span></h3><p><span class="zh">強化職場英文溝通、進修 ISO 14001／45001 稽核實務</span><span class="en">Building workplace English; learning ISO 14001 / 45001 auditing</span></p></div>
+        <div class="ip-card dk"><h3><span class="zh">持續精進</span><span class="en">Continuous growth</span></h3><p><span class="zh">進修 ISO 14001／45001 稽核實務</span><span class="en">Learning ISO 14001 / 45001 auditing</span></p></div>
         <div class="ip-card dk"><h3><span class="zh">工作配合</span><span class="en">Availability</span></h3><p><span class="zh">可輪班、出差、外派；免役，預計 2027/10 到職</span><span class="en">Shifts, travel, relocation; military-service exempt, expected start Oct 2027</span></p></div>
       </div>
     </div>
@@ -1559,7 +1571,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="methods">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Methods</span><span class="en cjk">分析方法與儀器</span></p>
-      <h2><span class="zh">分析方法與儀器</span><span class="en">Methods &amp; Instruments</span></h2>
+      <h2><span class="zh"><span class="nw">分析方法</span><span class="nw">與儀器</span></span><span class="en">Methods &amp; Instruments</span></h2>
     </div>
     <div>
       <div class="intro-row">
@@ -1723,7 +1735,7 @@ main.wrap{display:flex;flex-direction:column}
           <figcaption class="fig-text">
             <p class="eyebrow">Fig. 4 · DSC</p>
             <p class="ehs-use ehs-only"><b><span class="zh">EHS 應用</span><span class="en">EHS use</span></b><span class="zh">量測相變與吸放熱，了解化學品在低溫或升溫時的狀態變化與熱行為。</span><span class="en">Phase changes and heat flow show how a chemical behaves as it is cooled or heated.</span></p>
-            <h3><span class="zh">電解液的低溫相變化</span><span class="en">Low-temperature phase behaviour of an electrolyte</span></h3>
+            <h3><span class="zh">電解液的低溫相變化</span><span class="en">Low-temperature phase behavior of an electrolyte</span></h3>
             <p><span class="zh">以 10 °C/min 升溫掃描，讀出玻璃轉移 <i>T</i><sub>g</sub>（含焓鬆弛）、冷結晶放熱峰 <i>T</i><sub>c</sub> 與熔融吸熱峰；以切線法求熔融起始溫度 <i>T</i><sub>m,onset</sub>，積分峰面積得熔融焓 Δ<i>H</i><sub>m</sub>，判斷電解液在低溫下能否維持液態。維護並校正實驗室 DSC 2500。</span><span class="en">A 10 °C/min heating scan shows the glass transition <i>T</i><sub>g</sub> (with enthalpy relaxation), the cold-crystallization exotherm <i>T</i><sub>c</sub> and the melting endotherm. The tangent method gives the melting onset <i>T</i><sub>m,onset</sub> and peak integration gives Δ<i>H</i><sub>m</sub> — telling whether an electrolyte stays liquid at low temperature. I maintain and calibrate the lab's DSC 2500.</span></p>
             <div class="eq" aria-label="DSC model">
               <div class="eqr"><span class="m"><i>q</i>(<i>T</i>) = <i>β</i> <i>C</i><sub>p</sub>(<i>T</i>) + Δ<i>H</i> <span class="fr"><span>d<i>α</i></span><span>d<i>t</i></span></span></span><span class="no">(7)</span></div>
@@ -1799,7 +1811,7 @@ main.wrap{display:flex;flex-direction:column}
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><rect x="14" y="56" width="44" height="8" rx="2"/><rect x="20" y="18" width="7" height="38" rx="2"/><rect x="20" y="14" width="30" height="11" rx="3"/><path d="M50 18 63 7"/><circle cx="64" cy="6.5" r="3" class="ic-accent"/><rect x="36" y="25" width="7" height="14" rx="1"/><rect x="32" y="44" width="15" height="12" rx="2" class="ic-soft"/><path d="M35.5 44h8"/></g></svg>
           <div><b><span class="zh">DSC 壓機組</span><span class="en">DSC sample press</span></b><span class="d"><span class="zh">樣品盤封裝（含年度維護合約）</span><span class="en">Pan sealing, incl. annual service contract</span></span><span class="role-t p"><span class="zh">採購・維護合約</span><span class="en">Procurement + service</span></span></div>
         </li>
-        <li>
+        <li data-ps="ps-hide">
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><path d="M12 64V10h40v54M12 18h40"/><rect x="26" y="18" width="12" height="14" rx="1.5" class="ic-soft"/><rect x="20" y="32" width="24" height="3.5" rx="1"/><rect x="21" y="48" width="22" height="9" rx="2" class="ic-accent"/><path d="M8 64h48"/><circle cx="62" cy="22" r="6.5"/><path d="M62 22l3-3"/><path d="M52 50l14-12"/></g></svg>
           <div><b><span class="zh">電池液壓打片機</span><span class="en">Hydraulic electrode punch</span></b><span class="d"><span class="zh">極片與鈕扣電池製備</span><span class="en">Electrode &amp; coin-cell preparation</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
         </li>
@@ -1807,11 +1819,11 @@ main.wrap{display:flex;flex-direction:column}
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><rect x="46" y="15" width="8" height="12" rx="1"/><rect x="43" y="12" width="14" height="4" rx="1"/><rect x="7" y="30" width="32" height="22" rx="9"/><path d="M15 34v14M21 34v14M27 34v14"/><rect x="38" y="27" width="26" height="27" rx="5" class="ic-soft"/><circle cx="51" cy="42" r="4.5" class="ic-accent"/><rect x="9" y="54" width="54" height="5" rx="2"/></g></svg>
           <div><b><span class="zh">真空幫浦</span><span class="en">Vacuum pump</span></b><span class="d"><span class="zh">真空乾燥與除氣</span><span class="en">Vacuum drying &amp; degassing</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
         </li>
-        <li>
+        <li data-ps="ps-hide">
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><rect x="31" y="4" width="10" height="7" rx="2" class="ic-accent"/><path d="M36 11v3"/><rect x="29" y="14" width="14" height="26" rx="6"/><rect x="33" y="20" width="6" height="9" rx="1" class="ic-soft"/><path d="M29 22h-4v6h4"/><path d="M31 40h10l-2.5 13h-5z"/><path d="M34 53h4l-1.4 14h-1.2z" class="ic-soft"/></g><text x="56" y="60" text-anchor="middle" class="ic-num">×10</text></svg>
           <div><b>Eppendorf Pipette</b><span class="d"><span class="zh">微量移液器 10 支</span><span class="en">Micropipettes, 10 units</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
         </li>
-        <li>
+        <li data-ps="ps-hide">
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><rect x="14" y="12" width="32" height="18" rx="4"/><rect x="18" y="16" width="16" height="9" rx="1.5" class="ic-accent"/><rect x="7" y="30" width="58" height="32" rx="5"/><rect x="10" y="40" width="52" height="19" rx="2" class="ic-soft"/><path d="M20 44c3 3 6 3 9 0s6-3 9 0 6 3 9 0M20 51c3 3 6 3 9 0s6-3 9 0 6 3 9 0"/><path d="M57 11v14M50 18h14M52 13l10 10M62 13 52 23"/></g></svg>
           <div><b><span class="zh">低溫水槽</span><span class="en">Low-temperature bath</span></b><span class="d"><span class="zh">低溫恆溫循環</span><span class="en">Refrigerated circulator</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
         </li>
@@ -1852,7 +1864,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="skills">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Skills</span><span class="en cjk">專長與儀器</span></p>
-      <h2><span class="zh">專長與儀器</span><span class="en">Skills &amp; Instruments</span></h2>
+      <h2><span class="zh"><span class="nw">專長</span><span class="nw">與儀器</span></span><span class="en">Skills &amp; Instruments</span></h2>
     </div>
     <div>
     <div class="skill-groups">
@@ -1860,10 +1872,9 @@ main.wrap{display:flex;flex-direction:column}
         <h3><span class="zh">環安衛基礎知識</span><span class="en">EHS fundamentals</span></h3>
         <span class="k"><span class="zh">Basics</span><span class="en">基礎知識</span></span>
         <ul class="pills">
-          <li><span class="zh">化學品標示（GHS）法規</span><span class="en">GHS labelling</span></li>
-          <li><span class="zh">通風換氣</span><span class="en">Ventilation</span></li>
-          <li><span class="zh">爆炸上下限（LEL／UEL）</span><span class="en">LEL / UEL</span></li>
-          <li><span class="zh">容許暴露濃度</span><span class="en">Exposure limits</span></li>
+          <li><span class="zh">化學品標示（GHS）法規</span><span class="en">GHS labeling</span></li>
+          <li><span class="zh">SDS 查核</span><span class="en">SDS review</span></li>
+          <li><span class="zh">TGA／DSC 熱危害篩選</span><span class="en">TGA / DSC thermal hazard screening</span></li>
         </ul>
       </div>
       <div class="ps-hide">
@@ -1910,7 +1921,7 @@ main.wrap{display:flex;flex-direction:column}
           <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#c9603a"/><g fill="none" stroke="#fff7f1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="8" height="26" rx="4"/><path d="M8 17h8M8 24h8M20 35V10M20 35h16M22 31h3c3 0 3-14 6-15s3 3 5 3"/></g></svg>
           <div><b>Aspen Dynamics</b><span class="d"><span class="zh">動態模擬與程序控制</span><span class="en">Dynamic simulation &amp; control</span></span></div>
         </li>
-        <li class="app">
+        <li class="app ps-hide">
           <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#6b4232"/><g font-family="Jost,Segoe UI,sans-serif" font-weight="600" font-size="10" text-anchor="middle" fill="#fff"><rect x="6" y="14" width="10" height="16" rx="3" fill="#185abd"/><text x="11" y="25.5">W</text><rect x="17" y="14" width="10" height="16" rx="3" fill="#107c41"/><text x="22" y="25.5">E</text><rect x="28" y="14" width="10" height="16" rx="3" fill="#c43e1c"/><text x="33" y="25.5">P</text></g></svg>
           <div><b>Microsoft Office</b><span class="d"><span class="zh">Word／Excel／PowerPoint：報告、數據整理與簡報</span><span class="en">Word / Excel / PowerPoint: reports, data &amp; presentations</span></span></div>
         </li>
@@ -1935,11 +1946,11 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="training">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Conferences</span><span class="en cjk">研討會與培訓</span></p>
-      <h2><span class="zh">研討會與培訓</span><span class="en">Conferences &amp; Training</span></h2>
+      <h2><span class="zh"><span class="nw">研討會</span><span class="nw">與培訓</span></span><span class="en">Conferences &amp; Training</span></h2>
     </div>
     <ul class="train">
       <li>
-        <span class="tag"><span class="zh">論文發表</span><span class="en">Presenter</span></span>
+        <span class="tag"><span class="zh">壁報競賽</span><span class="en">Poster competition</span></span>
         <div>
           <h3><span class="zh">2026 台灣化學工程學會年會（TwIChE）</span><span class="en">2026 TwIChE Annual Meeting</span></h3>
           <p class="role date"><span class="zh">2026/12/05–06・逢甲大學</span><span class="en">5–6 Dec 2026 · Feng Chia University</span></p>
@@ -2020,7 +2031,7 @@ main.wrap{display:flex;flex-direction:column}
     <span class="nm zh">郭晨志</span><span class="nm en">KUO <span class="nm2">CHEN CHIH</span></span>
     <span class="sub"><span class="zh">國立臺灣科技大學 化學工程研究所<br><span class="ehs-only">環安衛・實驗室安全</span></span><span class="en">M.S. Chemical Engineering, NTUST<br><span class="ehs-only">EHS &amp; lab safety</span></span></span>
   </a>
-  <a class="pdf-btn" data-pdf href="../resume-isep-zh.pdf" download hidden aria-label="Download CV (PDF)" title="Download CV (PDF)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zh">下載履歷</span><span class="en">Résumé</span></a>
+  <a class="pdf-btn" data-pdf href="../resume-isep-zh.pdf" download hidden aria-label="Download CV (PDF)" title="Download CV (PDF)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zh">下載履歷</span><span class="en">CV</span></a>
   <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="深色模式 / Dark mode"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.2A5.6 5.6 0 0 1 5.8 2.8a5.6 5.6 0 1 0 7.4 7.4z"/></svg><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></svg></button>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" id="lang-zh" data-lang-set="zh" aria-pressed="true">中</button>
@@ -2415,7 +2426,7 @@ main.wrap{display:flex;flex-direction:column}
     var bl=[['TPS 45A2','Submicron Soft X-ray Spectroscopy'],['TPS 27A2','Soft X-ray Nanoscopy'],['TLS 20A1','BM-(H-SGM) XAS']].map(function(b){return '<li><b>'+b[0]+'</b> '+b[1]+'</li>'}).join('');
     syc.innerHTML=sy.outerHTML+'<div><p class="ps-sync-t"><span class="zh">國家同步輻射研究中心</span><span class="en">NSRRC synchrotron</span></p>'
       +'<ul class="bl">'+bl+'</ul>'
-      +'<p class="ps-sync-d"><span class="zh">協助量測，並觀察設備保養與逃生動線規劃</span><span class="en">Assisted measurements; observed upkeep &amp; evacuation routes</span></p></div>';
+      +'<p class="ps-sync-d"><span class="zh">協助量測</span><span class="en">Assisted measurements</span></p></div>';
     R.appendChild(syc);
   }
   sheet.appendChild(L);sheet.appendChild(R);main.parentNode.insertBefore(sheet,main.nextSibling);
