@@ -975,7 +975,11 @@ main.wrap{display:flex;flex-direction:column}
 .train li>div{min-width:0}.train .role.date{white-space:normal}.train .ptitle i{overflow-wrap:anywhere}
 /* PDF header QR */
 .ph-qrbox{display:none}
+.pdf-only{display:none}
 @media print{
+  /* 975-case study line, PDF only */
+  #cv .print-sheet .ps-case{display:block!important;margin-top:1.6mm;font-size:8.4pt;line-height:1.45;color:var(--ink)}
+  #cv[data-lang="en"] .print-sheet .ps-case .en{line-height:1.38}
   .quick,.progress,.theme-btn{display:none!important}
   #cv .print-sheet .cno{display:none}#cv .print-sheet .cno-short{display:inline}
   .print-head h1{white-space:nowrap}
@@ -1452,6 +1456,7 @@ main.wrap{display:flex;flex-direction:column}
           </li>
         </ol>
       </article>
+      <p class="pdf-only ps-case"><span class="zh"><b>自主職災案例分析：</b>整理職安署公開的 975 件職災案例並依災害類型歸類（47% 為墜落、滾落），另挑出 26 件化學品與缺氧案例，對照管路標示、作業許可等管理措施。</span><span class="en"><b>Own incident study:</b> classified 975 published OSHA Taiwan accident cases by hazard type (47% falls) and mapped the 26 chemical / oxygen-deficiency cases to controls such as line labelling and permits to work.</span></p>
       <div class="ehs-link ehs-only">
         <h4><span class="zh">這些研究經驗與環安衛的關聯</span><span class="en">How this research carries over to EHS</span></h4>
         <ul>
