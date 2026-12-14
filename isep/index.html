@@ -975,8 +975,29 @@ main.wrap{display:flex;flex-direction:column}
 .train li>div{min-width:0}.train .role.date{white-space:normal}.train .ptitle i{overflow-wrap:anywhere}
 /* PDF header QR */
 .ph-qrbox{display:none}
+.pdf-only{display:none}
 @media print{
   .quick,.progress,.theme-btn{display:none!important}
+  /* 2026-12 PDF trim: software, synchrotron card and extra instrument groups stay on the site */
+  html #cv .print-sheet .soft,html #cv .print-sheet .ps-sync{display:none!important}
+  .print-sheet .ps-side .ps-inst{margin-top:0}
+  #cv .print-sheet .ps-case{display:block!important;margin-top:1.6mm;font-size:8.4pt;line-height:1.45;color:var(--ink)}
+  #cv[data-lang="en"] .print-sheet .ps-case .en{line-height:1.38}
+  /* the trimmed sheet has room to spare: a little more air and larger body text */
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .lead{font-size:9.6pt;line-height:1.7}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .pts{font-size:9.3pt;line-height:1.62;gap:.7mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .ps-main .sec:not(:last-child){margin-bottom:4.5mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .tl-body{padding-bottom:2.4mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet :is(.steps p,.ps-case){font-size:8.6pt;line-height:1.55}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .ps-side .sec{margin-bottom:4.5mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .cert-name{font-size:8.4pt}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .track li{padding-block:.9mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .pills li{font-size:7.8pt}
+  #cv:not([data-role="rd"])[data-lang="en"] .print-sheet :is(.pts,.pts .en){line-height:1.42}
+  #cv:not([data-role="rd"])[data-lang="en"] .print-sheet .ps-main .sec:not(:last-child){margin-bottom:3.6mm}
+  #cv:not([data-role="rd"])[data-lang="en"] .print-sheet .tl-body{padding-bottom:2mm}
+  #cv:not([data-role="rd"])[data-lang="en"] .print-sheet .ps-side .sec{margin-bottom:3.5mm}
+  .print-sheet .proj-role .pill-on{white-space:nowrap}
   #cv .print-sheet .cno{display:none}#cv .print-sheet .cno-short{display:inline}
   .print-head h1{white-space:nowrap}
   
@@ -1188,7 +1209,7 @@ main.wrap{display:flex;flex-direction:column}
 <header class="print-head">
   <div>
     <h1><span class="zh">郭晨志</span><span class="en">KUO, CHEN CHIH</span><small><span class="zh">KUO, CHEN CHIH</span><span class="en">郭晨志</span></small></h1>
-    <p class="ph-role"><span class="ehs-only"><span class="zh">化工碩士生 ／ 環保專責人員（廢水・廢棄物・室內空品）</span><span class="en">M.S. in Chemical Engineering · Licensed environmental specialist</span></span></p>
+    <p class="ph-role"><span class="ehs-only"><span class="zh">化工碩士生<br>環保專責人員（廢水・廢棄物・室內空品）</span><span class="en">M.S. in Chemical Engineering<br>Licensed environmental specialist</span></span></p>
     <p class="ph-seek"><b><span class="zh">求職方向</span><span class="en">Seeking</span></b><span class="ehs-only"><span class="zh">ISEP 環安衛工程師</span><span class="en">ISEP EHS Engineer</span></span></p>
   </div>
   <div class="ph-contact"><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="m2 4.5 6 4.5 6-4.5"/></svg><span class="ph-l"><span class="zh">信箱</span><span class="en">Email</span></span><a href="mailto:b29374665@gmail.com">b29374665@gmail.com</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 1.8 6.6 4.9 5 6.2c.8 1.9 2.4 3.5 4.3 4.3l1.3-1.6 3.1 1.4-.5 2.7c-.1.5-.5.8-1 .8C6.5 13.6 2.4 9.5 2.2 3.8c0-.5.3-.9.8-1z"/></svg><span class="ph-l"><span class="zh">電話</span><span class="en">Phone</span></span><a class="zh" href="tel:+886966521882">0966-521-882</a><a class="en" href="tel:+886966521882">+886 966 521 882</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5"/></svg><span class="ph-l"><span class="zh">個人網站</span><span class="en">Website</span></span><a class="zh" href="https://b29374665-design.github.io/isep/">b29374665-design.github.io/isep</a><a class="en" href="https://b29374665-design.github.io/isep/?lang=en">b29374665-design.github.io/isep</a></div><div><svg class="ph-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.8-4.4 4.8-8a4.8 4.8 0 0 0-9.6 0c0 3.6 4.8 8 4.8 8z"/><circle cx="8" cy="6.5" r="1.7"/></svg><span class="zh">新北市新莊區・可出差／外派／輪班</span><span class="en">Xinzhuang, New Taipei · Open to travel / relocation / shifts</span></div><div><span class="ph-l"><span class="zh">其他</span><span class="en">Other</span></span><span class="zh">免役・汽車駕照・預聘，預計 2027/10 到職</span><span class="en">Exempt · Car licence · Pre-hire, from Oct 2027</span></div></div>
@@ -1205,12 +1226,12 @@ main.wrap{display:flex;flex-direction:column}
     </div>
     <div>
       <p class="lead ehs-only">
-        <span class="zh">臺科大化工所碩士生（預計 2027/08 畢業），持有<mark>乙級廢水、甲級廢棄物、室內空品</mark>三張環保專責證照；職安考程已排定，<mark>乙級職安衛管理員</mark>（已過預審）與甲級職業安全管理師皆於 2027/03 應考。具<mark>危害性化學品</mark>操作、<mark>乾燥室</mark>作業、實驗室安全管理與 TGA／DSC <mark>熱危害</mark>評估實務，期許投入台積電 ISEP 制度化風險管理。</span>
-        <span class="en">NTUST Chemical Engineering M.S. candidate with three MOENV specialist licences (<mark>wastewater, waste, indoor air</mark>); Level B and Level A OSH exams in Mar 2027. Hands-on with <mark>hazardous chemicals</mark>, <mark>dry-room</mark> work, lab safety and <mark>TGA/DSC thermal-hazard assessment</mark>; seeking systems-based EHS work at TSMC ISEP.</span>
+        <span class="zh">臺科大化工所碩士生（預計 2027/08 畢業），持有<mark>乙級廢水、甲級廢棄物、室內空品</mark>三張環保專責證照，<mark>乙級職安衛管理員</mark>（已過預審）與甲級職業安全管理師 2027/03 應考。在 SEED 研究中心管理逾 <mark>NT$200 萬</mark>設備採購、擔任約 60–70 人的第一線應變；追查 DSC 爆盤原因後制定跨系所收件規範，<mark>實施後未再爆盤</mark>。</span>
+        <span class="en">NTUST Chemical Engineering M.S. candidate (graduating Aug 2027) holding three MOENV specialist licences (<mark>wastewater, waste, indoor air</mark>); Level B and Level A OSH exams in Mar 2027. At the SEED Center I manage over <mark>NTD 2M</mark> of equipment procurement and serve as first responder for about 60–70 users; after tracing DSC pan bursts I wrote cross-lab intake rules, and <mark>no pan has burst since</mark>.</span>
       </p>
       <p class="body-text ehs-only">
-        <span class="zh">在 SEED 研究中心管理逾 NT$200 萬設備的採購與維護，擔任約 60–70 人、9 台手套箱的第一線應變窗口，處理過化學品洩漏。下方依序整理證照、經歷、職災分析與控制層級實作，研究細節收在附錄。</span>
-        <span class="en">At the SEED Center I manage over NTD 2M of equipment procurement and upkeep, and I am the first responder for about 60–70 people and 9 gloveboxes, including chemical spills. Below: licences, experience, an incident study and hazard controls; research details are in the appendix.</span>
+        <span class="zh">下方依序整理證照、經歷、職災分析與控制層級實作，研究細節收在附錄。</span>
+        <span class="en">Below: licences, experience, an incident study and hazard controls; research details are in the appendix.</span>
       </p>
 
       <div class="contact">
@@ -1324,11 +1345,11 @@ main.wrap{display:flex;flex-direction:column}
           <h3><span class="ehs-only"><span class="zh">永續電化學能源發展中心（SEED）<span class="h3-sub">・教育部特色領域研究中心</span></span><span class="en">Sustainable Electrochemical Energy Development (SEED) Center, NTUST<span class="h3-sub"> · MOE Featured Areas Research Center</span></span></span></h3>
           <p class="role"><span class="zh">設備與資產管理專員（兼任現場第一線應變）</span><span class="en">Equipment &amp; Asset Management Officer (also on-site first responder)</span></p>
           <ul class="pts">
-            <li class="ehs-only"><span class="zh"><b>制度建立：</b>追查 DSC 爐體污染源自密封盤受熱爆裂後，制定 TGA 防護具規範與跨系所 TGA／DSC 預約、分級收件規範（未知樣品須先測 TGA 才可做 DSC、揮發溶劑用耐壓坩堝、高風險樣品預設婉拒，確需量測須教授核准），從實驗設計源頭降低危害，實施後 <b>DSC 未再爆盤</b>。</span><span class="en"><b>Safety rules:</b> traced DSC cell contamination to burst pans, then wrote the TGA PPE rules and cross-lab TGA/DSC intake rules (TGA before DSC heating, pressure-rated pans for volatiles, PI approval for high-risk samples) — <b>no DSC pan bursts</b> since.</span></li>
+            <li class="ehs-only"><span class="zh"><b>制度建立：</b>追查 DSC 爐體污染源自密封盤受熱爆裂，制定 TGA 防護具規範與跨系所 TGA／DSC 分級收件規範（未知樣品先測 TGA、揮發溶劑用耐壓坩堝、高風險樣品須教授核准），實施後 <b>DSC 未再爆盤</b>。</span><span class="en"><b>Safety rules:</b> traced DSC cell contamination to burst pans, then wrote TGA PPE rules and tiered cross-lab TGA/DSC intake rules (TGA first for unknowns, pressure-rated pans for volatiles, PI approval for high-risk samples) — <b>no DSC pan bursts</b> since.</span></li>
             <li><span class="zh"><b>採購與維護（逾 NT$200 萬）：</b>經手 10 份逾 NT$10 萬的報價單，完成手套箱 O₂ sensor 等安全關鍵設備、耗材與年度維保合約的詢價、驗收與建檔<span class="ps-hide">，並維護校正 TGA Q500 與 DSC 2500</span>。</span><span class="en"><b>Procurement (&gt;NTD 2M):</b> handled 10 quotes over NTD 100k each, and sourced, accepted and logged safety-critical equipment (e.g. glovebox O₂ sensors), consumables and service contracts<span class="ps-hide">; maintain and calibrate the TGA Q500 and DSC 2500</span>.</span></li>
-            <li><span class="zh"><b>安全管理與應變（約 60–70 人、兩校區 9 台手套箱）：</b>監控氧／水濃度與感測器異常；藥品瓶割傷事件中第一線處置（查 SDS、送醫、廢棄物密封），事後汰換過期濾毒罐與六氟靈，也學到事故應主動通報環安。</span><span class="en"><b>Lab safety &amp; response (≈60–70 users, 9 gloveboxes):</b> monitored O₂/H₂O sensors; gave first response to a reagent-bottle cut (SDS, hospital, sealed waste), replaced expired cartridges and Hexafluorine, and learned to report every incident to EHS.</span></li>
+            <li><span class="zh"><b>安全管理與應變（約 60–70 人、兩校區 9 台手套箱）：</b>監控氧／水濃度與感測器異常；藥品瓶割傷事件中第一線處置（查 SDS、送醫、廢棄物密封），事後汰換過期濾毒罐與六氟靈。</span><span class="en"><b>Lab safety &amp; response (≈60–70 users, 9 gloveboxes):</b> monitored O₂/H₂O sensors; gave first response to a reagent-bottle cut (SDS, hospital, sealed waste), and replaced expired cartridges and Hexafluorine.</span></li>
             <li><span class="zh"><b>危害性化學品操作：</b>手套箱內處理鋰金屬與醚類／碳酸酯類電解液，並以 X-ray CT 非破壞檢查 Li–SOCl₂ 異常電池。</span><span class="en"><b>Hazardous materials:</b> Li metal and ether/carbonate electrolytes in gloveboxes; X-ray CT checks of faulty Li–SOCl₂ cells.</span></li>
-            <li><span class="zh"><b>跨系所 TGA 委測：</b>服務化工、機械、材料 3 系所 6 個實驗室並判讀數據，累計量測逾 600 件樣品。</span><span class="en"><b>TGA service:</b> ran and interpreted 600+ TGA measurements for 6 labs in 3 departments.</span></li>
+            <li><span class="zh"><b>跨單位服務：</b>為化工、機械、材料 3 系所 6 個實驗室提供 TGA 量測與數據判讀，累計逾 600 件樣品，並在這些實驗室推行同一套收件規範。</span><span class="en"><b>Cross-lab service:</b> ran and interpreted 600+ TGA measurements for 6 labs in 3 departments and rolled out one set of intake rules across them.</span></li>
             
             <li class="web-only"><span class="zh">與原廠及代理商（TA Waters、勝綻科技）維修工程師保持聯繫，儀器故障時即時通報，多數能在 <b>24 小時內</b>安排工程師到場處理，縮短停機時間。</span><span class="en">Maintained close, responsive contact with vendor engineers (TA Instruments, Sunbloom Technology), frequently securing on-site repair within <b>24 hours</b> of a fault report — significantly reducing instrument downtime.</span></li>
           </ul>
@@ -1424,7 +1445,7 @@ main.wrap{display:flex;flex-direction:column}
           <div>
             <p class="eyebrow"><span class="zh">Industry Project</span><span class="en cjk">產學合作計畫</span></p>
             <h3><span class="zh">智慧水錶長效鋰電池性能評估</span><span class="en">Long-Life Li Battery Evaluation for Smart Water Meters</span></h3>
-            <p class="partner"><span class="zh">合作單位：智慧水錶電池廠商</span><span class="en">Partner: a smart-water-meter battery maker</span></p>
+            <p class="partner"><span class="zh">合作單位：智慧水錶電池廠商・NT$200 萬產學計畫</span><span class="en">Partner: a smart-water-meter battery maker · NTD 2M industry project</span></p>
             <p class="proj-role"><span class="pill-on"><span class="zh">計畫執行者</span><span class="en">Project executor</span></span></p>
           </div>
 
@@ -1447,11 +1468,12 @@ main.wrap{display:flex;flex-direction:column}
           </li>
           <li>
             <span class="step-n">04</span>
-            <h4><span class="zh">指導與培訓</span><span class="en">Training &amp; tech transfer</span></h4>
+            <h4><span class="zh">教育訓練與技術移轉</span><span class="en">Training &amp; tech transfer</span></h4>
             <p><span class="zh">培訓廠商品保與研發團隊，使其獨立執行批量篩選與數據判讀。</span><span class="en">Trained partner QA/R&amp;D teams to run batch screening on their own.</span></p>
           </li>
         </ol>
       </article>
+      <p class="pdf-only ps-case"><span class="zh"><b>自主職災案例分析：</b>整理職安署公開的 975 件職災案例並依災害類型歸類（47% 為墜落、滾落），另挑出 26 件化學品與缺氧案例，對照管路標示、作業許可等管理措施。</span><span class="en"><b>Own incident study:</b> classified 975 published OSHA Taiwan accident cases by type (47% falls) and mapped the 26 chemical / oxygen-deficiency cases to controls such as line labelling and permits to work.</span></p>
       <div class="ehs-link ehs-only">
         <h4><span class="zh">這些研究經驗與環安衛的關聯</span><span class="en">How this research carries over to EHS</span></h4>
         <ul>
@@ -1817,7 +1839,7 @@ main.wrap{display:flex;flex-direction:column}
         </li>
         <li class="sync" data-ps="ehs-only sync-pill">
           <svg class="inst-logo" role="img" aria-label="國家同步輻射研究中心 NSRRC emblem"><use href="#logo-nsrrc"/></svg>
-          <div><b><span class="zh">同步輻射<span class="ps-extra"> <span style="white-space:nowrap">TLS 20A1／</span><span style="white-space:nowrap">TPS 27A2／</span><span style="white-space:nowrap">TPS 45A2</span></span></span><span class="en">Synchrotron<span class="ps-extra"> <span style="white-space:nowrap">(TLS 20A1 /</span> <span style="white-space:nowrap">TPS 27A2 /</span> <span style="white-space:nowrap">TPS 45A2)</span></span></span></b><span class="d"><span class="zh"><span style="white-space:nowrap">TLS 20A1／</span><span style="white-space:nowrap">TPS 27A2／</span><span style="white-space:nowrap">TPS 45A2</span> 光束線：協助量測，並觀察設備保養與逃生動線規劃</span><span class="en">Assisted measurements and observed equipment upkeep and evacuation routes · Beamlines <span style="white-space:nowrap">TLS 20A1 /</span> <span style="white-space:nowrap">TPS 27A2 /</span> <span style="white-space:nowrap">TPS 45A2</span></span></span><span class="role-t o"><span class="zh">光束線實驗</span><span class="en">Beamline work</span></span></div>
+          <div><b><span class="zh">同步輻射<span class="ps-extra"> <span style="white-space:nowrap">TLS 20A1／</span><span style="white-space:nowrap">TPS 27A2／</span><span style="white-space:nowrap">TPS 45A2</span></span></span><span class="en">Synchrotron<span class="ps-extra"> <span style="white-space:nowrap">(TLS 20A1 /</span> <span style="white-space:nowrap">TPS 27A2 /</span> <span style="white-space:nowrap">TPS 45A2)</span></span></span></b><span class="d"><span class="zh"><span style="white-space:nowrap">TLS 20A1／</span><span style="white-space:nowrap">TPS 27A2／</span><span style="white-space:nowrap">TPS 45A2</span> 光束線：協助量測</span><span class="en">Assisted measurements · Beamlines <span style="white-space:nowrap">TLS 20A1 /</span> <span style="white-space:nowrap">TPS 27A2 /</span> <span style="white-space:nowrap">TPS 45A2</span></span></span><span class="role-t o"><span class="zh">光束線實驗</span><span class="en">Beamline work</span></span></div>
         </li>
       </ul>
       </div>
@@ -1943,17 +1965,17 @@ main.wrap{display:flex;flex-direction:column}
         <div>
           <h3><span class="zh">2026 台灣化學工程學會年會（TwIChE）</span><span class="en">2026 TwIChE Annual Meeting</span></h3>
           <p class="role date"><span class="zh">2026/12/05–06・逢甲大學</span><span class="en">5–6 Dec 2026 · Feng Chia University</span></p>
-          <p class="role ptitle"><span class="zh">發表題目：</span><span class="en">Title: </span><i lang="en">Weakly Solvating Allyl Ether Electrolytes for Subzero Li‖SPAN Batteries: Solvation Structure, Transport Properties and Separator Wettability</i></p>
+          <p class="role ptitle ps-hide"><span class="zh">發表題目：</span><span class="en">Title: </span><i lang="en">Weakly Solvating Allyl Ether Electrolytes for Subzero Li‖SPAN Batteries: Solvation Structure, Transport Properties and Separator Wettability</i></p>
         </div>
       </li>
-      <li>
+      <li class="ps-hide">
         <span class="tag"><span class="zh">原廠研討會</span><span class="en">Vendor seminar</span></span>
         <div>
           <h3><span class="zh">TA Waters ARES‑G3 流變儀發表與應用交流會</span><span class="en">TA Instruments ARES‑G3 launch forum</span></h3>
           <p class="role date"><span class="zh">2026/07/17・臺灣大學</span><span class="en">17 Jul 2026 · National Taiwan University</span></p>
         </div>
       </li>
-      <li>
+      <li class="ps-hide">
         <span class="tag"><span class="zh">原廠講座</span><span class="en">Vendor lecture</span></span>
         <div>
           <h3><span class="zh">TA Waters TGA 講座（台灣場）</span><span class="en">TA Instruments TGA lecture</span></h3>
@@ -2385,7 +2407,7 @@ main.wrap{display:flex;flex-direction:column}
   var main=document.querySelector('main.wrap');if(!main)return;
   var sheet=document.createElement('div'),L=document.createElement('div'),R=document.createElement('div');
   sheet.className='print-sheet';sheet.setAttribute('aria-hidden','true');L.className='ps-main';R.className='ps-side';
-  [['about',L],['work',L],['research',L],['training',L],['licenses',R],['edu',R],['skills',R]].forEach(function(p){
+  [['about',L],['work',L],['research',L],['licenses',R],['edu',R],['skills',R],['training',R]].forEach(function(p){
     var s=document.getElementById(p[0]);if(!s)return;
     var c=s.cloneNode(true);c.removeAttribute('id');
     [].forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id')});
@@ -2396,7 +2418,7 @@ main.wrap{display:flex;flex-direction:column}
   if(inst.length){
     var sec=document.createElement('section');sec.className='sec ps-inst';
     sec.innerHTML='<div class="sec-head"><h2><span class="zh">儀器設備</span><span class="en">Instruments</span></h2></div>';
-    [['m','維護・校正','Maintenance'],['o','操作','Operation'],['p','採購・驗收','Procurement']].forEach(function(g){
+    [['m','維護・校正','Maintenance']].forEach(function(g){
       var ul=document.createElement('ul');ul.className='pills';
       [].forEach.call(inst,function(li){
         var r=li.querySelector('.role-t');if(!r||!r.classList.contains(g[0]))return;
@@ -2415,7 +2437,7 @@ main.wrap{display:flex;flex-direction:column}
     var bl=[['TPS 45A2','Submicron Soft X-ray Spectroscopy'],['TPS 27A2','Soft X-ray Nanoscopy'],['TLS 20A1','BM-(H-SGM) XAS']].map(function(b){return '<li><b>'+b[0]+'</b> '+b[1]+'</li>'}).join('');
     syc.innerHTML=sy.outerHTML+'<div><p class="ps-sync-t"><span class="zh">國家同步輻射研究中心</span><span class="en">NSRRC synchrotron</span></p>'
       +'<ul class="bl">'+bl+'</ul>'
-      +'<p class="ps-sync-d"><span class="zh">協助量測，並觀察設備保養與逃生動線規劃</span><span class="en">Assisted measurements; observed upkeep &amp; evacuation routes</span></p></div>';
+      +'<p class="ps-sync-d"><span class="zh">協助光束線量測</span><span class="en">Assisted beamline measurements</span></p></div>';
     R.appendChild(syc);
   }
   sheet.appendChild(L);sheet.appendChild(R);main.parentNode.insertBefore(sheet,main.nextSibling);
