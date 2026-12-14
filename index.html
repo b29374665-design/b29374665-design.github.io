@@ -984,6 +984,21 @@ main.wrap{display:flex;flex-direction:column}
   .print-sheet .ps-side .ps-inst{margin-top:0}
   #cv .print-sheet .ps-case{display:block!important;margin-top:1.6mm;font-size:8.4pt;line-height:1.45;color:var(--ink)}
   #cv[data-lang="en"] .print-sheet .ps-case .en{line-height:1.38}
+  /* the trimmed sheet has room to spare: a little more air and larger body text */
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .lead{font-size:9.6pt;line-height:1.7}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .pts{font-size:9.3pt;line-height:1.62;gap:.7mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .ps-main .sec:not(:last-child){margin-bottom:4.5mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .tl-body{padding-bottom:2.4mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet :is(.steps p,.ps-case){font-size:8.6pt;line-height:1.55}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .ps-side .sec{margin-bottom:4.5mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .cert-name{font-size:8.4pt}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .track li{padding-block:.9mm}
+  #cv:not([data-role="rd"]):not([data-lang="en"]) .print-sheet .pills li{font-size:7.8pt}
+  #cv:not([data-role="rd"])[data-lang="en"] .print-sheet :is(.pts,.pts .en){line-height:1.42}
+  #cv:not([data-role="rd"])[data-lang="en"] .print-sheet .ps-main .sec:not(:last-child){margin-bottom:3.6mm}
+  #cv:not([data-role="rd"])[data-lang="en"] .print-sheet .tl-body{padding-bottom:2mm}
+  #cv:not([data-role="rd"])[data-lang="en"] .print-sheet .ps-side .sec{margin-bottom:3.5mm}
+  .print-sheet .proj-role .pill-on{white-space:nowrap}
   #cv .print-sheet .cno{display:none}#cv .print-sheet .cno-short{display:inline}
   .print-head h1{white-space:nowrap}
   
