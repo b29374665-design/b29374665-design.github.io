@@ -2,7 +2,7 @@
 // Fails (and so leaves the old PDFs alone) if either sheet no longer fits on one A4 page.
 import { chromium } from 'playwright';
 import { pathToFileURL } from 'node:url';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -31,9 +31,10 @@ for (const [role, lang] of [['rd', 'zh'], ['rd', 'en']]) {
 const ehsUrl = pathToFileURL('index.html').href;
 const fontDir = mkdtempSync(join(tmpdir(), 'ehs-fonts-'));
 let chars = '';
-for (const lang of ['zh', 'en']) {
+const isepUrl = pathToFileURL('isep/index.html').href; // TEMP preview
+for (const [u, lang] of [[ehsUrl, 'zh'], [ehsUrl, 'en'], [isepUrl, 'zh'], [isepUrl, 'en']]) {
   const page = await browser.newPage();
-  await page.goto(ehsUrl + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'load' });
+  await page.goto(u + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'load' });
   await page.emulateMedia({ media: 'print' });
   chars += await page.evaluate(() => document.querySelector('.print-head').innerText + document.querySelector('.print-sheet').innerText);
   await page.close();
@@ -42,25 +43,42 @@ writeFileSync(join(fontDir, 'chars.txt'), chars);
 console.log(execFileSync('python3', ['.github/scripts/print-fonts.py', join(fontDir, 'chars.txt'), fontDir]).toString().trim());
 const printFontCss = [400, 700].map(w => `@font-face{font-family:"Print TC";font-weight:${w};src:url(data:font/ttf;base64,${readFileSync(join(fontDir, `print-tc-${w}.ttf`)).toString('base64')}) format("truetype")}`).join('')
   + '@media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--sans:"Print TC","Noto Sans TC",sans-serif}}';
-for (const lang of ['zh', 'en']) {
+const room = []; // TEMP preview
+for (const [u, pre, lang] of [[ehsUrl, '', 'zh'], [ehsUrl, '', 'en'], [isepUrl, 'isep-', 'zh'], [isepUrl, 'isep-', 'en']]) {
   const page = await browser.newPage();
-  await page.goto(ehsUrl + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'networkidle' });
+  await page.goto(u + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: printFontCss });
   await page.evaluate(() => document.fonts.ready);
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(async () => { await document.fonts.load('400 12px "Print TC"', '郭'); await document.fonts.load('700 12px "Print TC"', '郭'); await document.fonts.ready; });
   // room left on the page, per column (A4 minus 7 mm margins = 283 mm tall, 190 mm wide)
   await page.setViewportSize({ width: 718, height: 1070 });
-  console.log(`ehs-${lang} room left (mm):`, JSON.stringify(await page.evaluate(() => {
+  const r = JSON.stringify(await page.evaluate(() => {
     const mm = 96 / 25.4, top = document.querySelector('.print-head').getBoundingClientRect().top;
     const bottom = sel => Math.max(...[...document.querySelectorAll(sel + ' > *')].map(e => e.getBoundingClientRect().bottom));
     return { main: +(283 - (bottom('.print-sheet .ps-main') - top) / mm).toFixed(1), side: +(283 - (bottom('.print-sheet .ps-side') - top) / mm).toFixed(1) };
-  })));
-  const file = `resume-${lang}.pdf`;
+  }));
+  console.log(`${pre}${lang} room left (mm):`, r); room.push(`${pre}${lang} ${r}`);
+  const file = `resume-${pre}${lang}.pdf`;
   const pdf = await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
   console.log(`${file}: ${pages} page(s), ${Math.round(pdf.length / 1024)} KB`);
   if (pages !== 1) throw new Error(`${file} has ${pages} pages; shorten the content or the print styles`);
   await page.close();
 }
+// TEMP preview: screenshots of the changed ISEP sections, room report, stage ISEP PDFs
+mkdirSync('_preview', { recursive: true });
+writeFileSync('_preview/room.txt', room.join('\n') + '\n');
+for (const [w, dark] of [[1280, false], [390, false], [390, true]]) {
+  for (const lang of ['zh']) {
+    const page = await browser.newPage({ viewport: { width: w, height: 900 }, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' });
+    await page.goto(isepUrl + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'networkidle' });
+    await page.waitForTimeout(800);
+    for (const id of ['about', 'work', 'research']) {
+      await page.locator('#' + id).screenshot({ path: `_preview/isep-${id}-${w}${dark ? '-dark' : ''}.png`, animations: 'disabled' });
+    }
+    await page.close();
+  }
+}
+execFileSync('git', ['add', 'resume-isep-zh.pdf', 'resume-isep-en.pdf', '_preview']);
 await browser.close();
