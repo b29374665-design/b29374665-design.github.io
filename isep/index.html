@@ -1967,14 +1967,14 @@ main.wrap{display:flex;flex-direction:column}
           <p class="role ptitle ps-hide"><span class="zh">發表題目：</span><span class="en">Title: </span><i lang="en">Weakly Solvating Allyl Ether Electrolytes for Subzero Li‖SPAN Batteries: Solvation Structure, Transport Properties and Separator Wettability</i></p>
         </div>
       </li>
-      <li class="ps-hide">
+      <li>
         <span class="tag"><span class="zh">原廠研討會</span><span class="en">Vendor seminar</span></span>
         <div>
           <h3><span class="zh">TA Waters ARES‑G3 流變儀發表與應用交流會</span><span class="en">TA Instruments ARES‑G3 launch forum</span></h3>
           <p class="role date"><span class="zh">2026/07/17・臺灣大學</span><span class="en">17 Jul 2026 · National Taiwan University</span></p>
         </div>
       </li>
-      <li class="ps-hide">
+      <li>
         <span class="tag"><span class="zh">原廠講座</span><span class="en">Vendor lecture</span></span>
         <div>
           <h3><span class="zh">TA Waters TGA 講座（台灣場）</span><span class="en">TA Instruments TGA lecture</span></h3>
@@ -2406,12 +2406,13 @@ main.wrap{display:flex;flex-direction:column}
   var main=document.querySelector('main.wrap');if(!main)return;
   var sheet=document.createElement('div'),L=document.createElement('div'),R=document.createElement('div');
   sheet.className='print-sheet';sheet.setAttribute('aria-hidden','true');L.className='ps-main';R.className='ps-side';
-  [['about',L],['work',L],['research',L],['licenses',R],['edu',R],['skills',R],['training',R]].forEach(function(p){
+  function put(p){
     var s=document.getElementById(p[0]);if(!s)return;
     var c=s.cloneNode(true);c.removeAttribute('id');
     [].forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id')});
     p[1].appendChild(c);
-  });
+  }
+  [['about',L],['work',L],['research',L],['licenses',R],['edu',R],['skills',R]].forEach(put);
   // instruments from the Methods section, grouped by role (maintenance / operation / procurement) as a compact sidebar list
   var inst=document.querySelectorAll('#methods .inst li');
   if(inst.length){
@@ -2431,6 +2432,7 @@ main.wrap{display:flex;flex-direction:column}
     });
     R.appendChild(sec);
   }
+  put(['training',R]);  // conferences go under the instruments
   // synchrotron: NSRRC emblem card listing the three beamlines
   var sy=document.querySelector('#methods .inst li.sync svg');
   if(sy){
