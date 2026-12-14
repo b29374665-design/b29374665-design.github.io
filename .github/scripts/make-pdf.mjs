@@ -71,7 +71,7 @@ mkdirSync('_preview', { recursive: true });
 writeFileSync('_preview/room.txt', room.join('\n') + '\n');
 const audit = [];
 for (const [name, u] of [['isep', isepUrl], ['ehs', ehsUrl]]) for (const lang of ['zh', 'en']) {
-  const page = await browser.newPage({ viewport: { width: 1536, height: 650 }, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport: { width: 1536, height: 560 }, reducedMotion: 'reduce' });
   await page.goto(u + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'networkidle' });
   await page.waitForTimeout(1500);
   const p = `_preview/ui-${name}-${lang}`;
