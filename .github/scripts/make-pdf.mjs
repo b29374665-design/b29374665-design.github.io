@@ -69,16 +69,21 @@ for (const [u, pre, lang] of [[ehsUrl, '', 'zh'], [ehsUrl, '', 'en'], [isepUrl, 
 // TEMP preview: screenshots of the changed ISEP sections, room report, stage ISEP PDFs
 mkdirSync('_preview', { recursive: true });
 writeFileSync('_preview/room.txt', room.join('\n') + '\n');
-for (const [w, dark] of [[1280, false], [390, false], [390, true]]) {
-  for (const lang of ['zh']) {
-    const page = await browser.newPage({ viewport: { width: w, height: 900 }, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' });
-    await page.goto(isepUrl + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'networkidle' });
-    await page.waitForTimeout(800);
-    for (const id of ['about', 'work', 'research']) {
-      await page.locator('#' + id).screenshot({ path: `_preview/isep-${id}-${w}${dark ? '-dark' : ''}.png`, animations: 'disabled' });
-    }
-    await page.close();
-  }
+const audit = [];
+for (const [name, u] of [['isep', isepUrl], ['ehs', ehsUrl]]) for (const lang of ['zh', 'en']) {
+  const page = await browser.newPage({ viewport: { width: 1536, height: 650 }, reducedMotion: 'reduce' });
+  await page.goto(u + (lang === 'en' ? '?lang=en' : ''), { waitUntil: 'networkidle' });
+  await page.waitForTimeout(1500);
+  const p = `_preview/ui-${name}-${lang}`;
+  await page.screenshot({ path: `${p}-top.png` });
+  try { await page.click('#menu-btn'); await page.waitForTimeout(700); await page.screenshot({ path: `${p}-menu.png` }); await page.click('#menu-btn'); await page.waitForTimeout(400); } catch (e) { audit.push(`${name}-${lang} menu error ${e.message.split('\n')[0]}`); }
+  for (const id of ['tsmc', 'fit', 'work']) { try { await page.locator('#' + id).screenshot({ path: `${p}-${id}.png`, animations: 'disabled' }); } catch (e) {} }
+  try { await page.locator('#methods .methods-toggle').click({ timeout: 3000 }); await page.waitForTimeout(900); } catch (e) { audit.push(`${name}-${lang} toggle error`); }
+  const over = await page.evaluate(() => [...document.querySelectorAll('main *')].filter(e => e.offsetParent && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible').map(e => e.tagName + '.' + (e.className.baseVal ?? e.className) + ' ' + e.scrollWidth + '>' + e.clientWidth).slice(0, 25));
+  audit.push(`${name}-${lang} overflow: ${JSON.stringify(over)}`);
+  try { await page.locator('#methods').screenshot({ path: `${p}-methods.png`, animations: 'disabled' }); } catch (e) {}
+  await page.close();
 }
+writeFileSync('_preview/audit.txt', audit.join('\n') + '\n'); console.log(audit.join('\n'));
 execFileSync('git', ['add', 'resume-isep-zh.pdf', 'resume-isep-en.pdf', '_preview']);
 await browser.close();
