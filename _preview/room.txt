@@ -1,0 +1,4 @@
+zh {"main":55.5,"side":74.2}
+en {"main":26,"side":37.1}
+isep-zh {"main":55.5,"side":74.2}
+isep-en {"main":16.2,"side":37.1}
