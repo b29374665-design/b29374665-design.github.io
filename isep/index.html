@@ -975,6 +975,13 @@ main.wrap{display:flex;flex-direction:column}
 .train li>div{min-width:0}.train .role.date{white-space:normal}.train .ptitle i{overflow-wrap:anywhere}
 /* PDF header QR */
 .ph-qrbox{display:none}
+/* web review fixes: heading phrase breaks, menu row alignment, short-window hero, legend, equation box */
+.sec-head h2 .nw{display:inline-block}
+.menu-list li{display:flex}.menu-list a{flex:1;align-content:flex-end}.menu-list .small{flex-basis:100%}
+@media (min-width:761px) and (max-height:760px){.menu{padding-top:36px}.menu-list{margin-top:14px}.menu-list a{padding:8px 0}.menu-list .big{font-size:26px}}
+@media (min-width:981px) and (max-height:760px){.ip-fig{width:min(42%,500px)}}
+.ip-cmp .cap .k{white-space:nowrap}
+.eq.eq-sm{font-size:13px!important;padding-inline:12px}
 .pdf-only{display:none}
 @media print{
   /* 975-case study line, PDF only */
@@ -1262,7 +1269,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="why-isep">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Why ISEP</span><span class="en cjk">為何選擇 ISEP</span></p>
-      <h2><span class="zh">選擇 ISEP</span><span class="en">Why ISEP</span></h2>
+      <h2><span class="zh"><span class="nw">選擇</span> <span class="nw">ISEP</span></span><span class="en">Why ISEP</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">從製程端理解風險，我想深耕的是風險管理</span><span class="en">I understand risk from the process side — and want to build a career in risk management</span></p>
@@ -1279,7 +1286,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="licenses">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Licenses</span><span class="en cjk">環安衛證照</span></p>
-      <h2><span class="zh">環安衛證照</span><span class="en">EHS Licenses</span></h2>
+      <h2><span class="zh"><span class="nw">環安衛</span><span class="nw">證照</span></span><span class="en">EHS Licenses</span></h2>
     </div>
     <div>
       <p class="note"><span class="zh">大學修課時發現：自己懂反應、產率與吸放熱，卻不了解物料運送、廠內廢水、廢氣、廢棄物的排放與危害應變。因此在研究所期間，利用夜間與假日上課並考取以下證照。</span><span class="en">Coursework revealed a gap: understanding reaction yield and heat balance is not enough without knowing material logistics, on-site waste discharge and emergency response. I pursued the following EHS credentials part-time — evenings and weekends — during graduate study.</span></p>
@@ -1334,7 +1341,7 @@ main.wrap{display:flex;flex-direction:column}
             <li><span class="zh"><b>危害性化學品操作：</b>手套箱內處理鋰金屬與醚類／碳酸酯類電解液；於乾燥室（著無塵衣、無塵鞋）執行軟包電池組裝前置步驟；並以 X-ray CT 非破壞檢查 Li–SOCl₂ 異常電池。</span><span class="en"><b>Hazardous materials:</b> Li metal and ether/carbonate electrolytes in gloveboxes; dry-room cell prep; X-ray CT of faulty Li–SOCl₂ cells.</span></li>
             <li><span class="zh"><b>跨系所 TGA 委測：</b>服務化工、機械、材料 3 系所 6 個實驗室並判讀數據，累計量測逾 600 件樣品。</span><span class="en"><b>TGA service:</b> ran and interpreted 600+ TGA measurements for 6 labs in 3 departments.</span></li>
             
-            <li class="web-only"><span class="zh">與原廠及代理商（TA Waters、勝綻科技）維修工程師保持聯繫，儀器故障時即時通報，多數能在 <b>24 小時內</b>安排工程師到場處理，縮短停機時間。</span><span class="en">Maintained close, responsive contact with vendor engineers (TA Instruments, Sunbloom Technology), frequently securing on-site repair within <b>24 hours</b> of a fault report — significantly reducing instrument downtime.</span></li>
+            <li class="web-only"><span class="zh"><b>廠商協調：</b>與原廠及代理商（TA Waters、勝綻科技）維修工程師保持聯繫，儀器故障時即時通報，多數能在 <b>24 小時內</b>安排工程師到場處理，縮短停機時間。</span><span class="en"><b>Vendor liaison:</b> Maintained close, responsive contact with vendor engineers (TA Instruments, Sunbloom Technology), frequently securing on-site repair within <b>24 hours</b> of a fault report — significantly reducing instrument downtime.</span></li>
           </ul>
         </div>
       </li>
@@ -1368,7 +1375,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="cases">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Incident study</span><span class="en cjk">職災案例分析</span></p>
-      <h2><span class="zh">職災案例分析</span><span class="en">Incident study</span></h2>
+      <h2><span class="zh"><span class="nw">職災案例</span><span class="nw">分析</span></span><span class="en">Incident study</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">自主分析勞動部 975 件職災案例：近半是墜落</span><span class="en">My own analysis of 975 published accident cases: nearly half are falls</span></p>
@@ -1397,7 +1404,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="controls">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Hazard controls</span><span class="en cjk">控制層級</span></p>
-      <h2><span class="zh">控制層級實作</span><span class="en">Hazard controls</span></h2>
+      <h2><span class="zh"><span class="nw">控制層級</span><span class="nw">實作</span></span><span class="en">Hazard controls</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">依控制層級由上而下降低風險，事後應變只是最後防線</span><span class="en">Reduce risk from the top of the hierarchy down — incident response is only the last line</span></p>
@@ -1420,7 +1427,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="research">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Research</span><span class="en cjk">研究與產學</span></p>
-      <h2><span class="zh">研究與產學</span><span class="en">Research &amp; Industry</span></h2>
+      <h2><span class="zh"><span class="nw">研究</span><span class="nw">與產學</span></span><span class="en">Research &amp; Industry</span></h2>
     </div>
     <div>
       <article class="project">
@@ -1505,7 +1512,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="tsmc">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">TSMC &amp; ISEP</span><span class="en cjk">台積電與 ISEP</span></p>
-      <h2><span class="zh">台積電與 ISEP</span><span class="en">TSMC &amp; ISEP</span></h2>
+      <h2><span class="zh"><span class="nw">台積電</span><span class="nw">與 ISEP</span></span><span class="en">TSMC &amp; ISEP</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">台積電把環安衛寫成可量化的長期目標</span><span class="en">TSMC turns EHS into quantified, long-term targets</span></p>
@@ -1520,7 +1527,7 @@ main.wrap{display:flex;flex-direction:column}
       <p class="ip-h ip-h2"><span class="zh">同一個公式，對照官方統計：失能傷害頻率（FR）</span><span class="en">Same formula, against official statistics: disabling injury frequency rate (FR)</span></p>
       <p class="ip-method"><b><span class="zh">資料　</span><span class="en">Data · </span></b><span class="zh">FR ＝ 失能傷害次數 × 1,000,000 ÷ 總經歷工時。台積公司 2025（民國 114 年）永續報告書（員工，工作相關傷害）；職安署《勞動檢查統計年報》表 8-1（各業陳報單位）；兩邊用的公式相同</span><span class="en">FR = disabling injuries × 1,000,000 ÷ total hours worked. TSMC 2025 Sustainability Report (employees, work-related injuries); OSHA Taiwan annual inspection report, Table 8-1 (reporting establishments); both use the same formula</span></p>
       <div class="ip-cmp" role="img" aria-label="失能傷害頻率 FR，2021 至 2025 年，台積電員工、電子零組件製造業、全產業：2021 年 0.38、0.87、1.55；2022 年 0.27、0.85、1.49；2023 年 0.35、0.83、1.71；2024 年 0.26、0.86、1.67；2025 年 0.34、0.76、1.69 / Disabling injury frequency rate (FR), 2021–2025, TSMC employees, electronic components manufacturing, all industries: 2021 0.38, 0.87, 1.55; 2022 0.27, 0.85, 1.49; 2023 0.35, 0.83, 1.71; 2024 0.26, 0.86, 1.67; 2025 0.34, 0.76, 1.69">
-        <p class="cap"><span class="zh">每百萬工時的失能傷害次數</span><span class="en">Disabling injuries per million hours</span><i class="e"></i><span class="zh">台積電員工</span><span class="en">TSMC employees</span><i class="a"></i><span class="zh">電子零組件製造業</span><span class="en">Electronics components</span><i class="g"></i><span class="zh">全產業</span><span class="en">All industries</span></p>
+        <p class="cap"><span class="zh">每百萬工時的失能傷害次數</span><span class="en">Disabling injuries per million hours</span><span class="k"><i class="e"></i><span class="zh">台積電員工</span><span class="en">TSMC employees</span></span> <span class="k"><i class="a"></i><span class="zh">電子零組件製造業</span><span class="en">Electronics components</span></span> <span class="k"><i class="g"></i><span class="zh">全產業</span><span class="en">All industries</span></span></p>
           <div class="r"><span>2021</span><div class="b"><div class="l"><div class="t"><div class="f e" style="width:22.2%"></div></div><span class="v">0.38</span></div><div class="l"><div class="t"><div class="f a" style="width:50.9%"></div></div><span class="v">0.87</span></div><div class="l"><div class="t"><div class="f g" style="width:90.6%"></div></div><span class="v">1.55</span></div></div></div>
           <div class="r"><span>2022</span><div class="b"><div class="l"><div class="t"><div class="f e" style="width:15.8%"></div></div><span class="v">0.27</span></div><div class="l"><div class="t"><div class="f a" style="width:49.7%"></div></div><span class="v">0.85</span></div><div class="l"><div class="t"><div class="f g" style="width:87.1%"></div></div><span class="v">1.49</span></div></div></div>
           <div class="r"><span>2023</span><div class="b"><div class="l"><div class="t"><div class="f e" style="width:20.5%"></div></div><span class="v">0.35</span></div><div class="l"><div class="t"><div class="f a" style="width:48.5%"></div></div><span class="v">0.83</span></div><div class="l"><div class="t"><div class="f g" style="width:100.0%"></div></div><span class="v">1.71</span></div></div></div>
@@ -1532,7 +1539,7 @@ main.wrap{display:flex;flex-direction:column}
       <p class="ip-h ip-h2"><span class="zh">半導體廠環安衛的核心：分級、許可、變更管理——台積電 2025 年的規模</span><span class="en">The core of fab EHS: risk tiers, permits and change management — TSMC's scale in 2025</span></p>
       <div class="ip-grid c3">
         <div class="ip-card"><p class="n">22.8%</p><h3><span class="zh">施工件數屬高風險作業</span><span class="en">of contractor jobs are high-risk</span></h3><p><span class="zh">承攬商在廠內施工 1,216,943 件，其中 277,330 件是高風險作業（含局限空間、活電、動火、氣體／化學品管路切斷），均依高風險作業管理規定執行</span><span class="en">Contractors did 1,216,943 jobs on site; 277,330 were high-risk (including confined space, live electrical work, hot work and gas / chemical line breaking), all run under the high-risk work rules</span></p></div>
-        <div class="ip-card"><p class="n">4,900</p><h3><span class="zh">件變更管理</span><span class="en">changes managed</span></h3><p><span class="zh">設備、製程或化學品變更前先評估危害</span><span class="en">Hazards are assessed before any equipment, process or chemical change</span></p></div>
+        <div class="ip-card"><p class="n"><span class="zh">4,900 件</span><span class="en">4,900</span></p><h3><span class="zh">變更管理</span><span class="en">changes managed</span></h3><p><span class="zh">設備、製程或化學品變更前先評估危害</span><span class="en">Hazards are assessed before any equipment, process or chemical change</span></p></div>
         <div class="ip-card"><p class="n">141 / 212</p><h3><span class="zh">新化學品通過審查</span><span class="en">new chemicals approved</span></h3><p><span class="zh">所有化學品入廠前須審查：評估 212 件、通過 141 件；另評估新機台 175 件、通過 136 件</span><span class="en">Every chemical is reviewed before it enters a fab: 212 assessed, 141 approved; 175 new tools assessed, 136 approved</span></p></div>
       </div>
       <p class="ip-src"><span class="zh">資料來源：台積公司 2025（民國 114 年）永續報告書第 173 頁（全公司數字；承攬商人數對海外營建中工區僅部分涵蓋）</span><span class="en">Source: TSMC 2025 Sustainability Report, p. 173 (company-wide; contractor headcount only partly covers overseas sites under construction)</span></p>
@@ -1546,7 +1553,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="fit">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Fit &amp; plan</span><span class="en cjk">職能對應</span></p>
-      <h2><span class="zh">職能對應與規劃</span><span class="en">Fit &amp; plan</span></h2>
+      <h2><span class="zh"><span class="nw">職能對應</span><span class="nw">與規劃</span></span><span class="en">Fit &amp; plan</span></h2>
     </div>
     <div>
       <p class="ip-h"><span class="zh">六大工作面向，與我的經驗與證照對照</span><span class="en">Six areas of the job, matched against my experience and licenses</span></p>
@@ -1564,7 +1571,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="methods">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Methods</span><span class="en cjk">分析方法與儀器</span></p>
-      <h2><span class="zh">分析方法與儀器</span><span class="en">Methods &amp; Instruments</span></h2>
+      <h2><span class="zh"><span class="nw">分析方法</span><span class="nw">與儀器</span></span><span class="en">Methods &amp; Instruments</span></h2>
     </div>
     <div>
       <div class="intro-row">
@@ -1857,7 +1864,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="skills">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Skills</span><span class="en cjk">專長與儀器</span></p>
-      <h2><span class="zh">專長與儀器</span><span class="en">Skills &amp; Instruments</span></h2>
+      <h2><span class="zh"><span class="nw">專長</span><span class="nw">與儀器</span></span><span class="en">Skills &amp; Instruments</span></h2>
     </div>
     <div>
     <div class="skill-groups">
@@ -1939,7 +1946,7 @@ main.wrap{display:flex;flex-direction:column}
   <section class="sec" id="training">
     <div class="sec-head">
       <p class="eyebrow"><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><rect y="2" width="8" height="11" rx="2" fill="currentColor"/><rect x="2.5" width="3" height="2.5" rx=".8" fill="currentColor"/></svg><span class="zh">Conferences</span><span class="en cjk">研討會與培訓</span></p>
-      <h2><span class="zh">研討會與培訓</span><span class="en">Conferences &amp; Training</span></h2>
+      <h2><span class="zh"><span class="nw">研討會</span><span class="nw">與培訓</span></span><span class="en">Conferences &amp; Training</span></h2>
     </div>
     <ul class="train">
       <li>
