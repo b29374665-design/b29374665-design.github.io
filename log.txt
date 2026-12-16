@@ -1,0 +1,40 @@
+[home-390-light] scrollW 390 themeBtn 187-221 caption 橘色曲線是熱重分析（TGA）的失重曲
+[home-390-dark] scrollW 390 themeBtn 187-221 caption 橘色曲線是熱重分析（TGA）的失重曲
+[home-320-dark] scrollW 320 themeBtn 88-122 caption 橘色曲線是熱重分析（TGA）的失重曲
+[isep-390-light] scrollW 390 themeBtn 187-221 caption 橘色曲線是熱重分析（TGA）的失重曲
+[isep-390-dark] scrollW 390 themeBtn 187-221 caption 橘色曲線是熱重分析（TGA）的失重曲
+[isep-320-dark] scrollW 320 themeBtn 88-122 caption 橘色曲線是熱重分析（TGA）的失重曲
+[rd-390-light] scrollW 390 themeBtn 187-221 caption 研究方向：超低溫電解液與電池老化分析
+[rd-390-dark] scrollW 390 themeBtn 187-221 caption 研究方向：超低溫電解液與電池老化分析
+[rd-320-light] scrollW 320 themeBtn 88-122 caption 研究方向：超低溫電解液與電池老化分析
+[rd-320-dark] scrollW 320 themeBtn 88-122 caption 研究方向：超低溫電解液與電池老化分析
+[rd-btn] after reload data-theme=dark pressed=true
+[jump-home-cases] at 450ms faded 0, undrawn 0
+[jump-home-cases] at 1250ms faded 0, undrawn 0, jumping=false
+[menu-home-cases] current=#cases
+[jump-home-skills] at 450ms faded 0, undrawn 0
+[jump-home-skills] at 1250ms faded 0, undrawn 0, jumping=false
+[menu-home-skills] current=#skills
+[jump-isep-research] at 450ms faded 0, undrawn 0
+[jump-isep-research] at 1250ms faded 0, undrawn 0, jumping=false
+[menu-isep-research] current=#research
+[jump-isep-tsmc] at 450ms faded 0, undrawn 0
+[jump-isep-tsmc] at 1250ms faded 1, undrawn 0, jumping=false
+[menu-isep-tsmc] current=#tsmc
+[jump-rd-work] at 450ms faded 0, undrawn 0
+[jump-rd-work] at 1250ms faded 0, undrawn 0, jumping=false
+[menu-rd-work] current=#work
+[scroll] just after wheel: faded 5, undrawn 0
+[scroll] 1.7s later: faded 1, undrawn 0
+[bar] closed bar 250.0-1030.0 main 80.0 sbw 0 | open bar 250.0-1030.0 main 80.0 sbw 0
+[chips] open=true DSC fig top=24 faded 0, undrawn 0
+[readout] value="正常 · f = 10 mHz · Z′ = 7.63 Ω · −Z″ = 2.00 Ω"
+[readout] after scroll top=9
+[chips2] open=true TGA fig top=24
+[reduced] faded 0, undrawn 0
+[land-before-cases] stopped after 882ms: faded 0, undrawn 0
+[land-before-research] stopped after 879ms: faded 0, undrawn 0
+[land-after-cases] stopped after 880ms: faded 0, undrawn 0
+[land-after-research] stopped after 873ms: faded 0, undrawn 0
+[bar2-before] closed bar 242.5-1022.5 sbw 15 | open bar 250.0-1030.0 sbw 0
+[bar2-after] closed bar 242.5-1022.5 sbw 15 | open bar 242.5-1022.5 sbw 0
