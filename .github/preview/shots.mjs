@@ -99,6 +99,20 @@ await t('chips', async () => {
 // 8. desktop look unchanged + reduced motion + print layer
 await t('desk', async () => { const { ctx, page } = await open('desk', { viewport: { width: 1440, height: 900 } }, 'rd/'); await page.waitForTimeout(6000); await shot(page, 'rd-desktop-light'); await ctx.close(); });
 await t('reduced', async () => { const { ctx, page } = await open('reduced', { ...P(390, 844), reducedMotion: 'reduce' }, ''); await page.waitForTimeout(1200); await menuJump(page, 'cases'); await page.waitForTimeout(600); log.push(`[reduced] ${await blank(page)}`); await ctx.close(); });
-writeFileSync('out/log.txt', log.join('\n') + '\n');
+// 9. landing moment: before (live site) vs after (this branch), shot when the scroll stops
+const settle = async page => { const t0 = Date.now(); let y = -1, same = 0; while (Date.now() - t0 < 4000) { const ny = await page.evaluate(() => scrollY); if (ny === y) { if (++same >= 3) break } else same = 0; y = ny; await page.waitForTimeout(50) } return Date.now() - t0 };
+for (const [tag, url] of [['before', 'https://b29374665-design.github.io/'], ['after', base]]) for (const id of ['cases', 'research']) await t(`land-${tag}-${id}`, async () => {
+  const ctx = await browser.newContext(P(390, 844)); const page = await ctx.newPage(); await page.goto(url, { waitUntil: 'load' });
+  await page.waitForTimeout(1500); await menuJump(page, id); const ms = await settle(page);
+  await shot(page, `land-${tag}-${id}`); log.push(`[land-${tag}-${id}] stopped after ${ms}ms: ${await blank(page)}`); await ctx.close();
+});
+// 10. menu opening with a classic scrollbar (desktop browsers that show one)
+{ const b2 = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+  for (const [tag, url] of [['before', 'https://b29374665-design.github.io/'], ['after', base]]) { const ctx = await b2.newContext({ viewport: { width: 1280, height: 800 } }); const page = await ctx.newPage(); await page.goto(url, { waitUntil: 'load' }); await page.waitForTimeout(1500);
+    const r = () => page.evaluate(() => { const b = document.querySelector('.bar').getBoundingClientRect(); return `bar ${b.left.toFixed(1)}-${b.right.toFixed(1)} sbw ${innerWidth - document.documentElement.clientWidth}` });
+    const a = await r(); await page.click('#menu-btn'); await page.waitForTimeout(900); log.push(`[bar2-${tag}] closed ${a} | open ${await r()}`); await ctx.close(); }
+  await b2.close(); }
+writeFileSync('out/log.txt',
+ log.join('\n') + '\n');
 console.log(log.join('\n'));
 await browser.close();
