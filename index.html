@@ -979,11 +979,31 @@ main.wrap{display:flex;flex-direction:column}
 /* web review fixes: heading phrase breaks, menu row alignment, short-window hero, legend, equation box */
 .sec-head h2 .nw{display:inline-block}
 .menu-list li{display:flex}.menu-list a{flex:1;align-content:flex-end}.menu-list .small{flex-basis:100%}
-@media (min-width:761px) and (max-height:760px){.menu{padding-top:36px}.menu-list{margin-top:14px}.menu-list a{padding:8px 0}.menu-list .big{font-size:26px}}
+@media (min-width:761px) and (max-height:860px){.menu{padding-top:36px}.menu-list{margin-top:14px}.menu-list a{padding:8px 0}.menu-list .big{font-size:26px}}
 @media (min-width:981px) and (max-height:760px){.ip-fig{width:min(42%,500px)}}
+/* short desktop windows (e.g. a 1366x768 laptop browser): pull the TGA curve up so its drop and the dashed onset line sit above the bottom bar */
+@media (min-width:981px) and (max-height:860px){.ip-hero{padding-bottom:clamp(170px,calc(100vh - 480px),300px)!important}.ip-curve{height:clamp(150px,calc(100vh - 480px),190px)!important}}
 .ip-cmp .cap .lg{white-space:nowrap}
 .eq.eq-sm{font-size:13px!important;padding-inline:12px}
 .pdf-only{display:none}
+@media print{
+  /* en: manuscript line on its own, status and co-author on the next line */
+  #cv[data-lang="en"] .print-sheet .paper .sub::after{content:"";display:block}
+  /* en: all 6 procurement pills, shorter print labels so they pair up */
+  .print-sheet .ps-long{display:none}
+  .print-sheet .ps-short{display:inline!important}
+  #cv[data-lang="en"] .print-sheet .ps-side .sec{margin-bottom:1.5mm}
+  #cv[data-lang="en"] .print-sheet .ps-side .sec.ps-inst{margin-bottom:0}
+}
+.ps-short{display:none}
+.ps-asst{display:none}
+@media print{
+  /* en: the synchrotron pill follows the Operation pills without its own heading and says "(assisted)" instead of the beamline IDs */
+  #cv[data-lang="en"] .print-sheet .ps-inst .ig-k.ig-a{display:none}
+  #cv[data-lang="en"] .print-sheet .ps-inst li.sync-pill .ps-extra{display:none!important}
+  #cv[data-lang="en"] .print-sheet .ps-inst li.sync-pill .ps-asst{display:inline!important}
+  #cv[data-lang="en"] .print-sheet .ps-inst li.sync-pill{font-size:7.1pt!important;letter-spacing:inherit!important}
+}
 @media print{
   /* 975-case study line, PDF only */
   #cv .print-sheet .ps-case{display:block!important;margin-top:1.6mm;font-size:8.4pt;line-height:1.45;color:var(--ink)}
@@ -993,7 +1013,6 @@ main.wrap{display:flex;flex-direction:column}
   .print-head h1{white-space:nowrap}
   
   /* English sheet is tighter: keep the three main procurement items */
-  #cv[data-lang="en"] .print-sheet .ps-inst ul.pills:last-of-type li:nth-child(n+4){display:none}
   #cv[data-lang="en"] .print-sheet .ps-sync{display:none!important}#cv[data-lang="en"] .print-sheet .ps-inst li.sync-pill{display:block!important}
   .ph-qrbox{display:flex;flex-direction:column;align-items:center;gap:.4mm;align-self:flex-end;flex-shrink:0;color:var(--ink);font:500 6pt/1 var(--sans);letter-spacing:.06em}
   .ph-qrbox .en{font-family:var(--latin)}
@@ -1112,6 +1131,40 @@ main.wrap{display:flex;flex-direction:column}
 @media print{.ip-air,.ip-ping{display:none!important}#cv .rv{opacity:1!important;transform:none!important}}
 </style>
 
+<style>
+/* Thesis literature RAG: a six-step flow drawn as small line icons; the icons draw in and a dot runs along the line when it scrolls into view */
+.rag-card{position:relative;margin-top:20px;background:var(--paper);color:var(--ink);border-radius:30px;padding:clamp(24px,3.6vw,46px);box-shadow:0 0 0 1px var(--line)}
+.rag-card h3{margin-top:6px;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:.08em;line-height:1.4}
+.rag-card h3 .en{font-family:var(--latin);letter-spacing:.01em}
+.rag-desc{margin-top:10px;max-width:46em;font-size:14.5px;line-height:2;color:var(--ink-2)}
+.rag-desc .en{line-height:1.8;letter-spacing:.02em}
+.rag-wrap{position:relative;margin-top:30px}
+.rag-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;position:relative}
+.rag-flow li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.rag-ic{position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--apricot-soft);color:var(--burnt)}
+.rag-ic svg{width:34px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rag-flow li:not(:last-child)::after{content:"";position:absolute;left:66px;right:-8px;top:29px;border-top:1.5px dashed var(--line)}
+.rag-n{font:500 11.5px var(--latin);letter-spacing:.2em;color:var(--accent-text);margin-top:6px}
+.rag-flow b{font-size:14.5px;letter-spacing:.08em;line-height:1.5}
+.rag-flow b .en{letter-spacing:.01em}
+.rag-flow small{font-size:12.5px;line-height:1.7;color:var(--muted);letter-spacing:.03em}
+.rag-flow small .en{letter-spacing:.01em}
+.rag-dot{position:absolute;left:25.5px;top:25.5px;width:7px;height:7px;border-radius:50%;background:var(--burnt);opacity:0;z-index:0;pointer-events:none}
+.rag-foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.rag-foot svg{flex-shrink:0;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--sage);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:980px){.rag-flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.rag-flow li:nth-child(3)::after{display:none}}
+@media (max-width:560px){.rag-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.rag-flow li::after{display:none}.rag-ic{width:52px;height:52px;border-radius:16px}}
+@media (prefers-reduced-motion:no-preference){
+  .rag-card.rag-anim .rag-ic path,.rag-card.rag-anim .rag-ic rect,.rag-card.rag-anim .rag-ic circle,.rag-card.rag-anim .rag-ic ellipse{stroke-dasharray:1 2;stroke-dashoffset:1.02;transition:stroke-dashoffset 1s cubic-bezier(.45,.05,.25,1) calc(.15s + var(--i)*.22s)}
+  .rag-card.rag-anim.on .rag-ic path,.rag-card.rag-anim.on .rag-ic rect,.rag-card.rag-anim.on .rag-ic circle,.rag-card.rag-anim.on .rag-ic ellipse{stroke-dashoffset:0}
+  .rag-card.rag-anim li{opacity:0;transform:translateY(10px);transition:opacity .7s ease calc(var(--i)*.22s),transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--i)*.22s)}
+  .rag-card.rag-anim.on li{opacity:1;transform:none}
+  .rag-card.run .rag-dot{animation:rag-run 6s cubic-bezier(.5,0,.5,1) infinite}
+  .rag-card:not(.vis) .rag-dot{animation-play-state:paused}
+}
+@keyframes rag-run{0%{opacity:0;transform:translateX(0)}6%{opacity:.9}86%{opacity:.9}94%,100%{opacity:0;transform:translateX(var(--run,600px))}}
+@media (max-width:980px){.rag-dot{display:none}}
+</style>
 <style id="ux-2026-12">
 /* 2026-12 interaction polish: current section in the menu, no layout shift when the menu opens, instant reveal on in-page jumps */
 #methods .fig{scroll-margin-top:24px}
@@ -1163,7 +1216,7 @@ body.menu-open .progress{right:var(--sbw,0px)}
     <a class="hero-dl" data-pdf href="resume-zh.pdf" download hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zh">下載履歷 PDF</span><span class="en">Download CV (PDF)</span><small>A4 · 1 page</small></a>
     <figure class="ip-fig">
     <div class="ip-illu" role="img" aria-label="畢業生坐在山丘上，望向城市、家與未來的線條插畫 / Line art of a graduate on a hill looking toward a city, a home and the future"></div>
-    <p class="ip-note"><span class="zh">橘色曲線是熱重分析（TGA）的失重曲線，虛線是分解起始溫度。<b>在危害發生前找出那一點</b>，就是我想在環安衛工作中做的事。</span><span class="en">The orange curve is a TGA mass-loss curve; the dashed line marks the decomposition onset. <b>Finding that point before a hazard happens</b> is what I want to do in EHS.</span></p>
+    <p class="ip-note"><span class="zh">橘色曲線是熱重分析（TGA）的失重曲線，虛線是分解起始溫度。<b>在危害發生前找出那一點</b>，就是我想在<span style="white-space:nowrap">環安衛工作中做的事。</span></span><span class="en">The orange curve is a TGA mass-loss curve; the dashed line marks the decomposition onset. <b>Finding that point before a hazard happens</b> is what I want to do in EHS.</span></p>
     </figure>
   </div>
 </header>
@@ -1199,7 +1252,7 @@ body.menu-open .progress{right:var(--sbw,0px)}
     <div>
       <p class="lead ehs-only">
         <span class="zh">臺科大化工所碩士生（預計 2027/08 畢業），持有<mark>乙級廢水、甲級廢棄物、室內空品</mark>三張環保專責證照；職安考程已排定，<mark>乙級職安衛管理員</mark>（已過預審）與甲級職業安全管理師皆於 2027/03 應考。具<mark>危害性化學品</mark>操作、<mark>乾燥室</mark>作業、實驗室安全管理與 TGA／DSC <mark>熱危害</mark>評估實務，期許投入制度化的環安衛風險管理。</span>
-        <span class="en">NTUST Chemical Engineering M.S. candidate<span class="web-only"> (graduating Aug 2027)</span> with three MOENV specialist licenses (<mark>wastewater, waste, indoor air</mark>); Level B<span class="web-only"> (pre-screen passed)</span> and Level A OSH exams in Mar 2027. Hands-on with <mark>hazardous chemicals</mark>, <mark>dry-room</mark> work, lab safety and <mark>TGA/DSC thermal-hazard assessment</mark>; seeking systems-based EHS risk-management work.</span>
+        <span class="en">NTUST Chemical Engineering M.S. candidate (graduating Aug 2027) with three MOENV specialist licenses (<mark>wastewater, waste, indoor air</mark>); Level B<span class="web-only"> (pre-screen passed)</span> and Level A OSH exams in Mar 2027. Hands-on with <mark>hazardous chemicals</mark>, <mark>dry-room</mark> work, lab safety and <mark>TGA/DSC thermal-hazard assessment</mark>; seeking systems-based EHS risk-management work.</span>
       </p>
       <p class="body-text ehs-only">
         <span class="zh">目前在 SEED 研究中心負責設備與資產管理，並實際參與實驗室安全規範制定與現場應變。下方依序整理證照、經歷、職災分析與控制層級實作，研究細節收在附錄。</span>
@@ -1228,7 +1281,7 @@ body.menu-open .progress{right:var(--sbw,0px)}
       <div class="stats">
         <div class="stat">
           <div class="num"><small>NT$</small>2M</div>
-          <p><span class="zh">產學合作計畫，由我擔任計畫執行者</span><span class="en">Industry-funded project, I am the project executor</span></p>
+          <p><span class="zh">產學合作計畫，由我擔任計畫執行者</span><span class="en">Industry-funded project, I am the project lead</span></p>
         </div>
         <div class="stat">
           <div class="num"><small>NT$</small>2M<sub>+</sub></div>
@@ -1318,8 +1371,8 @@ body.menu-open .progress{right:var(--sbw,0px)}
           <p class="role"><span class="zh">設備與資產管理專員（碩士在學兼任）</span><span class="en">Equipment &amp; Asset Management Officer (part-time, during master's)</span></p>
           <ul class="pts">
             <li class="ehs-only"><span class="zh"><b>制度建立：</b>制定跨系所 TGA／DSC 分級收件與防護具規範，實施後 <b>DSC 未再爆盤</b>（追查爐體污染源自密封盤受熱爆裂；未知樣品須先測 TGA，高風險樣品須教授核准）。</span><span class="en"><b>Safety rules:</b> wrote cross-lab TGA/DSC intake and PPE rules, with <b>no DSC pan bursts</b> since (traced cell contamination to burst pans; TGA first for unknowns, PI approval for high-risk samples).</span></li>
-            <li><span class="zh"><b>採購與維護（逾 NT$200 萬）：</b>負責手套箱 O₂ sensor 等安全關鍵設備、耗材與年度維保合約之詢價、驗收與建檔<span class="ps-hide">，並維護校正 TGA Q500 與 DSC 2500</span>。</span><span class="en"><b>Procurement (&gt;NT$2M):</b> sourced, accepted and logged safety-critical equipment (e.g. glovebox O₂ sensors), consumables and service contracts<span class="ps-hide">; maintain and calibrate the TGA Q500 and DSC 2500</span>.</span></li>
-            <li><span class="zh"><b>安全管理與應變（約 60–70 人、兩校區 9 台手套箱）：</b>監控氧／水濃度與感測器異常；藥品瓶割傷事件中第一線處置（查 SDS、送醫、廢棄物密封）<span class="ps-hide">；亦曾在學弟協助下處理手套箱觸媒罐洩漏，並向博士班學長回報</span>，事後盤點並汰換過期濾毒罐與六氟靈。</span><span class="en"><b>Lab safety &amp; response (≈60–70 users, 9 gloveboxes):</b> monitored O₂/H₂O sensors; gave first response to a reagent-bottle cut (SDS, hospital, sealed waste)<span class="ps-hide">; with a junior labmate, also handled a glovebox catalyst-canister leak and reported it to a senior PhD student</span>, then checked and replaced expired cartridges and Hexafluorine.</span></li>
+            <li><span class="zh"><b>採購與維護（逾 NT$200 萬）：</b>經手 10 份逾 NT$10 萬的報價單，完成手套箱 O₂ sensor 等安全關鍵設備、耗材與年度維保合約的詢價、驗收與建檔<span class="ps-hide">，並維護校正 TGA Q500 與 DSC 2500</span>。</span><span class="en"><b>Procurement (&gt;NT$2M):</b> handled 10 quotes over NT$100k each, and sourced, accepted and logged safety-critical equipment (e.g. glovebox O₂ sensors), consumables and service contracts<span class="ps-hide">; maintain and calibrate the TGA Q500 and DSC 2500</span>.</span></li>
+            <li><span class="zh"><b>安全管理與應變（約 60–70 人、兩校區 9 台手套箱）：</b>監控氧／水濃度與感測器異常；藥品瓶割傷事件中第一線處置（查 SDS、送醫、廢棄物密封），事後盤點並汰換過期濾毒罐與六氟靈。</span><span class="en"><b>Lab safety &amp; response (≈60–70 users, 9 gloveboxes):</b> monitored O₂/H₂O sensors; gave first response to a reagent-bottle cut (SDS, hospital, sealed waste), then checked and replaced expired cartridges and Hexafluorine.</span></li>
             <li><span class="zh"><b>危害性化學品操作：</b>手套箱內處理鋰金屬與醚類／碳酸酯類電解液；於乾燥室（著無塵衣、無塵鞋）執行軟包電池組裝前置步驟；並以 X-ray CT 非破壞檢查 Li–SOCl₂ 異常電池。</span><span class="en"><b>Hazardous materials:</b> Li metal and ether/carbonate electrolytes in gloveboxes; dry-room cell prep; X-ray CT of faulty Li–SOCl₂ cells.</span></li>
             <li><span class="zh"><b>跨系所 TGA 委測：</b>服務化工、機械、材料 3 系所 6 個實驗室並判讀數據，累計量測逾 600 件樣品。</span><span class="en"><b>TGA service:</b> ran and interpreted 600+ TGA measurements for 6 labs in 3 departments.</span></li>
             
@@ -1461,12 +1514,29 @@ body.menu-open .progress{right:var(--sbw,0px)}
         <div class="paper-text">
           <p class="eyebrow"><span class="zh">Submission</span><span class="en cjk">期刊投稿</span></p>
           <p class="journal">Advanced Science</p>
-          <p class="sub"><span class="zh">期刊投稿論文 — 電池熱穩定性研究</span><span class="en">Journal submission — battery thermal stability study</span></p>
+          <p class="sub"><span class="zh">期刊投稿論文（Wiley，IF ≈ 14）— <span style="white-space:nowrap">電池熱穩定性研究</span></span><span class="en">Manuscript (Wiley, IF ≈ 14) — battery thermal stability study</span></p>
           <p class="ms-id"><span class="zh">狀態</span><span class="en">Status</span> <b><span class="zh">審稿中</span><span class="en">Under review</span></b></p>
-          <p class="coauthor"><span class="pill-on"><span class="zh">共同作者</span><span class="en">Co-author</span></span><span class="zh">負責 TGA 熱重分析量測</span><span class="en">Responsible for TGA thermal measurement</span></p>
+          <p class="coauthor"><span class="pill-on"><span class="zh">共同作者</span><span class="en">Co-author</span></span><span class="zh">TGA 熱重分析量測與判讀</span><span class="en">TGA measurement and interpretation</span></p>
           <p class="desc"><span class="zh">負責論文中電池材料樣品的 TGA 前處理、量測參數設定與數據判讀，提供熱穩定性數據支持研究結論。</span><span class="en">Performed TGA sample preparation, measurement setup and data interpretation for battery material samples, providing thermal stability data supporting the manuscript's conclusions.</span></p>
         </div>
         <figure class="illu-card"><div class="illu-m" role="img" aria-label="Researcher in a lab coat thinking over results on a laptop" style="--m:url(illu-laptop.svg);aspect-ratio:504/405"></div></figure>
+      </article>
+      <article class="rag-card web-only" aria-labelledby="rag-t">
+        <p class="eyebrow"><span class="zh">Side Project</span><span class="en cjk">自建工具</span></p>
+        <h3 id="rag-t"><span class="zh">論文文獻 RAG 檢索系統</span><span class="en">Thesis literature RAG</span></h3>
+        <p class="rag-desc"><span class="zh">在自己電腦上建的檢索系統：把期刊與學位論文整理成可查詢的資料庫，寫論文時讓 Claude 依據原文段落回答，而不是憑印象。同樣的流程也能用在法規、SDS 與事故報告的檢索。</span><span class="en">A retrieval system I built and run on my own PC. It turns journal papers and theses into a searchable database, so Claude answers thesis questions from the actual passages instead of from memory. The same pipeline can be used to search regulations, SDSs and incident reports.</span></p>
+        <div class="rag-wrap">
+        <ol class="rag-flow">
+          <li style="--i:0"><span class="rag-ic"><svg viewBox="0 0 34 28" aria-hidden="true"><path pathLength="1" d="M9 3h11l6 6v16H9z"/><path pathLength="1" d="M20 3v6h6"/><path pathLength="1" d="M12.5 14h10M12.5 18h10M12.5 22h6"/></svg></span><span class="rag-n">01</span><b><span class="zh">文獻 PDF</span><span class="en">Papers (PDF)</span></b><small><span class="zh">期刊論文與學位論文</span><span class="en">Journal papers and theses</span></small></li>
+          <li style="--i:1"><span class="rag-ic"><svg viewBox="0 0 34 28" aria-hidden="true"><rect pathLength="1" x="5" y="4" width="24" height="20" rx="3"/><path pathLength="1" d="M9 9h7M9 13h7M9 17h7M19.5 9h5.5v8.5h-5.5z"/><path pathLength="1" d="M3 4v-.5M31 24v.5"/></svg></span><span class="rag-n">02</span><b><span class="zh">版面解析</span><span class="en">Layout parsing</span></b><small><span class="zh">MinerU 拆出文字、表格與公式</span><span class="en">MinerU pulls out text, tables and equations</span></small></li>
+          <li style="--i:2"><span class="rag-ic"><svg viewBox="0 0 34 28" aria-hidden="true"><path pathLength="1" d="M5 8h13M5 13h9M5 18h11"/><path pathLength="1" d="M20.5 15.5 24 19l6-7"/><path pathLength="1" d="M23 5.5l1.2 2.3 2.3 1.2-2.3 1.2L23 12.5l-1.2-2.3-2.3-1.2 2.3-1.2z"/></svg></span><span class="rag-n">03</span><b><span class="zh">文字清理</span><span class="en">Clean-up</span></b><small><span class="zh">修正 °C、負號與特殊字元</span><span class="en">Fixes °C, minus signs and odd characters</span></small></li>
+          <li style="--i:3"><span class="rag-ic"><svg viewBox="0 0 34 28" aria-hidden="true"><circle pathLength="1" cx="7" cy="20" r="2.2"/><circle pathLength="1" cx="16" cy="8" r="2.2"/><circle pathLength="1" cx="27" cy="15" r="2.2"/><path pathLength="1" d="M8.6 18.3 14.4 9.7M18.1 9.1l6.8 4.7M9.2 20.3l15.6-4.6"/></svg></span><span class="rag-n">04</span><b><span class="zh">向量化</span><span class="en">Embedding</span></b><small><span class="zh">bge-m3 中英文語意向量</span><span class="en">bge-m3 vectors for Chinese and English</span></small></li>
+          <li style="--i:4"><span class="rag-ic"><svg viewBox="0 0 34 28" aria-hidden="true"><ellipse pathLength="1" cx="17" cy="6.5" rx="10" ry="3.5"/><path pathLength="1" d="M7 6.5v15c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5v-15"/><path pathLength="1" d="M7 14c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5"/></svg></span><span class="rag-n">05</span><b><span class="zh">增量索引</span><span class="en">Incremental index</span></b><small><span class="zh">只重建新增或改過的檔案</span><span class="en">Rebuilds only new or changed files</span></small></li>
+          <li style="--i:5"><span class="rag-ic"><svg viewBox="0 0 34 28" aria-hidden="true"><path pathLength="1" d="M5 6.5a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-5 4v-4H8a3 3 0 0 1-3-3z"/><circle pathLength="1" cx="25.5" cy="21" r="3.6"/><path pathLength="1" d="M28.2 23.7 31 26.5"/></svg></span><span class="rag-n">06</span><b><span class="zh">Claude 查詢</span><span class="en">Ask Claude</span></b><small><span class="zh">透過 MCP 查詢，用到才載入模型</span><span class="en">Queried through MCP; the model loads only when needed</span></small></li>
+        </ol>
+        <i class="rag-dot" aria-hidden="true"></i>
+        </div>
+        <p class="rag-foot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 4.8"/></svg><span><span class="zh">每次重建索引後，用固定的 50 題回歸測試和上一版比較，確認檢索品質沒有變差。</span><span class="en">After every rebuild, a fixed set of 50 test questions is rerun and compared with the previous version, to make sure retrieval has not degraded.</span></span></p>
       </article>
     </div>
   </section>
@@ -1735,25 +1805,25 @@ body.menu-open .progress{right:var(--sbw,0px)}
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><rect x="14" y="56" width="44" height="8" rx="2"/><rect x="20" y="18" width="7" height="38" rx="2"/><rect x="20" y="14" width="30" height="11" rx="3"/><path d="M50 18 63 7"/><circle cx="64" cy="6.5" r="3" class="ic-accent"/><rect x="36" y="25" width="7" height="14" rx="1"/><rect x="32" y="44" width="15" height="12" rx="2" class="ic-soft"/><path d="M35.5 44h8"/></g></svg>
           <div><b><span class="zh">DSC 壓機組</span><span class="en">DSC sample press</span></b><span class="d"><span class="zh">樣品盤封裝（含年度維護合約）</span><span class="en">Pan sealing, incl. annual service contract</span></span><span class="role-t p"><span class="zh">採購・維護合約</span><span class="en">Procurement + service</span></span></div>
         </li>
-        <li data-ps="ps-hide-en">
+        <li>
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><path d="M12 64V10h40v54M12 18h40"/><rect x="26" y="18" width="12" height="14" rx="1.5" class="ic-soft"/><rect x="20" y="32" width="24" height="3.5" rx="1"/><rect x="21" y="48" width="22" height="9" rx="2" class="ic-accent"/><path d="M8 64h48"/><circle cx="62" cy="22" r="6.5"/><path d="M62 22l3-3"/><path d="M52 50l14-12"/></g></svg>
-          <div><b><span class="zh">電池液壓打片機</span><span class="en">Hydraulic electrode punch</span></b><span class="d"><span class="zh">極片與鈕扣電池製備</span><span class="en">Electrode &amp; coin-cell preparation</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
+          <div><b><span class="zh">電池液壓打片機</span><span class="en"><span class="ps-long">Hydraulic electrode punch</span><span class="ps-short">Electrode punch</span></span></b><span class="d"><span class="zh">極片與鈕扣電池製備</span><span class="en">Electrode &amp; coin-cell preparation</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
         </li>
         <li>
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><rect x="46" y="15" width="8" height="12" rx="1"/><rect x="43" y="12" width="14" height="4" rx="1"/><rect x="7" y="30" width="32" height="22" rx="9"/><path d="M15 34v14M21 34v14M27 34v14"/><rect x="38" y="27" width="26" height="27" rx="5" class="ic-soft"/><circle cx="51" cy="42" r="4.5" class="ic-accent"/><rect x="9" y="54" width="54" height="5" rx="2"/></g></svg>
           <div><b><span class="zh">真空幫浦</span><span class="en">Vacuum pump</span></b><span class="d"><span class="zh">真空乾燥與除氣</span><span class="en">Vacuum drying &amp; degassing</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
         </li>
-        <li data-ps="ps-hide-en">
+        <li>
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><rect x="31" y="4" width="10" height="7" rx="2" class="ic-accent"/><path d="M36 11v3"/><rect x="29" y="14" width="14" height="26" rx="6"/><rect x="33" y="20" width="6" height="9" rx="1" class="ic-soft"/><path d="M29 22h-4v6h4"/><path d="M31 40h10l-2.5 13h-5z"/><path d="M34 53h4l-1.4 14h-1.2z" class="ic-soft"/></g><text x="56" y="60" text-anchor="middle" class="ic-num">×10</text></svg>
           <div><b>Eppendorf Pipette</b><span class="d"><span class="zh">微量移液器 10 支</span><span class="en">Micropipettes, 10 units</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
         </li>
-        <li data-ps="ps-hide-en">
+        <li>
           <svg viewBox="0 0 72 72" aria-hidden="true"><g class="ic"><rect x="14" y="12" width="32" height="18" rx="4"/><rect x="18" y="16" width="16" height="9" rx="1.5" class="ic-accent"/><rect x="7" y="30" width="58" height="32" rx="5"/><rect x="10" y="40" width="52" height="19" rx="2" class="ic-soft"/><path d="M20 44c3 3 6 3 9 0s6-3 9 0 6 3 9 0M20 51c3 3 6 3 9 0s6-3 9 0 6 3 9 0"/><path d="M57 11v14M50 18h14M52 13l10 10M62 13 52 23"/></g></svg>
-          <div><b><span class="zh">低溫水槽</span><span class="en">Low-temperature bath</span></b><span class="d"><span class="zh">低溫恆溫循環</span><span class="en">Refrigerated circulator</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
+          <div><b><span class="zh">低溫水槽</span><span class="en"><span class="ps-long">Low-temperature bath</span><span class="ps-short">Low-temp bath</span></span></b><span class="d"><span class="zh">低溫恆溫循環</span><span class="en">Refrigerated circulator</span></span><span class="role-t p"><span class="zh">採購・驗收</span><span class="en">Procurement</span></span></div>
         </li>
         <li class="sync" data-ps="ehs-only sync-pill">
           <svg class="inst-logo" role="img" aria-label="國家同步輻射研究中心 NSRRC emblem"><use href="#logo-nsrrc"/></svg>
-          <div><b><span class="zh">同步輻射<span class="ps-extra"> <span style="white-space:nowrap">TLS 20A1／</span><span style="white-space:nowrap">TPS 27A2／</span><span style="white-space:nowrap">TPS 45A2</span></span></span><span class="en">Synchrotron<span class="ps-extra"> <span style="white-space:nowrap">(TLS 20A1 /</span> <span style="white-space:nowrap">TPS 27A2 /</span> <span style="white-space:nowrap">TPS 45A2)</span></span></span></b><span class="d"><span class="zh"><span style="white-space:nowrap">TLS 20A1／</span><span style="white-space:nowrap">TPS 27A2／</span><span style="white-space:nowrap">TPS 45A2</span> 光束線：協助量測，並觀察設備保養與逃生動線規劃</span><span class="en">Assisted measurements and observed equipment upkeep and evacuation routes · Beamlines <span style="white-space:nowrap">TLS 20A1 /</span> <span style="white-space:nowrap">TPS 27A2 /</span> <span style="white-space:nowrap">TPS 45A2</span></span></span><span class="role-t a"><span class="zh">協助量測</span><span class="en">Assisted measurement</span></span></div>
+          <div><b><span class="zh">同步輻射<span class="ps-extra"> <span style="white-space:nowrap">TLS 20A1／</span><span style="white-space:nowrap">TPS 27A2／</span><span style="white-space:nowrap">TPS 45A2</span></span></span><span class="en">Synchrotron<span class="ps-asst"> (assisted)</span><span class="ps-extra"> <span style="white-space:nowrap">(TLS 20A1 /</span> <span style="white-space:nowrap">TPS 27A2 /</span> <span style="white-space:nowrap">TPS 45A2)</span></span></span></b><span class="d"><span class="zh"><span style="white-space:nowrap">TLS 20A1／</span><span style="white-space:nowrap">TPS 27A2／</span><span style="white-space:nowrap">TPS 45A2</span> 光束線：協助量測，並觀察設備保養與逃生動線規劃</span><span class="en">Assisted measurements and observed equipment upkeep and evacuation routes · Beamlines <span style="white-space:nowrap">TLS 20A1 /</span> <span style="white-space:nowrap">TPS 27A2 /</span> <span style="white-space:nowrap">TPS 45A2</span></span></span><span class="role-t a"><span class="zh">協助量測</span><span class="en">Assisted measurement</span></span></div>
         </li>
       </ul>
       </div>
@@ -2671,6 +2741,21 @@ body.menu-open .progress{right:var(--sbw,0px)}
   box.classList.add('mt-anim');
   var io=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){if(document.documentElement.classList.contains('jumping'))box.classList.add('mt-now');box.classList.add('on');io.disconnect()}},{rootMargin:'0px 0px -10% 0px'});
   io.observe(box);
+})();
+</script>
+<script>
+/* RAG flow: icons draw in the first time the card scrolls into view, then a dot runs along the six steps while it is on screen. */
+(function(){
+  var c=document.querySelector('main .rag-card');
+  if(!c||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var f=c.querySelector('.rag-flow'),d=c.querySelector('.rag-dot'),li=f.querySelectorAll('li');
+  function size(){if(li.length)d.style.setProperty('--run',(li[li.length-1].offsetLeft-li[0].offsetLeft)+'px')}
+  if(c.getBoundingClientRect().top>(window.innerHeight||800)*.9)c.classList.add('rag-anim');
+  size();window.addEventListener('resize',size);
+  var io=new IntersectionObserver(function(es){var e=es[es.length-1];c.classList.toggle('vis',e.isIntersecting);
+    if(e.isIntersecting&&!c.classList.contains('on')){if(document.documentElement.classList.contains('jumping'))c.classList.add('rag-now');c.classList.add('on');setTimeout(function(){c.classList.add('run')},1700)}},{rootMargin:'0px 0px -12% 0px'});
+  io.observe(c);
 })();
 </script>
 <script>
