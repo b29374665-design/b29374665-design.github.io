@@ -56,6 +56,7 @@ for (const lang of ['zh', 'en']) {
     const bottom = sel => Math.max(...[...document.querySelectorAll(sel + ' > *')].map(e => e.getBoundingClientRect().bottom));
     return { main: +(283 - (bottom('.print-sheet .ps-main') - top) / mm).toFixed(1), side: +(283 - (bottom('.print-sheet .ps-side') - top) / mm).toFixed(1) };
   })));
+  if (process.env.PDF_DEBUG) console.log(`dbg-${lang}`, JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('.print-sheet .ps-main li, .print-sheet .ps-main p, .print-sheet .ps-main h3, .print-sheet .ps-main .when')].map(e => [e.tagName, (e.innerText||'').slice(0,40), Math.round(e.getBoundingClientRect().height*10)/10]))));
   const file = `resume-${lang}.pdf`;
   const pdf = await page.pdf({ path: file, preferCSSPageSize: true, printBackground: true });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
